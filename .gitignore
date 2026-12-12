@@ -1,6 +1,8 @@
 node_modules/
 .next/
 .source/
+next-env.d.ts
+*.tsbuildinfo
 out/
 coverage/
 playwright-report/
