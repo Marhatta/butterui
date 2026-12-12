@@ -47,11 +47,11 @@ These get wired up when the app is scaffolded.
 | --- | --- | --- |
 | `tsc` | type errors | before finishing, CI |
 | Biome | format, lint, basic accessibility | on edit, on commit, CI |
-| Repo script | hex colors, imports from `src/`, missing registry entry | CI |
+| Repo script | hex colors, imports from `src/`, missing docs page | CI |
 | Vitest | state and async behaviour | before finishing, CI |
 | Playwright with axe | keyboard and accessibility failures | CI |
 | Size check | over budget (start at 5 kB gzipped, without `motion`) | CI |
-| Fresh-app install | files that do not stand alone | CI |
+| Fresh-app copy | files that do not stand alone | CI |
 | Maintainer review | design, naming, anything the tools miss | every pull request |
 
 ## Definition of done
@@ -62,8 +62,8 @@ These get wired up when the app is scaffolded.
 - [ ] Light and dark, at 320, 768 and 1280 wide
 - [ ] Still smooth on a throttled CPU
 - [ ] Unit tests for state, axe check on the demo
-- [ ] Installs into a fresh Next.js app and builds
+- [ ] Copied into a fresh Next.js app, it builds
 - [ ] Works when the user only changes `--butterui-*`
-- [ ] Docs page, registry entry, `llms.txt` line, landing demo
+- [ ] Docs page, `llms.txt` line, landing demo
 
 Supported browsers match Tailwind CSS 4: Safari 16.4, Chrome 111, Firefox 128.
