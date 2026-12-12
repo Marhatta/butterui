@@ -11,6 +11,7 @@ const instrumentSans = Instrument_Sans({
 const fraunces = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
+  // Extra variable font axes: SOFT rounds the letters, WONK swaps in quirkier ones.
   axes: ["SOFT", "WONK"],
   variable: "--font-fraunces",
 });
