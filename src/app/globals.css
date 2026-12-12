@@ -1,8 +1,13 @@
 @import "tailwindcss";
 @import "../../registry/styles/tokens.css";
 
+/* Makes dark: follow the .dark class. Tailwind follows the OS setting by default. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Website fonts only. The --font-instrument-sans, --font-fraunces and
+ * --font-geist-mono variables are set by next/font in layout.tsx.
+ */
 @theme inline {
   --font-sans:
     var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
@@ -11,6 +16,7 @@
 }
 
 @layer base {
+  /* color-scheme themes what the browser draws, such as scrollbars and inputs. */
   :root {
     color-scheme: light;
   }
