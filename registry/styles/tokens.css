@@ -1,0 +1,82 @@
+/*
+ * ButterUI color tokens.
+ *
+ * To rebrand, change the values in :root (light) and .dark (dark).
+ * A name ending in -foreground is for text and icons on top of the color it
+ * is named after.
+ */
+
+:root {
+  /* Page background, behind everything else. */
+  --butterui-background: #f7f5f0;
+
+  /* Cards, popovers and dialogs that sit on the page. */
+  --butterui-surface: #fffefb;
+
+  /* Areas that stand out from a surface: hover states, tracks, chips. */
+  --butterui-raised: #efece4;
+
+  /* Default text and icons. */
+  --butterui-foreground: #1c1a16;
+
+  /* Fill of the main action, such as a Save button. */
+  --butterui-primary: #1c1a16;
+
+  /* Text and icons on top of primary. */
+  --butterui-primary-foreground: #fbf9f3;
+
+  /* Secondary text: descriptions, hints, placeholders. Not a background. */
+  --butterui-muted: #6b675e;
+
+  /* Decorative borders and dividers. Too faint to be the only edge of a control. */
+  --butterui-border: rgb(60 45 10 / 0.09);
+
+  /* Gold for small text and code highlights. Dark enough to read. */
+  --butterui-accent: #8f6000;
+
+  /* Bright gold for progress, the logo and large type. Not for small text. */
+  --butterui-accent-fill: #e6ad14;
+
+  /* Keyboard focus outline. */
+  --butterui-ring: #a67800;
+
+  /* Base corner radius. */
+  --butterui-radius: 0.5rem;
+}
+
+/* Same tokens, dark values. Applies to any element with .dark and its children. */
+.dark {
+  --butterui-background: #0c0c0b;
+  --butterui-surface: #131312;
+  --butterui-raised: #1d1d1a;
+  --butterui-foreground: #f3f1ec;
+  --butterui-primary: #f3f1ec;
+  --butterui-primary-foreground: #0c0c0b;
+  --butterui-muted: #938f86;
+  --butterui-border: rgb(255 248 230 / 0.08);
+  --butterui-accent: #efcb68;
+  --butterui-accent-fill: #efcb68;
+  --butterui-ring: #efcb68;
+}
+
+/*
+ * Creates the Tailwind classes: --color-butterui-surface gives you
+ * bg-butterui-surface, text-butterui-surface and so on.
+ *
+ * `inline` makes each class read the --butterui-* token where it is used, so
+ * .dark also works on a single section. You don't need to edit this block to
+ * change a color.
+ */
+@theme inline {
+  --color-butterui-background: var(--butterui-background);
+  --color-butterui-surface: var(--butterui-surface);
+  --color-butterui-raised: var(--butterui-raised);
+  --color-butterui-foreground: var(--butterui-foreground);
+  --color-butterui-primary: var(--butterui-primary);
+  --color-butterui-primary-foreground: var(--butterui-primary-foreground);
+  --color-butterui-muted: var(--butterui-muted);
+  --color-butterui-border: var(--butterui-border);
+  --color-butterui-accent: var(--butterui-accent);
+  --color-butterui-accent-fill: var(--butterui-accent-fill);
+  --color-butterui-ring: var(--butterui-ring);
+}
