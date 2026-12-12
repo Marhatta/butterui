@@ -1,0 +1,14 @@
+---
+paths:
+  - "registry/**/*.tsx"
+  - "registry/lib/butter-motion.ts"
+  - "src/**/*.tsx"
+---
+
+# Motion rules
+
+- Use butterSpring, butterSnappy or butterFloat. No one-off easing values.
+- Animate transform and opacity only. Use layout animation instead of animating size.
+- Every animation can be interrupted and reverses from where it is.
+- Reduced motion: snap or skip, never a smaller bounce.
+- `will-change` only on continuously animating elements.

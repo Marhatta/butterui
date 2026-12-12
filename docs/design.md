@@ -1,0 +1,144 @@
+# Design
+
+ButterUI uses warm white in light mode, graphite in dark mode, and gold as a sparing accent.
+
+## Color
+
+| Token | Light (warm white) | Dark (graphite) |
+|---|---|---|
+| Page | `#F7F5F0` | `#0C0C0B` |
+| Surface | `#FFFEFB` | `#131312` |
+| Raised | `#EFECE4` | `#1D1D1A` |
+| Text | `#1C1A16` | `#F3F1EC` |
+| Muted | `#7A766C` | `#938F86` |
+| Line | `rgba(60,45,10,.09)` | `rgba(255,248,230,.08)` |
+| Accent ink (small text, code highlights) | `#A06C00` | `#EFCB68` |
+| Accent fill (progress, ring, logo, gold word) | `#E6AD14` | `#EFCB68` |
+| Gold word gradient | `#B17600 → #E3A912 → #C58A08` | `#F7DD8A → #EFC65A → #F3D273` |
+| Primary button | ink on warm white | warm white on graphite |
+
+In light mode, bright gold is used only for large type, fills and the logo, because it lacks contrast on warm white at small sizes. Small text and code highlights use the deeper accent ink.
+
+Gold is limited to the headline accent word, the logo, progress indicators, focus rings and small highlights. Avoid background glows, blurs, gradients and neon. A subtle cursor glow on cards is fine. Corners are rounded.
+
+## Type
+
+| Role | Font | Notes |
+| --- | --- | --- |
+| Headlines | Fraunces | SOFT ~70, weight ~350, `'WONK' 0`, italic on the gold word |
+| UI and body | Satoshi | website only |
+| Code | Geist Mono | code tabs, spec labels |
+| Wordmark | `butter` in Fraunces italic, `ui` in Satoshi 600 | `ui` in the accent fill. Typographic, no illustrated mark |
+
+Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
+
+## Tokens
+
+All color values live in `registry/styles/tokens.css`. To rebrand, change these variables.
+
+```css
+:root {
+  --butterui-background: #f7f5f0;
+  --butterui-surface: #fffefb;
+  --butterui-raised: #efece4;
+  --butterui-foreground: #1c1a16;
+  --butterui-primary: #1c1a16;
+  --butterui-primary-foreground: #fbf9f3;
+  --butterui-muted: #7a766c;
+  --butterui-border: rgb(60 45 10 / 0.09);
+  --butterui-accent: #a06c00;      /* small text, code highlights */
+  --butterui-accent-fill: #e6ad14; /* progress, ring, logo, large type */
+  --butterui-ring: #e6ad14;
+  --butterui-radius: 0.5rem;
+}
+
+.dark {
+  --butterui-background: #0c0c0b;
+  --butterui-surface: #131312;
+  --butterui-raised: #1d1d1a;
+  --butterui-foreground: #f3f1ec;
+  --butterui-primary: #f3f1ec;
+  --butterui-primary-foreground: #0c0c0b;
+  --butterui-muted: #938f86;
+  --butterui-border: rgb(255 248 230 / 0.08);
+  --butterui-accent: #efcb68;
+  --butterui-accent-fill: #efcb68;
+  --butterui-ring: #efcb68;
+}
+```
+
+Colors are registered with `@theme inline` so dark mode and user overrides apply at runtime:
+
+```css
+@theme inline {
+  --color-butterui-background: var(--butterui-background);
+  --color-butterui-surface: var(--butterui-surface);
+  --color-butterui-raised: var(--butterui-raised);
+  --color-butterui-foreground: var(--butterui-foreground);
+  --color-butterui-primary: var(--butterui-primary);
+  --color-butterui-primary-foreground: var(--butterui-primary-foreground);
+  --color-butterui-muted: var(--butterui-muted);
+  --color-butterui-border: var(--butterui-border);
+  --color-butterui-accent: var(--butterui-accent);
+  --color-butterui-accent-fill: var(--butterui-accent-fill);
+  --color-butterui-ring: var(--butterui-ring);
+}
+```
+
+To use your existing shadcn theme, map each ButterUI token to your own. Any token you don't map falls back to the ButterUI default:
+
+```css
+:root {
+  --butterui-background: var(--background);
+  --butterui-surface: var(--card);
+  --butterui-foreground: var(--foreground);
+  --butterui-muted: var(--muted-foreground);
+  --butterui-border: var(--border);
+  --butterui-ring: var(--ring);
+  /* …and the rest */
+}
+```
+
+## Motion
+
+All components use these shared springs instead of per-component values.
+
+```ts
+// registry/lib/butter-motion.ts
+
+export const butterSpring = {
+  type: "spring" as const,
+  stiffness: 300,
+  damping: 25,
+  mass: 0.8,
+};
+
+export const butterFloat = {
+  type: "spring" as const,
+  stiffness: 120,
+  damping: 14,
+  mass: 1,
+};
+
+export const butterSnappy = {
+  type: "spring" as const,
+  stiffness: 450,
+  damping: 40,
+  mass: 1,
+};
+
+export const MOTION_INTENSITY = 1;
+
+export const reducedMotionFallback = {
+  type: "tween" as const,
+  duration: 0,
+};
+```
+
+- Animations are interruptible. A spring reverses from its current position without snapping or restarting.
+- Gestures are velocity-aware. A fast flick dismisses, a slow release snaps back.
+- Only `transform` and `opacity` are animated. Never width, height, top or left.
+- `will-change` only on elements that animate continuously.
+- With reduced motion enabled, animations jump to their end state or are skipped.
+
+Performance target: springs hold 60fps on a 2020 mid-range phone. Drag holds 60fps or falls back to a snap.

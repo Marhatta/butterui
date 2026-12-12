@@ -1,0 +1,45 @@
+---
+name: butter-motion
+description: ButterUI's motion rules. Use whenever writing or reviewing animation code, choosing a spring, handling gestures or drag, or dealing with reduced motion in a ButterUI component.
+---
+
+# Butter motion
+
+Motion is the product. If it stutters, snaps back wrong or ignores reduced motion, the component isn't done, however good it looks in a still frame.
+
+Springs live in `registry/lib/butter-motion.ts`. Import them; never inline stiffness or damping numbers in a component. If none of the three fits, say so and propose a change to the shared file instead.
+
+## Picking a spring
+
+| Spring | Feel | Use for |
+| --- | --- | --- |
+| `butterSnappy` | fast, almost no overshoot | state changes the user caused: press, toggle, check, tab switch, icon swap |
+| `butterSpring` | quick with a touch of give | most enter/exit and layout moves: toasts, popovers, list items, height changes done with `layout` |
+| `butterFloat` | slow, soft overshoot | ambient or celebratory moments: success settle, a progress ring finishing, hero demo flourishes. Use sparingly |
+
+When in doubt, `butterSpring`. If something feels sluggish, the fix is usually `butterSnappy`, not tweaking numbers.
+
+Multiply durations or distances by `MOTION_INTENSITY` where it makes sense, so the Physics Playground can drive it.
+
+## Rules
+
+1. **Transform and opacity only.** Never animate `width`, `height`, `top`, `left`, `margin` or `box-shadow`. For size changes use motion's `layout` prop, which animates with transforms.
+2. **Interruptible.** A spring reversing mid-flight must continue from where it is, with its current velocity. No keyframe arrays for anything the user can reverse, no `await animation.finished` chains that block input, no restarting from zero.
+3. **Never block input on animation.** The component's state changes immediately; motion catches up. A user who clicks twice fast gets the second result, not a queued animation.
+4. **Gestures carry velocity.** On drag release, read velocity: a fast flick dismisses or advances, a slow release snaps back. Snap with `butterSpring`.
+5. **`will-change` only on things that animate continuously** (a drag, a looping progress indicator). Remove it when done.
+6. **Exit animations need `AnimatePresence`** with stable keys. Never key on array index for lists that reorder.
+7. **Budget:** 60 fps on a 2020 mid-range phone. Test with 4x CPU throttling in DevTools. If drag can't hold it, fall back to snapping.
+
+## Reduced motion
+
+It's a first-class mode, not a fallback to tack on at the end.
+
+- Read it with motion's `useReducedMotion()`. Don't read `matchMedia` at module scope (SSR).
+- Swap the transition for `reducedMotionFallback`. Position and scale changes snap; opacity fades may stay if they're short and help comprehension.
+- Nothing essential can be conveyed by motion alone. A success state needs text or an icon, not just a bounce.
+- Spec it per transition in `spec.md`, and check it in the demo with the OS setting on.
+
+## Review checklist
+
+When reviewing motion code, check in this order: hardcoded spring numbers, animated layout properties, a reversal mid-animation (click, then click again at 50%), input blocked during animation, reduced motion on, 4x throttle.
