@@ -1,6 +1,6 @@
 # ButterUI
 
-Motion components for React that hold up when things are slow, change, or fail. Copy them into your app and make them your own. Open source. MIT licensed.
+A collection of accessible, animated React components for real product interfaces. Copy them into your app and make them your own. Open source. MIT licensed.
 
 > ButterUI is in early development. Nothing is ready to use yet.
 
