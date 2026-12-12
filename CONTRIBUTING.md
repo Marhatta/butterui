@@ -8,7 +8,7 @@ Please take a moment to review this document before submitting your first pull r
 
 - We use [pnpm](https://pnpm.io) for development.
 - The website and docs are a single [Next.js](https://nextjs.org) app using [Fumadocs](https://fumadocs.dev).
-- Components are distributed in the [shadcn registry format](https://ui.shadcn.com/docs/registry).
+- Components are distributed as source code, copied from the docs.
 - All contributions are released under the [MIT license](./LICENSE) and stay free.
 
 ## Structure
@@ -34,7 +34,7 @@ content
 | `src`                  | The Next.js application for the website.          |
 | `content/docs`         | The documentation, written in MDX.                |
 
-See [docs/architecture.md](./docs/architecture.md) for how the registry is built and served.
+See [docs/architecture.md](./docs/architecture.md) for how the registry is organized and how components are copied.
 
 ## Development
 
