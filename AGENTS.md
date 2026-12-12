@@ -4,7 +4,13 @@ Copy-paste React 19 + Tailwind 4 components with motion, published at butterui.d
 
 ## Commands
 
-Not scaffolded yet. Add dev, typecheck, lint, test and registry:build here once they exist.
+- `pnpm dev` starts the site at localhost:3000
+- `pnpm typecheck` checks types
+- `pnpm lint` checks formatting and lint rules, `pnpm format` fixes them
+- `pnpm test` runs the unit tests
+- `pnpm build` makes the production build
+
+Add registry:build here once it exists.
 
 ## Hard rules
 
