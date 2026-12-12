@@ -47,6 +47,8 @@
                       "@/app/**",
                       "@/components/**",
                       "@/lib/**",
+                      "!@/lib/butter-motion",
+                      "!@/lib/utils",
                       "**/src/**"
                     ],
                     "message": "registry/ files are copied into other apps, so they can't import from src/."
