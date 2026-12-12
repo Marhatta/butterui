@@ -1,0 +1,7 @@
+# Git hooks, installed by `pnpm install`. Add other hooks here, such as pre-push.
+pre-commit:
+  commands:
+    biome:
+      glob: "*.{js,mjs,cjs,ts,jsx,tsx,json,jsonc,css}"
+      run: pnpm exec biome check --write --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
