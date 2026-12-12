@@ -16,7 +16,7 @@ Every file in `registry/` should pass code review in someone else's app without 
 | SSR | No `window` or `document` at module scope. `"use client"` only when needed. Hydration-safe. |
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
 | Motion | Shared springs, transform and opacity, interruptible, reduced motion handled. |
-| Comments | Why, not what. JSDoc on public exports. No commented-out code or loose TODOs. |
+| Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
 | Abstraction | Extract on the third repeat. No wrapper until something besides the original uses it. |
 | Dependencies | `motion` and `cn()` by default. Anything else needs a written reason and approval. |
 

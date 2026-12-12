@@ -10,14 +10,15 @@ ButterUI uses warm white in light mode, graphite in dark mode, and gold as a spa
 | Surface | `#FFFEFB` | `#131312` |
 | Raised | `#EFECE4` | `#1D1D1A` |
 | Text | `#1C1A16` | `#F3F1EC` |
-| Muted | `#7A766C` | `#938F86` |
+| Muted | `#6B675E` | `#938F86` |
 | Line | `rgba(60,45,10,.09)` | `rgba(255,248,230,.08)` |
-| Accent ink (small text, code highlights) | `#A06C00` | `#EFCB68` |
-| Accent fill (progress, ring, logo, gold word) | `#E6AD14` | `#EFCB68` |
+| Accent ink (small text, code highlights) | `#8F6000` | `#EFCB68` |
+| Accent fill (progress, logo, gold word) | `#E6AD14` | `#EFCB68` |
+| Ring (keyboard focus) | `#A67800` | `#EFCB68` |
 | Gold word gradient | `#B17600 → #E3A912 → #C58A08` | `#F7DD8A → #EFC65A → #F3D273` |
 | Primary button | ink on warm white | warm white on graphite |
 
-In light mode, bright gold is used only for large type, fills and the logo, because it lacks contrast on warm white at small sizes. Small text and code highlights use the deeper accent ink.
+In light mode, bright gold is used only for large type, fills and the logo, because it lacks contrast on warm white at small sizes. Small text and code highlights use the deeper accent ink, and focus rings use a mid gold. Text tokens keep at least 4.5:1 contrast on page, surface and raised, and the ring keeps at least 3:1.
 
 Gold is limited to the headline accent word, the logo, progress indicators, focus rings and small highlights. Avoid background glows, blurs, gradients and neon. A subtle cursor glow on cards is fine. Corners are rounded.
 
@@ -26,9 +27,9 @@ Gold is limited to the headline accent word, the logo, progress indicators, focu
 | Role | Font | Notes |
 | --- | --- | --- |
 | Headlines | Fraunces | SOFT ~70, weight ~350, `'WONK' 0`, italic on the gold word |
-| UI and body | Satoshi | website only |
+| UI and body | Instrument Sans | website only |
 | Code | Geist Mono | code tabs, spec labels |
-| Wordmark | `butter` in Fraunces italic, `ui` in Satoshi 600 | `ui` in the accent fill. Typographic, no illustrated mark |
+| Wordmark | Instrument Sans Semibold, converted to outlines | gold dot on the `i`, in the accent fill. Use the SVG, never live text |
 
 Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
 
@@ -44,11 +45,11 @@ All color values live in `registry/styles/tokens.css`. To rebrand, change these 
   --butterui-foreground: #1c1a16;
   --butterui-primary: #1c1a16;
   --butterui-primary-foreground: #fbf9f3;
-  --butterui-muted: #7a766c;
+  --butterui-muted: #6b675e;
   --butterui-border: rgb(60 45 10 / 0.09);
-  --butterui-accent: #a06c00;      /* small text, code highlights */
-  --butterui-accent-fill: #e6ad14; /* progress, ring, logo, large type */
-  --butterui-ring: #e6ad14;
+  --butterui-accent: #8f6000;      /* small text, code highlights */
+  --butterui-accent-fill: #e6ad14; /* progress, logo, large type */
+  --butterui-ring: #a67800;
   --butterui-radius: 0.5rem;
 }
 
