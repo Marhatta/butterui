@@ -10,8 +10,6 @@ Copy-paste React 19 + Tailwind 4 components with motion, published at butterui.d
 - `pnpm test` runs the unit tests
 - `pnpm build` makes the production build
 
-Add registry:build here once it exists.
-
 ## Hard rules
 
 - TypeScript strict. No `any` in public APIs. Export prop types.
@@ -23,7 +21,7 @@ Add registry:build here once it exists.
 - `"use client"` only where state, effects or browser APIs need it.
 - No new dependency without approval.
 - `registry/` never imports from `src/`.
-- A published component name never changes. Install commands point at it.
+- A published component name never changes. People's imports and docs links point at it.
 
 ## Where to look
 

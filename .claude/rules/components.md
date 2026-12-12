@@ -11,5 +11,5 @@ paths:
 - Model status as a discriminated union. Cover failure, retry, cancel and slow network.
 - Tokens only (`bg-butterui-*`). Never `bg-background`, never hex.
 - Real `<button>` and form elements, keyboard support, visible focus, 44px targets.
-- Add or update the folder's registry.json with meta.useWhen and meta.avoidWhen.
+- Add or update the docs page, with category, useWhen and avoidWhen in its frontmatter.
 - Done means the definition of done in docs/code-standards.md, with evidence.

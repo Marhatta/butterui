@@ -34,11 +34,11 @@ End with the fails and not-checked items as a short list of what to do next.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
 8. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
 9. **Types and lint.** `<fill in: typecheck>` and `<fill in: lint>` clean. No `any`, no unexplained `as`.
-10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `registry/` to `src/` imports, registry entry present.
+10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `registry/` to `src/` imports, docs page present.
 11. **Size.** `<fill in: size check>` under budget (5 kB gzipped without `motion`).
-12. **Fresh-app install.** `<fill in: fresh-app test>` installs into a clean Next.js app and builds.
+12. **Fresh-app copy.** `<fill in: fresh-app test>` copies the files into a clean Next.js app and builds it.
 13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right.
-14. **Docs and index.** Docs page, registry entry, `llms.txt` line and landing demo exist.
+14. **Docs and index.** Docs page, `llms.txt` line and landing demo exist.
 15. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
 
 ## Rules

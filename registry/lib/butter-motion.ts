@@ -52,6 +52,18 @@ export const MOTION_INTENSITY = 1;
 /**
  * Use in place of a spring when the user prefers reduced motion. A duration of 0
  * jumps straight to the end state.
+ *
+ * Why: movement on screen can make some people dizzy or sick, for example
+ * people with a vestibular (inner ear) disorder. "Reduce motion" in their system
+ * settings asks apps to stop it.
+ *
+ *   const reducedMotion = useReducedMotion();
+ *   <motion.div transition={reducedMotion ? reducedMotionFallback : butterSpring} />
+ *
+ * It only removes the movement in between, so a press or hover effect would
+ * still jump in size. Turn those off too:
+ *
+ *   whileTap={reducedMotion ? undefined : { scale: 0.96 }}
  */
 export const reducedMotionFallback = {
   type: "tween" as const,

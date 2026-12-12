@@ -5,27 +5,24 @@ The website and the docs are a single Next.js app built around a component regis
 ## Layout
 
 ```
-registry.json              root catalog, points at each item
 registry
 ├── components
 │   └── <name>
-│       ├── registry.json  catalog entry
 │       ├── <name>.tsx
 │       ├── use-<name>.ts  only when the state logic is large
 │       ├── spec.md        anatomy, states, keyboard, motion
 │       ├── demo.tsx
 │       └── <name>.test.tsx
-├── lib                    butter-motion.ts, cn.ts
+├── lib                    butter-motion.ts, utils.ts
 └── styles                 tokens.css
 src
 ├── app                    website and docs routes
 ├── components             website UI
 └── lib
-    └── catalog.ts         builds nav and llms.txt from the registry
+    └── catalog.ts         builds nav and llms.txt from the docs pages
 content/docs               MDX pages
 scripts                    new-component, check-registry
-public/r                   generated registry JSON
-tests                      end-to-end and fresh-app install tests
+tests                      end-to-end and fresh-app copy tests
 ```
 
 Folders are created when their first file is added.
@@ -33,9 +30,9 @@ Folders are created when their first file is added.
 ## Rules
 
 - `registry/` never imports from `src/`. CI fails if it does.
-- Component folders are flat. Categories are set in the catalog entry.
-- A new component needs one folder, one docs page and one line in the root `registry.json`.
-- A published component name never changes, because install commands depend on it.
+- Component folders are flat. Categories are set in the docs page's frontmatter.
+- A new component needs one folder and one docs page.
+- A published component name never changes, because imports and docs links depend on it.
 
 ## Stack
 
@@ -51,19 +48,23 @@ Folders are created when their first file is added.
 
 ## Distribution
 
-Components use the shadcn registry format. They are served from `https://butterui.dev/r/{name}.json` under the `@butterui` namespace.
+Components are copied from their docs page. There is no CLI or package to install.
 
-- Dependencies between ButterUI items use `@butterui/<name>`. Bare names resolve to shadcn's own items.
-- File paths in an item are relative to its `registry.json`.
-- Every component can also be copied from its docs page without a CLI.
-- Installed files go to `components/butter/<name>.tsx`, `lib/butter-motion.ts` and `lib/utils.ts`.
+Set up a project once:
+
+1. Install the dependencies: `motion`, `clsx` and `tailwind-merge`.
+2. Copy `registry/lib/butter-motion.ts` and `registry/lib/utils.ts` into `lib/`. If `lib/utils.ts` already exports `cn`, keep it.
+3. Paste `registry/styles/tokens.css` into the global CSS file, after the Tailwind import.
+
+Then copy each component to `components/butter/<name>.tsx`.
+
+Components import `@/lib/butter-motion` and `@/lib/utils`, the paths they have after copying. In this repo, `tsconfig.json` points those two paths at `registry/lib`. Other `@/` paths point at `src/`, and `registry/` can't import them.
 
 ## AI tools
 
 - `/llms.txt` describes the library, how to copy a component and when to use each one.
-- Each catalog entry includes `meta.useWhen` and `meta.avoidWhen`.
+- Each docs page's frontmatter includes `useWhen` and `avoidWhen`.
 - Each docs page has a "Copy prompt" button.
-- The shadcn MCP server reads the same catalog.
 
 ## Docs pages
 

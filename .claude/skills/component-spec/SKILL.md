@@ -20,7 +20,7 @@ It lives at `registry/components/<name>/spec.md`. Read `docs/code-standards.md` 
 Use these headings, in this order. Skip a section only if it truly doesn't apply, and say why in one line.
 
 1. **Purpose.** One or two sentences: the moment this handles and why a team would rather copy it than build it.
-2. **Use when / avoid when.** Two short lists. These become `meta.useWhen` and `meta.avoidWhen` in the registry entry, so write them for an AI tool choosing between components.
+2. **Use when / avoid when.** Two short lists. These become `useWhen` and `avoidWhen` in the docs page's frontmatter, so write them for an AI tool choosing between components.
 3. **Anatomy.** The parts, their native elements, and which ones the user can style through `className`.
 4. **API.** A TypeScript props type. Native props pass through. Support controlled and uncontrolled where state is user-facing. Reuse prop names from existing components (`open`, `onOpenChange`, `disabled`, `value`, `onValueChange`).
 5. **States.** A discriminated union, plus a table of every transition: from, event, to. Async components must cover idle, pending, success, error, retry and cancel. Say what happens on a double submit, an unmount mid-request, and a stale response.
