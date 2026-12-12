@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ButterUI",
   description:
-    "Motion components for React that hold up when things are slow, change, or fail.",
+    "A collection of accessible, animated React components for real product interfaces.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
