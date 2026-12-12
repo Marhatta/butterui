@@ -1,0 +1,4 @@
+# pnpm asks for a decision on every dependency that has an install script.
+# lefthook's isn't needed: our own `prepare` script installs the hooks.
+allowBuilds:
+  lefthook: false

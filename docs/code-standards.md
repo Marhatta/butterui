@@ -46,7 +46,7 @@ These get wired up when the app is scaffolded.
 | Check | Catches | Runs |
 | --- | --- | --- |
 | `tsc` | type errors | before finishing, CI |
-| Biome | format, lint, basic accessibility | on edit, CI |
+| Biome | format, lint, basic accessibility | on edit, on commit, CI |
 | Repo script | hex colors, imports from `src/`, missing registry entry | CI |
 | Vitest | state and async behaviour | before finishing, CI |
 | Playwright with axe | keyboard and accessibility failures | CI |
