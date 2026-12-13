@@ -7,7 +7,7 @@ paths:
 
 # Motion rules
 
-- Use butterSpring, butterSnappy or butterFloat. No one-off easing values.
+- Use butterSpring, butterSnappy or butterFloat, and butterShake for failures. No one-off easing values.
 - Animate transform and opacity only. Use layout animation instead of animating size.
 - Every animation can be interrupted and reverses from where it is.
 - Reduced motion: snap or skip, never a smaller bounce.

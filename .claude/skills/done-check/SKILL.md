@@ -25,9 +25,9 @@ End with the fails and not-checked items as a short list of what to do next.
 
 > TODO after scaffolding: replace each `<fill in>` with the real command.
 
-1. **Spec approved.** `spec.md` exists and the code matches its props type and state union. Diff them by hand.
+1. **Spec matches.** `spec.md` exists and the code does what it says. Check them by hand.
 2. **All states.** Each transition in the spec's table has a test. Run `<fill in: test command>` and quote the result. Then force slow (5 s+) and failing paths in the demo and screenshot each.
-3. **Async correctness** (if async). Tests exist for cancel, stale result, double submit and unmount mid-request.
+3. **Async states** (if async). The component shows each status the app passes in and blocks presses while busy.
 4. **Keyboard and screen reader.** Walk the spec's key map in the browser. Run the axe check: `<fill in: e2e/axe command>`. Check live-region announcements with VoiceOver or the accessibility tree.
 5. **Targets and focus.** Interactive targets at least 44px. Focus ring visible in both themes.
 6. **Reduced motion.** OS setting on, run through every transition, screenshot one. Nothing essential lost.
@@ -36,7 +36,7 @@ End with the fails and not-checked items as a short list of what to do next.
 9. **Types and lint.** `<fill in: typecheck>` and `<fill in: lint>` clean. No `any`, no unexplained `as`.
 10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `registry/` to `src/` imports, docs page present.
 11. **Size.** `<fill in: size check>` under budget (5 kB gzipped without `motion`).
-12. **Fresh-app copy.** `<fill in: fresh-app test>` copies the files into a clean Next.js app and builds it.
+12. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:browser` (with `pnpm dev` running) checks the `/lab` page. Don't run either yourself unless asked: remind the user to run both once the tests pass.
 13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right.
 14. **Docs and index.** Docs page, `llms.txt` line and landing demo exist.
 15. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.

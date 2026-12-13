@@ -68,7 +68,7 @@ Each component lives in `registry/components/<name>/` with its source, a `spec.m
 
 When adding or modifying a component, please make sure that:
 
-1. You update `spec.md` first. For a new component, open a pull request with only the spec so we can agree on states, keyboard behaviour and motion before code is written.
+1. You update `spec.md` in the same pull request as the code. For a new component, open an issue first so we can agree on what it does.
 2. Your change meets the [code standards](./docs/code-standards.md), including the definition of done.
 3. You update the documentation.
 

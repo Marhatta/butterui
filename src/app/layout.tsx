@@ -33,7 +33,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${instrumentSans.variable} ${fraunces.variable} ${geistMono.variable}`}
     >
-      <body>{children}</body>
+      {/* Browser extensions add attributes to <body> before React loads. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
