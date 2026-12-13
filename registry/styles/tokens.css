@@ -19,11 +19,14 @@
   /* Default text and icons. */
   --butterui-foreground: #1c1a16;
 
-  /* Fill of the main action, such as a Save button. */
-  --butterui-primary: #1c1a16;
+  /* Fill of the main action, such as a Save button. Our gold. */
+  --butterui-primary: #e6ad14;
 
   /* Text and icons on top of primary. */
-  --butterui-primary-foreground: #fbf9f3;
+  --butterui-primary-foreground: #1c1a16;
+
+  /* Failed actions and errors: text, icons and a faint fill. */
+  --butterui-danger: #8f2414;
 
   /* Secondary text: descriptions, hints, placeholders. Not a background. */
   --butterui-muted: #6b675e;
@@ -49,8 +52,9 @@
   --butterui-surface: #131312;
   --butterui-raised: #1d1d1a;
   --butterui-foreground: #f3f1ec;
-  --butterui-primary: #f3f1ec;
+  --butterui-primary: #efcb68;
   --butterui-primary-foreground: #0c0c0b;
+  --butterui-danger: #ffb4a5;
   --butterui-muted: #938f86;
   --butterui-border: rgb(255 248 230 / 0.08);
   --butterui-accent: #efcb68;
@@ -73,6 +77,7 @@
   --color-butterui-foreground: var(--butterui-foreground);
   --color-butterui-primary: var(--butterui-primary);
   --color-butterui-primary-foreground: var(--butterui-primary-foreground);
+  --color-butterui-danger: var(--butterui-danger);
   --color-butterui-muted: var(--butterui-muted);
   --color-butterui-border: var(--butterui-border);
   --color-butterui-accent: var(--butterui-accent);
