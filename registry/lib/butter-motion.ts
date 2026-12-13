@@ -44,6 +44,16 @@ export const butterSnappy = {
 };
 
 /**
+ * A quick shake from side to side, like shaking your head to say "no". Use for
+ * something that failed, with keyframes: `animate={{ x: [0, -6, 6, -4, 4, 0] }}`.
+ * A spring cannot do this, because it needs several turns.
+ */
+export const butterShake = {
+  duration: 0.4,
+  ease: "easeInOut" as const,
+};
+
+/**
  * Scales how far things move. Multiply distances by it: 1 is the default, and
  * lower values make motion more subtle.
  */
