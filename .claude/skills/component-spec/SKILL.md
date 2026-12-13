@@ -1,40 +1,41 @@
 ---
 name: component-spec
-description: Write or revise a ButterUI component's spec.md before any code exists. Use when starting a new component, when a component's states or keyboard behaviour change, or when asked to "spec" something.
+description: Write or change a ButterUI component's spec.md, together with its code. Use when building a new component, when its states or keyboard behaviour change, or when asked to "spec" something.
 ---
 
 # Component spec
 
-`spec.md` is the contract. Code follows it, tests check it, docs quote it. The maintainer approves it before a single line of `.tsx` gets written.
+`spec.md` says how a component works. The tests check it and the docs use it. Write it in the same step as the code, so the maintainer reviews both together.
 
 It lives at `registry/components/<name>/spec.md`. Read `docs/code-standards.md` and `docs/design.md` first if you haven't this session.
 
 ## Before writing
 
-- If you have the internal planning docs (catalog, roadmap), check what they already say about this component.
-- Look at how two or three serious products handle the same moment (Linear, Vercel, Stripe, GitHub). Note what they get right about failure and slowness, not how they look.
-- If the name isn't settled, raise it now. Published names never change.
+- If you have the private planning docs (catalog, roadmap), read what they say about this component.
+- See how two or three good libraries build the same thing (React Aria, Primer, Fluent UI, Base UI). Read their code or specs if you can. Try to do better, especially when things fail or are slow. Looks matter less here.
+- If you are not sure about the name, ask now. A name cannot change after release, because people's code and links use it.
 
-## Sections
+## Format
 
-Use these headings, in this order. Skip a section only if it truly doesn't apply, and say why in one line.
+Aim for about 120 lines. Every spec uses these headings, in this order.
 
-1. **Purpose.** One or two sentences: the moment this handles and why a team would rather copy it than build it.
-2. **Use when / avoid when.** Two short lists. These become `useWhen` and `avoidWhen` in the docs page's frontmatter, so write them for an AI tool choosing between components.
-3. **Anatomy.** The parts, their native elements, and which ones the user can style through `className`.
-4. **API.** A TypeScript props type. Native props pass through. Support controlled and uncontrolled where state is user-facing. Reuse prop names from existing components (`open`, `onOpenChange`, `disabled`, `value`, `onValueChange`).
-5. **States.** A discriminated union, plus a table of every transition: from, event, to. Async components must cover idle, pending, success, error, retry and cancel. Say what happens on a double submit, an unmount mid-request, and a stale response.
-6. **Keyboard and screen readers.** Key map table. Roles, labels, live-region announcements for each state change. Focus: where it starts, where it goes after success, error and close.
-7. **Motion.** Per transition: what moves (transform or opacity only), which spring from `butter-motion.ts`, and what happens if it's interrupted halfway. Then the reduced-motion version of each.
-8. **Layout.** Behaviour at 320, 768 and 1280. Touch targets at least 44px.
-9. **Tokens.** Which `--butterui-*` tokens it reads. No new tokens without the maintainer's approval.
-10. **Edge cases.** Slow network (5 s+), offline, very long text, RTL, empty data, 100+ items if it's a list.
-11. **Open questions.** Anything you're unsure about. Don't guess silently.
+1. **Intro** (no heading). What it does, then one line each for **Use when** and **Avoid when**. These become `useWhen` and `avoidWhen` in the docs page's frontmatter.
+2. **API.** Examples of use, and only the notes the types cannot show. Use the same prop names as other components. Do not copy the types into the spec. Link to the file that has them.
+3. **Behaviour.** Table of each status: what it shows and what a press does. Components handle UI states only; the app runs the task. For a component that waits, cover idle, pending, success and error.
+4. **Keyboard and screen readers.** Keys, focus and announcements.
+5. **Motion and timing.** Table: what, motion and spring, reduced motion. Then timing rules.
+6. **Layout and tokens.** Size, touch targets, right-to-left languages, color tokens. No new tokens without approval.
+7. **Done when.** A list of things we can test.
+8. **Decisions.** Table: decision, why. While drafting, put unsettled points under **Open questions**.
+
+## Keeping it true
+
+When behaviour changes, update the spec in the same change.
 
 ## Style
 
-Short sentences. Tables over prose for states, keys and transitions. No marketing language: this is a working document for the person building it. Follow the `docs-voice` skill.
+Use simple, everyday English that a new developer can follow. Use bullets and tables. One line for each rule, and say it once. Include only what changes how the component is built or tested. Follow the `docs-voice` skill.
 
 ## When done
 
-Show the spec to the person you're working with and stop. List the open questions at the top of your message. Don't create `<name>.tsx`, tests or demos until they say go.
+Show the spec with the working component. List any open questions at the top of your message.

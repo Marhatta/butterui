@@ -20,7 +20,7 @@ Public docs follow the conventions of shadcn/ui, Radix Primitives and Motion. Wh
 - **Declarative facts.** "Components use `font-sans`, so they inherit the host app's fonts." Not "Our fonts never ship to users."
 - **Specific over general.** "Retries three times, then shows the error inline" beats "robust error handling".
 - **Steps as commands.** Show the command in a code block instead of describing it.
-- **Plain words.** use, not utilize. Short sentences.
+- **Simple English.** Write so that someone whose first language is not English can follow it. Short sentences and everyday words: use, not utilize. Explain a technical word the first time, if a new developer might not know it.
 - **"We" for the project, "you" for the reader.** Never name individual maintainers.
 - **Public means public.** No plans, pricing, roadmaps, internal decisions or personal notes. Those go in the git-ignored `private/` folder.
 

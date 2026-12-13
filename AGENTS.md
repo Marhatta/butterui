@@ -1,6 +1,6 @@
 # ButterUI
 
-Copy-paste React 19 + Tailwind 4 components with motion, published at butterui.dev. People paste these files straight into their apps, so every file has to stand on its own.
+Copy-paste React (18.2 and 19) + Tailwind 4 components with motion, published at butterui.dev. People paste these files straight into their apps, so every file has to stand on its own.
 
 ## Commands
 
@@ -17,7 +17,7 @@ Copy-paste React 19 + Tailwind 4 components with motion, published at butterui.d
 - Animate transform and opacity only, with the shared springs.
 - Every animation is interruptible and respects reduced motion.
 - Native elements, keyboard support, visible focus. WCAG 2.2 AA.
-- Async UI covers idle, pending, success, error, retry and cancel.
+- Components handle UI and UI states only. Async UI shows idle, pending, success and error, and the app runs the task.
 - `"use client"` only where state, effects or browser APIs need it.
 - No new dependency without approval.
 - `registry/` never imports from `src/`.

@@ -14,13 +14,14 @@ ButterUI uses warm white in light mode, graphite in dark mode, and gold as a spa
 | Line | `rgba(60,45,10,.09)` | `rgba(255,248,230,.08)` |
 | Accent ink (small text, code highlights) | `#8F6000` | `#EFCB68` |
 | Accent fill (progress, logo, gold word) | `#E6AD14` | `#EFCB68` |
+| Danger (errors) | `#8F2414` | `#FFB4A5` |
 | Ring (keyboard focus) | `#A67800` | `#EFCB68` |
 | Gold word gradient | `#B17600 → #E3A912 → #C58A08` | `#F7DD8A → #EFC65A → #F3D273` |
-| Primary button | ink on warm white | warm white on graphite |
+| Primary button | gold `#E6AD14`, ink text | gold `#EFCB68`, near-black text |
 
 In light mode, bright gold is used only for large type, fills and the logo, because it lacks contrast on warm white at small sizes. Small text and code highlights use the deeper accent ink, and focus rings use a mid gold. Text tokens keep at least 4.5:1 contrast on page, surface and raised, and the ring keeps at least 3:1.
 
-Gold is limited to the headline accent word, the logo, progress indicators, focus rings and small highlights. Avoid background glows, blurs, gradients and neon. A subtle cursor glow on cards is fine. Corners are rounded.
+Gold is our main color. It fills the primary button and marks progress, focus rings and small highlights. On the website it also marks the headline accent word and the logo. Avoid background glows, blurs, gradients and neon. The one exception is the primary button, which has a very soft light from above and a warm shadow. A subtle cursor glow on cards is fine. Corners are rounded.
 
 ## Type
 
@@ -43,8 +44,9 @@ All color values live in `registry/styles/tokens.css`. To rebrand, change these 
   --butterui-surface: #fffefb;
   --butterui-raised: #efece4;
   --butterui-foreground: #1c1a16;
-  --butterui-primary: #1c1a16;
-  --butterui-primary-foreground: #fbf9f3;
+  --butterui-primary: #e6ad14;
+  --butterui-primary-foreground: #1c1a16;
+  --butterui-danger: #8f2414;
   --butterui-muted: #6b675e;
   --butterui-border: rgb(60 45 10 / 0.09);
   --butterui-accent: #8f6000;      /* small text, code highlights */
@@ -58,8 +60,9 @@ All color values live in `registry/styles/tokens.css`. To rebrand, change these 
   --butterui-surface: #131312;
   --butterui-raised: #1d1d1a;
   --butterui-foreground: #f3f1ec;
-  --butterui-primary: #f3f1ec;
+  --butterui-primary: #efcb68;
   --butterui-primary-foreground: #0c0c0b;
+  --butterui-danger: #ffb4a5;
   --butterui-muted: #938f86;
   --butterui-border: rgb(255 248 230 / 0.08);
   --butterui-accent: #efcb68;
@@ -78,6 +81,7 @@ Colors are registered with `@theme inline` so dark mode and user overrides apply
   --color-butterui-foreground: var(--butterui-foreground);
   --color-butterui-primary: var(--butterui-primary);
   --color-butterui-primary-foreground: var(--butterui-primary-foreground);
+  --color-butterui-danger: var(--butterui-danger);
   --color-butterui-muted: var(--butterui-muted);
   --color-butterui-border: var(--butterui-border);
   --color-butterui-accent: var(--butterui-accent);
@@ -126,6 +130,12 @@ export const butterSnappy = {
   stiffness: 450,
   damping: 40,
   mass: 1,
+};
+
+// A side to side "no" for failures, used with keyframes
+export const butterShake = {
+  duration: 0.4,
+  ease: "easeInOut" as const,
 };
 
 export const MOTION_INTENSITY = 1;

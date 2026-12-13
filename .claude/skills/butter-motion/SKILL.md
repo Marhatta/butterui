@@ -14,6 +14,7 @@ Springs live in `registry/lib/butter-motion.ts`. Import them; never inline stiff
 | Spring | Feel | Use for |
 | --- | --- | --- |
 | `butterSnappy` | fast, almost no overshoot | state changes the user caused: press, toggle, check, tab switch, icon swap |
+| `butterShake` | side to side, like a head shake | something failed. Keyframes on `x`, not a spring |
 | `butterSpring` | quick with a touch of give | most enter/exit and layout moves: toasts, popovers, list items, height changes done with `layout` |
 | `butterFloat` | slow, soft overshoot | ambient or celebratory moments: success settle, a progress ring finishing, hero demo flourishes. Use sparingly |
 

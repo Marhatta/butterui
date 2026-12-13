@@ -1,0 +1,99 @@
+// Copies the registry into a brand new Next.js app, the way a user would, and
+// builds it. Run with `pnpm check:fresh`. Needs the internet.
+import { execFileSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+const registry = resolve("registry");
+const workspace = mkdtempSync(join(tmpdir(), "butterui-fresh-"));
+const app = join(workspace, "app");
+
+function run(cwd, args) {
+  try {
+    execFileSync("pnpm", args, { cwd, stdio: "pipe" });
+  } catch (error) {
+    console.error(`${error.stdout}${error.stderr}`);
+    console.error(`FAIL: pnpm ${args.join(" ")}\nThe app is in ${app}`);
+    process.exit(1);
+  }
+}
+
+console.log("Creating a new Next.js app...");
+run(workspace, [
+  "dlx",
+  "create-next-app@latest",
+  "app",
+  "--ts",
+  "--tailwind",
+  "--app",
+  "--src-dir",
+  "--import-alias",
+  "@/*",
+  "--use-pnpm",
+  "--no-linter",
+  "--no-react-compiler",
+  "--no-agents-md",
+  "--disable-git",
+  "--yes",
+]);
+
+// The same steps as the setup guide in docs/architecture.md.
+console.log("Copying the components...");
+run(app, ["add", "motion", "clsx", "tailwind-merge", "lucide-react"]);
+cpSync(join(registry, "lib"), join(app, "src/lib"), { recursive: true });
+
+const globals = join(app, "src/app/globals.css");
+const tokens = readFileSync(join(registry, "styles/tokens.css"), "utf8");
+writeFileSync(
+  globals,
+  readFileSync(globals, "utf8").replace(
+    '@import "tailwindcss";',
+    `@import "tailwindcss";\n${tokens}`,
+  ),
+);
+
+const target = join(app, "src/components/butter");
+mkdirSync(target, { recursive: true });
+const demos = [];
+for (const name of readdirSync(join(registry, "components"))) {
+  const folder = join(registry, "components", name);
+  for (const file of readdirSync(folder)) {
+    if (!/\.tsx?$/.test(file) || /\.(test|d)\./.test(file)) continue;
+    if (file === "demo.tsx") continue;
+    cpSync(join(folder, file), join(target, file));
+  }
+  // The demo goes on the page, so every component is really used.
+  if (existsSync(join(folder, "demo.tsx"))) {
+    cpSync(join(folder, "demo.tsx"), join(target, `${name}-demo.tsx`));
+    demos.push(name);
+  }
+}
+
+writeFileSync(
+  join(app, "src/app/page.tsx"),
+  `${demos.map((name, i) => `import Demo${i} from "@/components/butter/${name}-demo";`).join("\n")}
+
+export default function Page() {
+  return (
+    <>
+      ${demos.map((_, i) => `<Demo${i} />`).join("\n      ")}
+    </>
+  );
+}
+`,
+);
+
+console.log("Building...");
+run(app, ["build"]);
+rmSync(workspace, { recursive: true, force: true });
+console.log(`PASS: ${demos.join(", ")} builds in a new Next.js app.`);
