@@ -5,6 +5,7 @@ import { CopyBand } from "@/landing/copy-band";
 import { DetailsGrid } from "@/landing/details-grid";
 import { Faq } from "@/landing/faq";
 import { Hero } from "@/landing/hero";
+import { JsonLd } from "@/landing/json-ld";
 import { MomentGallery } from "@/landing/moment-gallery";
 import { ProjectCards } from "@/landing/project-cards";
 import { Reveal } from "@/landing/reveal";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <noscript>
         <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
       </noscript>
+      <JsonLd />
       <SiteHeader />
       <main>
         <Hero />
