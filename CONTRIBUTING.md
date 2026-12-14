@@ -14,27 +14,25 @@ Please take a moment to review this document before submitting your first pull r
 ## Structure
 
 ```
-registry
-├── components
-├── lib
-└── styles
+components
+├── <name>
+└── shared
+docs
 src
-├── app
-├── components
-└── lib
-content
-└── docs
+scripts
+tests
 ```
 
-| Path                   | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `registry/components`  | The components. One folder per component.         |
-| `registry/lib`         | Shared motion presets and utilities.              |
-| `registry/styles`      | Design tokens.                                    |
-| `src`                  | The Next.js application for the website.          |
-| `content/docs`         | The documentation, written in MDX.                |
+| Path                 | Description                                                         |
+| -------------------- | ------------------------------------------------------------------- |
+| `components/<name>`  | One component: its file, tests, spec, docs page and examples.       |
+| `components/shared`  | Files every component needs: motion presets, icons, `cn` and tokens. |
+| `docs`               | Docs pages that aren't about one component, in MDX.                 |
+| `src`                | The Next.js application for the website.                            |
+| `scripts`            | Checks that run outside the test suite.                             |
+| `tests`              | Shared test setup.                                                  |
 
-See [docs/architecture.md](./docs/architecture.md) for how the registry is organized and how components are copied.
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the folders fit together and how components are copied, and [DESIGN.md](./DESIGN.md) for tokens, type and motion.
 
 ## Development
 
@@ -60,19 +58,108 @@ git checkout -b my-new-branch
 pnpm install
 ```
 
-Run commands will be added here once the app is scaffolded.
+### Run the website
+
+```bash
+pnpm dev
+```
+
+The site runs at `localhost:3000`. The docs are at `/docs`, and `/lab` shows every state of every component.
+
+### Check your work
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+```
 
 ## Components
 
-Each component lives in `registry/components/<name>/` with its source, a `spec.md`, a demo and tests.
+Each component lives in `components/<name>/`, with its source, tests, `spec.md`, docs page (`docs.mdx`) and examples.
 
 When adding or modifying a component, please make sure that:
 
 1. You update `spec.md` in the same pull request as the code. For a new component, open an issue first so we can agree on what it does.
-2. Your change meets the [code standards](./docs/code-standards.md), including the definition of done.
+2. Your change meets the [code standards](#code-standards), including the definition of done.
 3. You update the documentation.
 
-Files in `registry/` are copied straight into other people's apps, so they must not import from `src/` or hardcode colors. CI checks both.
+Component files are copied straight into other people's apps, so they must not import from `src/` or hardcode colors. CI checks both.
+
+## Code standards
+
+Every file people copy from `components/` should pass code review in someone else's app without changes.
+
+### Code
+
+| Area | Rule |
+| --- | --- |
+| Files | One job per file, kebab-case names, named exports. About 200 lines is the signal to split. |
+| Scope | Components handle UI and UI states only. The app fetches data, submits forms and decides the status. |
+| Readability | A blank line between each step. Group related props and class names. Keep a component to one or two files. |
+| TypeScript | `strict` and `noUncheckedIndexedAccess`. No `any`, no unexplained `as`, no `@ts-ignore`. |
+| Component API | Native element props pass through, plus `className`. Controlled and uncontrolled both work. Same prop names across components. |
+| React | Derive values instead of syncing them with effects. Support React 18 and 19: pass `ref` with `forwardRef`, and do not require a React 19 API. |
+| State | A discriminated union, never several booleans that can contradict each other. |
+| Async | Show the status the app passes in, block presses while busy, and clean up timers on unmount. |
+| Errors | Every failure is visible, announced to screen readers and recoverable. No empty `catch`. |
+| SSR | No `window` or `document` at module scope. `"use client"` only when needed. Hydration-safe. |
+| Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
+| Motion | Shared springs, transform and opacity, interruptible, reduced motion handled. |
+| Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
+| Abstraction | Extract on the third repeat. No wrapper until something besides the original uses it. |
+| Dependencies | `motion` and `cn()` by default. Icons a component draws are plain SVGs at the bottom of its own file, with paths from Lucide, so it needs no icon package. Anything else needs a written reason and approval. |
+
+State example:
+
+```ts
+type Status =
+  | { kind: "idle" }
+  | { kind: "pending"; progress?: number }
+  | { kind: "success" }
+  | { kind: "error"; message: string };
+```
+
+### Repo hygiene
+
+- `main` always builds. One short branch and pull request per chunk.
+- Conventional commits, such as `feat(async-button): add retry`.
+- No dead files, unused exports, `console.log` or committed secrets.
+- Lockfile pins versions. Dependency updates get their own pull request.
+- Architecture changes are discussed in an issue before the pull request.
+- Copied code doesn't update itself, so every component keeps a changelog describing what changed and how to update an older copy.
+
+### Enforcement
+
+These get wired up when the app is scaffolded.
+
+| Check | Catches | Runs |
+| --- | --- | --- |
+| `tsc` | type errors | before finishing, CI |
+| Biome | format, lint, basic accessibility | on edit, on commit, CI |
+| Repo script | hex colors, imports from `src/`, missing docs page | CI |
+| Vitest, with `userEvent` for clicks and keys | state and async behaviour | before finishing, CI |
+| Playwright with axe | keyboard and accessibility failures | CI |
+| Size check | over budget (start at 5 kB gzipped, without `motion`) | CI |
+| Fresh-app copy | files that do not stand alone | CI |
+| Maintainer review | design, naming, anything the tools miss | every pull request |
+
+### Definition of done
+
+- [ ] `spec.md` written with the component and matches it
+- [ ] Works on React 18 and 19
+- [ ] All states work, including failure and slow network
+- [ ] Keyboard, screen reader labels, 44px targets, reduced motion
+- [ ] Light and dark, at 320, 768 and 1280 wide
+- [ ] Still smooth on a throttled CPU
+- [ ] Unit tests for state, axe check on the demo
+- [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`
+- [ ] `pnpm check:fresh` passes: copied into a new Next.js app, it builds
+- [ ] `pnpm check:browser` passes
+- [ ] Works when the user only changes `--butterui-*`
+- [ ] Docs page, `llms.txt` line, landing demo
+
+Supported browsers match Tailwind CSS 4: Safari 16.4, Chrome 111, Firefox 128.
 
 ## Commit convention
 

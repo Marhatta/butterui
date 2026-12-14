@@ -22,25 +22,26 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
 1. **Files.**
 
    ```
-   registry/components/<name>/
+   components/<name>/
      spec.md
      <name>.tsx
-     demo.tsx
      <name>.test.tsx
-   content/docs/components/<name>.mdx
+     docs.mdx
+     examples/
+       demo.tsx
+       preview.tsx
    ```
 
    Write `spec.md` first, using the `component-spec` skill, and carry on without stopping. Every file a user copies starts with the component's name, or `use-`, so two components never clash.
 
-2. **Component file.** Follow the spec. Load the `butter-motion` skill before writing animation code. Follow `docs/code-standards.md`. The file must work when pasted into an app that has only `lib/butter-motion.ts` and `lib/utils.ts`: no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
+2. **Component file.** Follow the spec. Load the `butter-motion` skill before writing animation code. Follow the code standards in `CONTRIBUTING.md`. The file must work when pasted into an app that has only `lib/butter-motion.ts` and `lib/utils.ts` (from `components/shared/`): no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
 
 3. **Demo.** Shows every state from the spec, with controls to force slow and failing paths.
 
 4. **Tests.** One test for each status in the spec, plus presses while busy.
 
-5. **Docs page.** Follow the `docs-voice` skill. Order: live demo, install (dependencies, then the files to copy), usage, props table, states, keyboard map, tokens, reduced-motion note. The frontmatter holds:
-   - `category`: reuse one already used by another page.
-   - `useWhen` and `avoidWhen`: copied from the spec. The nav and `llms.txt` are built from these.
+5. **Docs page.** Follow the `docs-voice` skill. Copy the layout of `components/async-button/docs.mdx`. The Manual install tab shows only the component file and links to Installation for the one-time setup. Icons are inline SVGs from Lucide at the bottom of the component file. The frontmatter holds:
+   - `useWhen` and `avoidWhen`: copied from the spec. The page shows them in a box under the title.
 
 ## After
 

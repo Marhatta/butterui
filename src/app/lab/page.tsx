@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import AsyncButtonDemo from "@/registry/components/async-button/demo";
+import AsyncButtonDemo from "@/components/async-button/examples/demo";
 
 /** Development-only page that shows every component state. */
 export default function LabPage() {

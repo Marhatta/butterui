@@ -1,0 +1,70 @@
+---
+title: Theming
+description: Set your colors and corners once. Every component follows.
+---
+
+ButterUI components never use fixed colors. They read a short list of CSS variables, called tokens, that you add once during [Installation](/docs/installation). Change a token, and every component in your app updates. You don't need to edit component files or pass class names.
+
+## Change the brand color
+
+Most apps only need to change one token. Open your global CSS file and set `--butterui-primary` to your brand color. Then set `--butterui-primary-foreground` to a color that is easy to read on top of it.
+
+```css
+:root {
+  --butterui-primary: #2563eb;
+  --butterui-primary-foreground: #ffffff;
+}
+```
+
+Every button, spinner and highlight now uses your color.
+
+## Change the corners
+
+`--butterui-radius` sets how round corners are. Use `0` for square corners.
+
+```css
+:root {
+  --butterui-radius: 0.75rem;
+}
+```
+
+## Dark mode
+
+Dark values live in the `.dark` block. Add the `dark` class to `<html>`, or to any element, and everything inside switches. If you already use a theme library that sets `.dark`, it works as is.
+
+```css
+.dark {
+  --butterui-primary: #60a5fa;
+  --butterui-primary-foreground: #0b1220;
+}
+```
+
+## Tokens
+
+| Token                           | Used for                                         |
+| ------------------------------- | ------------------------------------------------ |
+| `--butterui-background`         | The page, behind everything else.                |
+| `--butterui-surface`            | Cards, popovers and dialogs.                     |
+| `--butterui-raised`             | Hover states, tracks and chips.                  |
+| `--butterui-foreground`         | Default text and icons.                          |
+| `--butterui-primary`            | The main action, such as a Save button.          |
+| `--butterui-primary-foreground` | Text and icons on top of primary.                |
+| `--butterui-danger`             | Errors and failed actions.                       |
+| `--butterui-muted`              | Secondary text, such as hints and descriptions.  |
+| `--butterui-border`             | Dividers and decorative borders.                 |
+| `--butterui-accent`             | Small highlighted text and links.                |
+| `--butterui-accent-fill`        | Progress bars and other large accents.           |
+| `--butterui-ring`               | The keyboard focus outline.                      |
+| `--butterui-radius`             | Corner radius.                                   |
+
+Text tokens should keep at least 4.5:1 contrast with the background they sit on, and the ring at least 3:1. Check your colors with a contrast checker when you change them.
+
+## Icons
+
+Components draw their own icons, such as the tick and the spinner, as plain SVGs at the bottom of the component file. There is no icon package to install, and they work next to any icon set you already use. They take their color from the text around them.
+
+To use different icons, replace the SVG in that section of the file. The default shapes come from [Lucide](https://lucide.dev).
+
+## Tailwind classes
+
+The tokens also create Tailwind classes, such as `bg-butterui-primary` and `text-butterui-muted`. Use them in your own code to match the components.

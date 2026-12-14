@@ -1,8 +1,10 @@
 "use client";
 
-import { Upload } from "lucide-react";
 import { useState } from "react";
-import { AsyncButton, type AsyncButtonStatus } from "./async-button";
+import {
+  AsyncButton,
+  type AsyncButtonStatus,
+} from "@/components/async-button/async-button";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -69,7 +71,19 @@ export default function AsyncButtonDemo() {
           </Example>
           <Example caption="your icon">
             <AsyncButton>
-              <Upload />
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12" />
+                <path d="m17 8-5-5-5 5" />
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              </svg>
               Upload
             </AsyncButton>
           </Example>
