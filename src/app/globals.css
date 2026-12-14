@@ -79,3 +79,104 @@
   outline-offset: -4px;
   border-radius: 0.5rem;
 }
+
+/*
+ * Landing page type. Fraunces at full softness for big headings, and the
+ * italic with its "wonky" letters for the word we want to stress.
+ */
+@utility font-display-soft {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-weight: 350;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0,
+    "opsz" 144;
+}
+
+@utility font-display-wonk {
+  font-style: italic;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 1,
+    "opsz" 144;
+}
+
+/* The soft lift used by cards, toasts and panels on the landing page. */
+@utility shadow-card {
+  box-shadow:
+    0 0 0 1px var(--butterui-border),
+    0 10px 30px color-mix(in oklab, var(--butterui-foreground) 8%, transparent);
+}
+
+/*
+ * The logo's gold dot drops in once, squashes as it lands, and settles.
+ * From the brand guide. Add .butterui-dot to the logo's circle.
+ */
+.butterui-dot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: butterui-dot 700ms 200ms both;
+}
+
+@keyframes butterui-dot {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  55% {
+    transform: translateY(0) scale(1.25, 0.78);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* FAQ answers open and close smoothly, in browsers that support it. Only the FAQ uses .faq-item. */
+:root {
+  interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 300ms ease,
+    content-visibility 300ms allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterui-dot {
+    animation: none;
+  }
+
+  .faq-item::details-content {
+    transition: none;
+  }
+
+  /* The undo toast's countdown line stays full instead of running out. */
+  .butterui-countdown-line {
+    animation: none;
+  }
+}
+
+/* The line under an undo toast, running out as time passes. Its length comes
+   from --countdown, set where the toast is used. */
+.butterui-countdown-line {
+  animation: butterui-countdown var(--countdown) linear forwards;
+}
+
+@keyframes butterui-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
