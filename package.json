@@ -12,6 +12,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "vitest run",
+    "check:llms": "node scripts/check-llms.mjs",
     "check:fresh": "node scripts/check-fresh.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "prepare": "lefthook install"

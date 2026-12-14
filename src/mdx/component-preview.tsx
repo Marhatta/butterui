@@ -1,3 +1,4 @@
+import { asMarkdown } from "fumadocs-core/server";
 import {
   CodeBlockTab,
   CodeBlockTabs,
@@ -6,7 +7,7 @@ import {
 } from "fumadocs-ui/components/codeblock";
 import { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc";
 import type { ReactNode } from "react";
-import { readSource } from "@/lib/read-source";
+import { readSource, readSourceAsMarkdown } from "@/lib/read-source";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,6 +24,9 @@ export async function ComponentPreview({
   children: ReactNode;
   className?: string;
 }) {
+  // In the Markdown copy for AI tools (src/lib/llms.ts), write the code out.
+  if (asMarkdown()) return readSourceAsMarkdown(path);
+
   const { code, lang } = await readSource(path);
 
   return (

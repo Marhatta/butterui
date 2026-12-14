@@ -27,3 +27,9 @@ export async function readSource(file: string) {
     name: path.basename(file),
   };
 }
+
+/** A file from this repo as a Markdown code block, for the AI copy of a page. */
+export async function readSourceAsMarkdown(file: string) {
+  const { code, lang, name } = await readSource(file);
+  return `\`\`\`${lang} title="${name}"\n${code}\n\`\`\`\n`;
+}
