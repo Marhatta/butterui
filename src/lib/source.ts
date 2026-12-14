@@ -10,13 +10,22 @@ const schema = pageSchema.extend({
 
 const guides = defineDocs({
   dir: "docs",
-  docs: { schema },
+  docs: {
+    schema,
+    // Also make a Markdown copy of each page, for AI tools (see llms.ts).
+    postprocess: { includeProcessedMarkdown: true },
+  },
   meta: { schema: metaSchema },
 });
 
 const components = defineDocs({
   dir: "components",
-  docs: { schema, files: ["*/docs.mdx"] },
+  docs: {
+    schema,
+    files: ["*/docs.mdx"],
+    // Also make a Markdown copy of each page, for AI tools (see llms.ts).
+    postprocess: { includeProcessedMarkdown: true },
+  },
   meta: { schema: metaSchema, files: [] },
 });
 

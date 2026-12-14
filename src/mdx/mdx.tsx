@@ -5,8 +5,6 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 import { TypeTable } from "fumadocs-ui/components/type-table";
 import defaultComponents from "fumadocs-ui/mdx";
 import type { MDXComponents } from "mdx/types";
-import { ComponentPreview } from "./component-preview";
-import { ComponentSource } from "./component-source";
 
 /** The components every docs page can use without importing them. */
 export function getMDXComponents(components?: MDXComponents) {
@@ -14,8 +12,6 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultComponents,
     Accordion,
     Accordions,
-    ComponentPreview,
-    ComponentSource,
     File,
     Files,
     Folder,
