@@ -200,7 +200,7 @@ function Stack({
   className?: string;
 }) {
   return (
-    <span className={cn("inline-grid", className)}>
+    <span className={cn("inline-grid justify-items-center", className)}>
       {items.map((item, index) => (
         <motion.span
           // The items never reorder, so the position is a stable key.
