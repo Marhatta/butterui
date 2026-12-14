@@ -70,7 +70,7 @@ Only `transform` and `opacity` animate. Any motion can turn back halfway.
 - 36px tall. An invisible area around it makes the tap area 44px tall.
 - Look: gold with a soft light from above, a crisp edge and a warm shadow. Error is flat.
 - Colors: `--butterui-primary` (gold fill), `primary-foreground` (dark text and icons), `danger` (error), `surface` (under the error fill) and `ring` (focus outline). Corners: `radius`.
-- Icons come from `lucide-react`.
+- The tick, alert and spinner are plain SVGs at the bottom of the file, with paths from Lucide. No icon package is needed.
 
 ## Done when
 

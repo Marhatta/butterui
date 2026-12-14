@@ -16,9 +16,9 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
-      "@/lib/butter-motion": ["./registry/lib/butter-motion.ts"],
-      "@/lib/utils": ["./registry/lib/utils.ts"],
-      "@/registry/*": ["./registry/*"],
+      "@/lib/butter-motion": ["./components/shared/butter-motion.ts"],
+      "@/lib/utils": ["./components/shared/utils.ts"],
+      "@/components/*": ["./components/*"],
       "@/tests/*": ["./tests/*"],
       "@/*": ["./src/*"]
     }

@@ -36,7 +36,7 @@ Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fon
 
 ## Tokens
 
-All color values live in `registry/styles/tokens.css`. To rebrand, change these variables.
+All color values live in `components/shared/tokens.css`. To rebrand, change these variables.
 
 ```css
 :root {
@@ -109,7 +109,7 @@ To use your existing shadcn theme, map each ButterUI token to your own. Any toke
 All components use these shared springs instead of per-component values.
 
 ```ts
-// registry/lib/butter-motion.ts
+// components/shared/butter-motion.ts
 
 export const butterSpring = {
   type: "spring" as const,

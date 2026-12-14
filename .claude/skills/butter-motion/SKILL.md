@@ -7,7 +7,7 @@ description: ButterUI's motion rules. Use whenever writing or reviewing animatio
 
 Motion is the product. If it stutters, snaps back wrong or ignores reduced motion, the component isn't done, however good it looks in a still frame.
 
-Springs live in `registry/lib/butter-motion.ts`. Import them; never inline stiffness or damping numbers in a component. If none of the three fits, say so and propose a change to the shared file instead.
+Springs live in `components/shared/butter-motion.ts`. Import them; never inline stiffness or damping numbers in a component. If none of the three fits, say so and propose a change to the shared file instead.
 
 ## Picking a spring
 
