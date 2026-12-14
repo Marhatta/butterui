@@ -44,7 +44,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       {/* Browser extensions add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
-        <RootProvider>{children}</RootProvider>
+        {/* Light by default. People can switch, and the choice is remembered. */}
+        <RootProvider theme={{ defaultTheme: "light", enableSystem: false }}>
+          {children}
+        </RootProvider>
       </body>
     </html>
   );
