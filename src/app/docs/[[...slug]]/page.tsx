@@ -9,10 +9,30 @@ import {
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_NAME } from "@/lib/site";
 import { source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx/mdx";
 
 type Props = { params: Promise<{ slug?: string[] }> };
+
+/** Each docs page gets its own title, description and address from its front matter. */
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const page = source.getPage((await params).slug);
+  if (!page) notFound();
+  const { title, description } = page.data;
+  return {
+    title,
+    description,
+    alternates: { canonical: page.url },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url: page.url,
+    },
+  };
+}
 
 export default async function Page({ params }: Props) {
   const page = source.getPage((await params).slug);
@@ -61,11 +81,4 @@ export default async function Page({ params }: Props) {
 
 export function generateStaticParams() {
   return source.generateParams();
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = source.getPage((await params).slug);
-  if (!page) notFound();
-
-  return { title: page.data.title, description: page.data.description };
 }
