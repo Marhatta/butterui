@@ -1,0 +1,90 @@
+---
+title: Installation
+description: Set up your project once. After that, adding a component is a copy and paste.
+---
+
+import { ComponentSource } from "@/mdx/component-source";
+
+<Tabs items={["With AI", "Manual"]}>
+<Tab value="With AI">
+
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+
+```txt
+Set up ButterUI in my project. Follow https://butterui.dev/docs/installation.md
+```
+
+</Tab>
+<Tab value="Manual">
+
+Every ButterUI component uses the same few packages, helpers and colors. You add those once, here. After that, each component is one file that you copy from its page.
+
+This guide assumes you already have a React project with Tailwind CSS 4.
+
+<Callout type="warn" title="Tailwind CSS 3 is not supported">
+  ButterUI uses Tailwind CSS 4 features. Upgrade first, then come back here.
+</Callout>
+
+<Steps>
+<Step>
+
+### Install the packages
+
+```npm
+npm install motion clsx tailwind-merge
+```
+
+[Motion](https://motion.dev) runs the animations. `clsx` and `tailwind-merge` combine class names, so a class you pass in wins over the default.
+
+</Step>
+<Step>
+
+### Add the helpers
+
+Create these two files in your `lib/` folder.
+
+<ComponentSource path="components/shared/butter-motion.ts" />
+
+`butter-motion.ts` holds the shared springs, so every component moves the same way.
+
+<ComponentSource path="components/shared/utils.ts" />
+
+`utils.ts` exports `cn`, which combines class names. If you already have a `cn` helper, for example from shadcn/ui, keep yours.
+
+Components import these files as `@/lib/butter-motion` and `@/lib/utils`. If your project doesn't use the `@/` alias, change those imports after you copy a component.
+
+</Step>
+<Step>
+
+### Add the colors
+
+Paste this into your global CSS file, below `@import "tailwindcss"`.
+
+<ComponentSource path="components/shared/tokens.css" />
+
+These variables set every color in ButterUI. To use your brand color, change `--butterui-primary`. Every component follows, so you never edit component files to restyle them. See [Theming](/docs/theming).
+
+</Step>
+<Step>
+
+### Add a component
+
+You're ready. Open a component page, such as [Async button](/docs/components/async-button), and copy its file into `components/butterui/`.
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <File name="async-button.tsx" />
+    </Folder>
+  </Folder>
+  <Folder name="lib" defaultOpen>
+    <File name="butter-motion.ts" />
+    <File name="utils.ts" />
+  </Folder>
+</Files>
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>

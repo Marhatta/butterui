@@ -1,7 +1,7 @@
 ---
 paths:
-  - "registry/**/*.tsx"
-  - "registry/lib/butter-motion.ts"
+  - "components/**/*.tsx"
+  - "components/shared/butter-motion.ts"
   - "src/**/*.tsx"
 ---
 

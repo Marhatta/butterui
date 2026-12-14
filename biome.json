@@ -34,7 +34,7 @@
   },
   "overrides": [
     {
-      "includes": ["registry/**"],
+      "includes": ["components/**"],
       "linter": {
         "rules": {
           "style": {
@@ -45,13 +45,13 @@
                   {
                     "group": [
                       "@/app/**",
-                      "@/components/**",
+                      "@/mdx/**",
                       "@/lib/**",
                       "!@/lib/butter-motion",
                       "!@/lib/utils",
                       "**/src/**"
                     ],
-                    "message": "registry/ files are copied into other apps, so they can't import from src/."
+                    "message": "components/ files are copied into other apps, so they can't import from src/."
                   }
                 ]
               }
