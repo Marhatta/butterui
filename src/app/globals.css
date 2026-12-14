@@ -1,5 +1,33 @@
 @import "tailwindcss";
-@import "../../registry/styles/tokens.css";
+@import "../../components/shared/tokens.css";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+
+/*
+ * Docs theme. Fumadocs reads its own --color-fd-* variables. Each one points at
+ * a ButterUI token, so the docs follow the same colors as the components and
+ * switch with .dark. Gold text uses the accent token, which has enough contrast
+ * on the page color.
+ */
+:root,
+.dark {
+  --color-fd-background: var(--butterui-background);
+  --color-fd-foreground: var(--butterui-foreground);
+  --color-fd-muted: var(--butterui-raised);
+  --color-fd-muted-foreground: var(--butterui-muted);
+  --color-fd-popover: var(--butterui-surface);
+  --color-fd-popover-foreground: var(--butterui-foreground);
+  --color-fd-card: var(--butterui-surface);
+  --color-fd-card-foreground: var(--butterui-foreground);
+  --color-fd-border: var(--butterui-border);
+  --color-fd-primary: var(--butterui-accent);
+  --color-fd-primary-foreground: var(--butterui-background);
+  --color-fd-secondary: var(--butterui-raised);
+  --color-fd-secondary-foreground: var(--butterui-foreground);
+  --color-fd-accent: var(--butterui-raised);
+  --color-fd-accent-foreground: var(--butterui-foreground);
+  --color-fd-ring: var(--butterui-ring);
+}
 
 /* Makes dark: follow the .dark class. Tailwind follows the OS setting by default. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -29,4 +57,25 @@
     background-color: var(--butterui-background);
     color: var(--butterui-foreground);
   }
+}
+
+/* Page titles use the display font, like the rest of the website. */
+#nd-page h1 {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-weight: 350;
+  font-variation-settings:
+    "SOFT" 70,
+    "WONK" 0;
+  letter-spacing: -0.01em;
+}
+
+/* Tabs show a focus ring for the keyboard only, not after a mouse click. */
+#nd-page [role="tab"]:focus {
+  outline: none;
+}
+
+#nd-page [role="tab"]:focus-visible {
+  outline: 2px solid var(--butterui-ring);
+  outline-offset: -4px;
+  border-radius: 0.5rem;
 }

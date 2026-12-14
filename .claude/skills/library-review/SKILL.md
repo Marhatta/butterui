@@ -24,8 +24,8 @@ Otherwise review everything on this branch:
 
 ## Steps
 
-1. Read `AGENTS.md`, `docs/code-standards.md` and `docs/design.md`. For motion, also read the `butter-motion` skill. These are the rules. Do not invent new ones.
-2. Read each changed file in full, not only the diff. For a component, read its whole folder, `spec.md` first, and the files it imports from `registry/`.
+1. Read `AGENTS.md`, the code standards in `CONTRIBUTING.md` and `DESIGN.md`. For motion, also read the `butter-motion` skill. These are the rules. Do not invent new ones.
+2. Read each changed file in full, not only the diff. For a component, read its whole folder, `spec.md` first, and the files it imports from `components/shared/`.
 3. Run `pnpm typecheck`, `pnpm lint` and `pnpm test`. Report what fails. Do not report style the tools already pass.
 4. Go through the checks below.
 5. Try to disprove each finding before you keep it. Read the code again, or run something.

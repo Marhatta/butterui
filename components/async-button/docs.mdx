@@ -1,0 +1,232 @@
+---
+title: Async button
+description: A button that shows people their action is working, done or failed.
+useWhen: A press starts a task that takes time and can fail, such as saving or uploading.
+avoidWhen: The action is instant (use a normal button), or it opens another page (use a link).
+---
+
+import AsyncButtonForm from "./examples/form";
+import AsyncButtonIcon from "./examples/icon";
+import AsyncButtonLabels from "./examples/labels";
+import AsyncButtonPreview from "./examples/preview";
+import AsyncButtonStatuses from "./examples/statuses";
+
+<ComponentPreview path="components/async-button/examples/preview.tsx" className="min-h-56">
+  <AsyncButtonPreview />
+</ComponentPreview>
+
+Use it for any action that takes a moment, such as saving a form or uploading a file. While the task runs, the button shows a spinner. When it's done, it shows a tick. If it fails, it turns red and offers a retry.
+
+The button doesn't run the task itself. Your app does the work and tells the button what to show, using the `status` prop. That keeps the button simple, and it works with any way you fetch data.
+
+## Installation
+
+<Tabs items={["With AI", "Manual"]}>
+<Tab value="With AI">
+
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+
+```txt
+Add the ButterUI async button to my project. Follow https://butterui.dev/docs/components/async-button.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+
+</Tab>
+<Tab value="Manual">
+
+If this is your first ButterUI component, follow [Installation](/docs/installation) once. Then create `components/butterui/async-button.tsx` and paste in this code.
+
+<ComponentSource path="components/async-button/async-button.tsx" />
+
+</Tab>
+</Tabs>
+
+## Usage
+
+Keep the status in state. Set it to `pending` when the task starts, then to `success` or `error` when it ends.
+
+```tsx
+import { useState } from "react";
+import {
+  AsyncButton,
+  type AsyncButtonStatus,
+} from "@/components/butterui/async-button";
+
+export function SaveButton() {
+  const [status, setStatus] = useState<AsyncButtonStatus>("idle");
+
+  async function save() {
+    setStatus("pending");
+    try {
+      await saveChanges();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <AsyncButton status={status} onClick={save}>
+      Save
+    </AsyncButton>
+  );
+}
+```
+
+The button stays on `success` until you change it. To go back to `idle`, set the status again, for example after two seconds.
+
+If you use a form or data library, you don't need your own state. Pass its pending and error values to `status` instead.
+
+## Examples
+
+### Statuses
+
+The button has four statuses. People can only press it in `idle` and `error`, so a task can't start twice.
+
+<ComponentPreview path="components/async-button/examples/statuses.tsx">
+  <AsyncButtonStatuses />
+</ComponentPreview>
+
+| Status    | Shows                                 | A press                               |
+| --------- | ------------------------------------- | ------------------------------------- |
+| `idle`    | Your text.                            | Calls `onClick`.                      |
+| `pending` | A spinner, and `pendingLabel` if set. | Does nothing.                         |
+| `success` | A tick, and `successLabel` if set.    | Does nothing.                         |
+| `error`   | An alert icon and `errorLabel`.       | Calls `onClick`, so people can retry. |
+
+While the button is `pending` or `success`, a press does nothing. It also won't submit a form.
+
+### Labels
+
+Use `pendingLabel`, `successLabel` and `errorLabel` to put text beside the icon.
+
+<ComponentPreview path="components/async-button/examples/labels.tsx">
+  <AsyncButtonLabels />
+</ComponentPreview>
+
+Without labels, `pending` and `success` show only the icon. Screen readers still hear "Working" and "Done". The error label is "Retry" unless you change it.
+
+### Icon
+
+Put any icon before the text, from any icon library or your own SVG. It gets the same size as the status icons.
+
+<ComponentPreview path="components/async-button/examples/icon.tsx">
+  <AsyncButtonIcon />
+</ComponentPreview>
+
+### Form
+
+Inside a form, set `type="submit"`. Your submit handler sets the status, the same way as above.
+
+<ComponentPreview path="components/async-button/examples/form.tsx">
+  <AsyncButtonForm />
+</ComponentPreview>
+
+## API Reference
+
+`AsyncButton` accepts every `<button>` prop, including `ref` and `className`. The exceptions are `onDrag`, `onDragStart`, `onDragEnd` and `onAnimationStart`, which Motion uses for its own events.
+
+<TypeTable
+  type={{
+    status: {
+      description: "What the button shows. Your app decides when it changes.",
+      type: '"idle" | "pending" | "success" | "error"',
+      default: '"idle"',
+    },
+    pendingLabel: {
+      description: "Text beside the spinner.",
+      type: "ReactNode",
+    },
+    successLabel: {
+      description: "Text beside the tick.",
+      type: "ReactNode",
+    },
+    errorLabel: {
+      description: "Text beside the alert icon.",
+      type: "ReactNode",
+      default: '"Retry"',
+    },
+    type: {
+      description: "The native button type.",
+      type: '"button" | "submit" | "reset"',
+      default: '"button"',
+    },
+  }}
+/>
+
+`aria-disabled` set by your app also blocks presses.
+
+### Data attributes
+
+| Attribute     | Values                                          |
+| ------------- | ----------------------------------------------- |
+| `data-status` | `idle`, `pending`, `success` or `error`. The status being shown. |
+
+### Output
+
+The component renders two elements: the button, and a visually hidden status line right after it for screen readers. In a `space-x-*` row or a button group, wrap it in a `div`.
+
+## Accessibility
+
+The button is a native `<button>`, so it works with a keyboard and screen readers out of the box. While it is busy, it uses `aria-disabled` instead of `disabled`. That keeps keyboard focus on the button, so people don't lose their place.
+
+### Keyboard Interactions
+
+| Key              | Description                                  |
+| ---------------- | -------------------------------------------- |
+| `Tab`            | Moves focus to the button.                   |
+| `Enter`, `Space` | Presses the button, unless it is busy.       |
+
+### Screen readers
+
+Each time the status changes, screen readers read the new label, so people know the task is running, done or failed. An error is read as "Failed." followed by the label. Going back to `idle` is silent.
+
+### Size and contrast
+
+- The button is 36px tall. An invisible area around it makes the tap area 44px tall.
+- Its size does not change between statuses, so nothing around it moves.
+- In high contrast mode (forced colors) it shows a border, because shadows are removed there.
+
+## Motion
+
+Each animation is short and has a calmer version for people who turn on reduced motion in their system settings.
+
+| What          | Motion                                                     | Reduced motion        |
+| ------------- | ---------------------------------------------------------- | --------------------- |
+| Press         | Shrinks to 98%.                                            | None.                 |
+| Label change  | Cross-fades. The new icon grows from 70%.                  | Changes at once.      |
+| Error         | Shakes left and right, like a "no".                        | None.                 |
+| Spinner       | Spins.                                                     | Fades in and out.     |
+
+The spinner waits 150ms, so a fast task never flashes it. Once shown, it stays for at least 400ms. Only `transform` and `opacity` animate, and any motion can turn back halfway.
+
+## Customization
+
+You don't need to edit this file to match your brand. The button takes its colors and corners from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+
+| Token                           | Used for               |
+| ------------------------------- | ---------------------- |
+| `--butterui-primary`            | Fill, edge and shadow  |
+| `--butterui-primary-foreground` | Text and icons         |
+| `--butterui-danger`             | Error text, icon, edge |
+| `--butterui-surface`            | Under the error fill   |
+| `--butterui-ring`               | Focus outline          |
+| `--butterui-radius`             | Corners                |
+
+For a one-off change, `className` works as usual. For example, `className="w-full"` makes the button fill its container.
+
+## Troubleshooting
+
+<Accordions type="single">
+<Accordion title="The spinner does not show">
+
+The spinner waits 150ms before it appears. If the task finishes sooner, the button goes straight to the result. This is on purpose: a spinner that flashes for a split second looks like a glitch.
+
+</Accordion>
+<Accordion title="The status line breaks my button group">
+
+The component adds a hidden status line right after the button, for screen readers. Layouts that style every child, such as `space-x-*`, count it as a second item. Wrap the button in a `div` to fix this.
+
+</Accordion>
+</Accordions>

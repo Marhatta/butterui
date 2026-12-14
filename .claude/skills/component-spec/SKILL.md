@@ -7,7 +7,7 @@ description: Write or change a ButterUI component's spec.md, together with its c
 
 `spec.md` says how a component works. The tests check it and the docs use it. Write it in the same step as the code, so the maintainer reviews both together.
 
-It lives at `registry/components/<name>/spec.md`. Read `docs/code-standards.md` and `docs/design.md` first if you haven't this session.
+It lives at `components/<name>/spec.md`. Read the code standards in `CONTRIBUTING.md` and `DESIGN.md` first if you haven't this session.
 
 ## Before writing
 

@@ -5,7 +5,7 @@ description: Check a ButterUI component against the definition of done and repor
 
 # Done check
 
-A component is done when every item in the definition of done (`docs/code-standards.md`) has evidence behind it. "Should work" is not evidence. Output, a screenshot or a file reference is.
+A component is done when every item in the definition of done (in the "Code standards" section of `CONTRIBUTING.md`) has evidence behind it. "Should work" is not evidence. Output, a screenshot or a file reference is.
 
 Take the component name as the argument. Read its `spec.md` first; the spec defines what "all states" means.
 
@@ -34,7 +34,7 @@ End with the fails and not-checked items as a short list of what to do next.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
 8. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
 9. **Types and lint.** `<fill in: typecheck>` and `<fill in: lint>` clean. No `any`, no unexplained `as`.
-10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `registry/` to `src/` imports, docs page present.
+10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `components/` to `src/` imports, docs page present.
 11. **Size.** `<fill in: size check>` under budget (5 kB gzipped without `motion`).
 12. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:browser` (with `pnpm dev` running) checks the `/lab` page. Don't run either yourself unless asked: remind the user to run both once the tests pass.
 13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right.

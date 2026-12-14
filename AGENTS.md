@@ -1,6 +1,6 @@
 # ButterUI
 
-Copy-paste React (18.2 and 19) + Tailwind 4 components with motion, published at butterui.dev. People paste these files straight into their apps, so every file has to stand on its own.
+Copy-paste React (18 and 19) + Tailwind 4 components with motion, published at butterui.dev. People paste these files straight into their apps, so every file has to stand on its own.
 
 ## Commands
 
@@ -20,11 +20,11 @@ Copy-paste React (18.2 and 19) + Tailwind 4 components with motion, published at
 - Components handle UI and UI states only. Async UI shows idle, pending, success and error, and the app runs the task.
 - `"use client"` only where state, effects or browser APIs need it.
 - No new dependency without approval.
-- `registry/` never imports from `src/`.
+- `components/` never imports from `src/`.
 - A published component name never changes. People's imports and docs links point at it.
 
 ## Where to look
 
-- `docs/code-standards.md` before writing code
-- `docs/architecture.md` for folders, the registry, and adding a component
-- `docs/design.md` for tokens, type and motion
+- `CONTRIBUTING.md`, section "Code standards", before writing code
+- `ARCHITECTURE.md` for folders and adding a component
+- `DESIGN.md` for tokens, type and motion
