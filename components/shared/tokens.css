@@ -6,7 +6,8 @@
  * is named after.
  */
 
-:root {
+:root,
+.light {
   /* Page background, behind everything else. */
   --butterui-background: #f7f5f0;
 
