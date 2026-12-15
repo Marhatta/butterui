@@ -1,0 +1,14 @@
+{
+  "name": "butterui-react-18",
+  "private": true,
+  "description": "React 18, used only to run the component tests on it.",
+  "dependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "lucide-react": "^1.91.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

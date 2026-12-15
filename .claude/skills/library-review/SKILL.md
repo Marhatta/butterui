@@ -43,7 +43,7 @@ Do not edit, format or commit anything. Keep scratch files outside the repo.
 | Motion | Shared springs, transform and opacity only, can reverse halfway, reduced motion, nothing animating while hidden. |
 | Styling and tokens | `--butterui-*` only, works when the user changes just the tokens, `cn()` lets their classes win, no layout shift between states. |
 | Copy-paste safety | Stands alone when pasted. No imports from `src/` or other components. Every dependency and token it needs is listed. No assumption about the user's global CSS. |
-| React and SSR | React 18.2 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
+| React and SSR | React 18 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
 | Dependencies and size | Nothing new without approval. No heavy import for a small job. |
 | Security | No `dangerouslySetInnerHTML`, no unchecked URLs or HTML from props, no secrets, no network calls. |
 | Tests | Do they fail if the behaviour breaks? Which line of the spec has no test? |

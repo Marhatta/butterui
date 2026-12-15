@@ -8,15 +8,16 @@ The website and the docs are a single Next.js app. Everything about a component 
 components                 the library
 ├── <name>                 everything about one component
 │   ├── <name>.tsx         the file people copy
+│   ├── use-*.ts           hooks only this component uses, copied next to it
 │   ├── <name>.test.tsx    tests
 │   ├── docs.mdx           its docs page
-│   ├── spec.md            anatomy, states, keyboard, motion
 │   └── examples           live demos on its docs page
 │       ├── demo.tsx       every state, for /lab and check-fresh
 │       └── preview.tsx    the example at the top of the docs page
 └── shared                 copied once per project
     ├── butter-motion.ts   shared springs
     ├── utils.ts           cn()
+    ├── hooks              hooks two or more components use, copied to hooks/
     └── tokens.css         colors and radius
 docs                       pages that aren't about one component
 src                        the website, never copied
@@ -25,6 +26,7 @@ src                        the website, never copied
 └── lib                    loads the docs pages and builds the Markdown for AI tools
 scripts                    check-fresh, check-browser
 tests                      shared test setup
+└── react-18               React 18, only to run the component tests on it
 ```
 
 ## Rules
@@ -42,7 +44,7 @@ tests                      shared test setup
 | Motion     | `motion`                                        |
 | Docs       | Fumadocs 16                                     |
 | Primitives | Native HTML, Base UI for overlays               |
-| Icons      | Inline SVGs in each component, paths from Lucide |
+| Icons      | `lucide-react`                                  |
 | Tooling    | pnpm, Biome, Vitest, Playwright with axe        |
 
 ## Distribution
@@ -51,13 +53,15 @@ Components are copied from their docs page. There is no CLI or package to instal
 
 People set up a project once, as described on the Installation page (`docs/installation.mdx`):
 
-1. Install `motion`, `clsx` and `tailwind-merge`.
-2. Copy the `.ts` and `.tsx` files from `components/shared/` into their `lib/` folder.
+1. Install `motion`, `lucide-react`, `clsx` and `tailwind-merge`.
+2. Copy `butter-motion.ts` and `utils.ts` from `components/shared/` into their `lib/` folder.
 3. Paste `components/shared/tokens.css` into their global CSS file.
 
-After that, each component is one file, copied to `components/butterui/<name>.tsx`.
+After that, people copy each component from its docs page. A single-file component is saved as `components/butterui/<name>.tsx`. A component with its own hook is saved as a folder, `components/butterui/<name>/`, with the same files it has here. No barrel (`index.ts`) files.
 
-Components import `@/lib/butter-motion` and `@/lib/utils`, the paths they have after copying. In this repo, `tsconfig.json` points those paths at `components/shared/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
+A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/hooks/use-*`) and gets its own page in `docs/hooks/`. Component pages then link to that page instead of repeating the code. `pnpm check:fresh` fails if a component imports a file its page does not cover.
+
+Components import `@/lib/butter-motion`, `@/lib/utils` and `@/hooks/use-*`, the paths they have after copying. In this repo, `tsconfig.json` points those paths at `components/shared/` and `components/shared/hooks/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
 
 ## Docs and AI tools
 

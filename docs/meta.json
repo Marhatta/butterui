@@ -1,1 +1,11 @@
-{ "pages": ["index", "installation", "theming", "---Components---", "..."] }
+{
+  "pages": [
+    "index",
+    "installation",
+    "theming",
+    "---Components---",
+    "...",
+    "---Hooks---",
+    "...hooks"
+  ]
+}
