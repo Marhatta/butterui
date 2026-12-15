@@ -155,7 +155,7 @@ These get wired up when the app is scaffolded.
 - [ ] Light and dark, at 320, 768 and 1280 wide
 - [ ] Still smooth on a throttled CPU
 - [ ] `<name>.test.tsx` for states and behavior, and `<name>.browser.test.tsx` for real Chrome: axe, focus, tap areas, reduced motion
-- [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`
+- [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`. A shared hook's rules are tested once, in its own test file, not again in each component
 - [ ] `pnpm check:fresh` passes: copied into a new Next.js app, it builds
 - [ ] Works when the user only changes `--butterui-*`
 - [ ] Docs page, `llms.txt` line, landing demo

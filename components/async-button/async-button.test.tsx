@@ -1,19 +1,10 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
-import { afterEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { expectServerMatch, fakeClock, passTime } from "@/tests/helpers";
+import { reducedMotion } from "@/tests/motion";
 import { AsyncButton, type AsyncButtonStatus } from "./async-button";
-
-// Lets a test turn on the "Reduce Motion" system setting.
-const motionSetting = vi.hoisted(() => ({ reduced: false }));
-vi.mock("motion/react", async (original) => ({
-  ...(await original<typeof import("motion/react")>()),
-  useReducedMotion: () => motionSetting.reduced,
-}));
-afterEach(() => {
-  motionSetting.reduced = false;
-});
 
 const saveButton = (status: AsyncButtonStatus, onClick?: () => void) => (
   <AsyncButton status={status} onClick={onClick}>
@@ -104,20 +95,6 @@ test("a very quick task never shows the spinner", () => {
   expect(button().dataset.status).toBe("success");
 });
 
-test("a spinner stays long enough to be seen", () => {
-  fakeClock();
-  const view = render(saveButton("idle"));
-  view.rerender(saveButton("pending"));
-  passTime(150);
-
-  view.rerender(saveButton("success"));
-  passTime(399);
-  expect(button().dataset.status).toBe("pending");
-
-  passTime(1);
-  expect(button().dataset.status).toBe("success");
-});
-
 test("shows your own words", () => {
   render(
     <AsyncButton status="success" successLabel="Saved">
@@ -142,7 +119,7 @@ test("passes ref and className to the button", () => {
 
 test("works with server rendering when Reduce Motion is on", async () => {
   await expectServerMatch(saveButton("idle"), () => {
-    motionSetting.reduced = true;
+    reducedMotion.on = true;
   });
 });
 
@@ -190,28 +167,6 @@ test("aria-disabled from your app blocks presses", async () => {
   expect(onClick).not.toHaveBeenCalled();
 });
 
-test("the spinner shows after 150ms, not before", () => {
-  fakeClock();
-  const view = render(saveButton("idle"));
-
-  view.rerender(saveButton("pending"));
-  passTime(149);
-  expect(button().dataset.status).toBe("idle");
-
-  passTime(1);
-  expect(button().dataset.status).toBe("pending");
-});
-
-test("a retry shows the spinner at once", () => {
-  fakeClock();
-  const view = render(saveButton("error"));
-
-  view.rerender(saveButton("pending"));
-  passTime(0);
-
-  expect(button().dataset.status).toBe("pending");
-});
-
 test("tells screen readers about success, and is silent at idle", () => {
   fakeClock();
   const view = render(saveButton("idle"));
@@ -256,16 +211,4 @@ test("idle, pending, error, pending, success ends on success", () => {
   expect(button().dataset.status).toBe("success");
   passTime(1000);
   expect(button().dataset.status).toBe("success");
-});
-
-test("a status that changes before the delay ends never shows a stale one", () => {
-  fakeClock();
-  const view = render(saveButton("idle"));
-
-  view.rerender(saveButton("pending"));
-  passTime(100);
-  view.rerender(saveButton("error"));
-  passTime(1000);
-
-  expect(button().dataset.status).toBe("error");
 });

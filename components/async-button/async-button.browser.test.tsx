@@ -1,24 +1,15 @@
 import { render } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import type { CSSProperties } from "react";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { expectNoViolations } from "@/tests/a11y";
-import { setMedia } from "@/tests/media";
+import { expectNoViolations, setMedia } from "@/tests/browser/helpers";
+import { reducedMotion } from "@/tests/motion";
 import { AsyncButton } from "./async-button";
-
-// Motion reads the "Reduce Motion" setting once and caches it, so a test turns
-// it on here, the same way the fast tests do.
-const motionSetting = vi.hoisted(() => ({ reduced: false }));
-vi.mock("motion/react", async (original) => ({
-  ...(await original<typeof import("motion/react")>()),
-  useReducedMotion: () => motionSetting.reduced,
-}));
 
 const button = page.getByRole("button");
 const transform = () => getComputedStyle(button.element()).transform;
 // No transform, or one that moves nothing.
 const STILL = /^none$|matrix\(1, 0, 0, 1, 0, 0\)/;
-
-afterEach(() => setMedia({ reducedMotion: null, forcedColors: null }));
 
 for (const theme of ["light", "dark"]) {
   test(`passes axe in ${theme} mode, in every status`, async () => {
@@ -86,7 +77,7 @@ test("with Reduce Motion, the spinner fades instead of spinning", async () => {
 });
 
 test("with Reduce Motion, an error does not shake", async () => {
-  motionSetting.reduced = true;
+  reducedMotion.on = true;
   const { rerender } = render(<AsyncButton status="idle">Save</AsyncButton>);
   rerender(<AsyncButton status="error">Save</AsyncButton>);
 
@@ -106,11 +97,7 @@ test("in high contrast mode the button has a border", async () => {
 
 test("changing the --butterui-primary token changes the button", async () => {
   render(
-    <div
-      style={
-        { "--butterui-primary": "rgb(29, 78, 216)" } as React.CSSProperties
-      }
-    >
+    <div style={{ "--butterui-primary": "rgb(29, 78, 216)" } as CSSProperties}>
       <AsyncButton>Save</AsyncButton>
     </div>,
   );

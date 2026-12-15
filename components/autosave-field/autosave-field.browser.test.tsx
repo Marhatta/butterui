@@ -1,13 +1,10 @@
 import { render } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { expectNoViolations } from "@/tests/a11y";
-import { setMedia } from "@/tests/media";
+import { expectNoViolations, setMedia } from "@/tests/browser/helpers";
 import { AutosaveField } from "./autosave-field";
 
 const field = page.getByLabelText("Name");
-
-afterEach(() => setMedia({ forcedColors: null }));
 
 for (const theme of ["light", "dark"]) {
   test(`passes axe in ${theme} mode, in every status`, async () => {
