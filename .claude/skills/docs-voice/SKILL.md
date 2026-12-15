@@ -1,6 +1,6 @@
 ---
 name: docs-voice
-description: How ButterUI writing should sound. Use when writing or editing any Markdown or MDX in the repo (docs pages, specs, README, changelogs, component descriptions, commit and PR text).
+description: How ButterUI writing should sound. Use when writing or editing any Markdown or MDX in the repo (docs pages, README, changelogs, component descriptions, commit and PR text).
 ---
 
 # Docs voice
@@ -51,7 +51,6 @@ Cut these on sight:
 | Kind | Reader | Notes |
 | --- | --- | --- |
 | Component docs page | developer evaluating or copying | Demo first, then install, then the details they'll hit. Keyboard map and reduced-motion note are not optional. |
-| `spec.md` | whoever builds or changes it | Precise and complete. Tables. No selling. |
 | Internal notes (plans, decision records) | maintainers only | Kept out of the public repo. Context, decision, why, cost, and options considered when an alternative really lost. Under a page. Dated. |
 | README | someone who's never heard of us | shadcn/Radix shape: one-line description, then links to docs, contributing and license. |
 | Landing copy | someone who's never heard of us | Concrete claims they can check in ten seconds. Show, then tell. |

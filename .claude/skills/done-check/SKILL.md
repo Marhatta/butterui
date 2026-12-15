@@ -7,7 +7,7 @@ description: Check a ButterUI component against the definition of done and repor
 
 A component is done when every item in the definition of done (in the "Code standards" section of `CONTRIBUTING.md`) has evidence behind it. "Should work" is not evidence. Output, a screenshot or a file reference is.
 
-Take the component name as the argument. Read its `spec.md` first; the spec defines what "all states" means.
+Take the component name as the argument. Read its docs page (`components/<name>/docs.mdx`) and tests first; they define what "all states" means.
 
 ## How to report
 
@@ -23,26 +23,23 @@ End with the fails and not-checked items as a short list of what to do next.
 
 ## Items
 
-> TODO after scaffolding: replace each `<fill in>` with the real command.
-
-1. **Spec matches.** `spec.md` exists and the code does what it says. Check them by hand.
-2. **All states.** Each transition in the spec's table has a test. Run `<fill in: test command>` and quote the result. Then force slow (5 s+) and failing paths in the demo and screenshot each.
+1. **Docs match.** The docs page describes what the code does: props, states, keys, motion. Check by hand.
+2. **All states.** Every status has a test in `<name>.test.tsx`. Run `pnpm test` and quote the result. Then force slow (5 s+) and failing paths in `/lab/<name>` and screenshot each.
 3. **Async states** (if async). The component shows each status the app passes in and blocks presses while busy.
-4. **Keyboard and screen reader.** Walk the spec's key map in the browser. Run the axe check: `<fill in: e2e/axe command>`. Check live-region announcements with VoiceOver or the accessibility tree.
-5. **Targets and focus.** Interactive targets at least 44px. Focus ring visible in both themes.
-6. **Reduced motion.** OS setting on, run through every transition, screenshot one. Nothing essential lost.
+4. **Keyboard and screen reader.** Walk the key map in the browser. `<name>.browser.test.tsx` runs axe in light and dark; quote the result. Check live-region announcements with VoiceOver or the accessibility tree.
+5. **Targets and focus.** Interactive targets at least 44px. Focus ring visible in both themes. The browser test covers both; quote it.
+6. **Reduced motion.** Fast tests and the browser test cover it. Also run through every transition with the OS setting on and screenshot one. Nothing essential lost.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
 8. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
-9. **Types and lint.** `<fill in: typecheck>` and `<fill in: lint>` clean. No `any`, no unexplained `as`.
-10. **Repo checks.** `<fill in: repo check script>`: no hex outside `tokens.css`, no `components/` to `src/` imports, docs page present.
-11. **Size.** `<fill in: size check>` under budget (5 kB gzipped without `motion`).
-12. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:browser` (with `pnpm dev` running) checks the `/lab/async-button` page. Don't run either yourself unless asked: remind the user to run both once the tests pass.
-13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right.
-14. **Docs and index.** Docs page, `llms.txt` line and landing demo exist.
-15. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
+9. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
+10. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
+11. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
+12. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
+13. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation.
+14. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
 
 ## Rules
 
 - Run the checks; don't just read the code.
-- If a check can't run yet (tooling not set up), mark it not checked and say so.
+- If a check can't run, mark it not checked and say so.
 - Don't fix things during the check. Report first, then ask whether to fix.
