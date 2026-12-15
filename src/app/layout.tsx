@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
 import { Fraunces, Geist_Mono, Instrument_Sans } from "next/font/google";
@@ -67,6 +68,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <RootProvider theme={{ defaultTheme: "light", enableSystem: false }}>
           {children}
         </RootProvider>
+        {/* Vercel Analytics: counts page views. No cookies, no personal data. */}
+        <Analytics />
       </body>
     </html>
   );
