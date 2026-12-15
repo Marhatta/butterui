@@ -47,15 +47,17 @@ test("the tap area reaches 44px, beyond the 36px button", () => {
   expect(document.elementFromPoint(x, box.bottom + 3)).toBe(button.element());
 });
 
-test("Enter presses the button, and it springs back to its size", async () => {
-  render(<AsyncButton onClick={() => {}}>Save</AsyncButton>);
-  const width = button.element().getBoundingClientRect().width;
+test("holding Enter shrinks the button, and it springs back on release", async () => {
+  render(<AsyncButton>Save</AsyncButton>);
+  const width = () => button.element().getBoundingClientRect().width;
+  const normal = width();
   await userEvent.tab();
-  await userEvent.keyboard("{Enter}");
 
-  await expect
-    .poll(() => button.element().getBoundingClientRect().width)
-    .toBe(width);
+  await userEvent.keyboard("{Enter>}");
+  await expect.poll(width).toBeLessThan(normal);
+
+  await userEvent.keyboard("{/Enter}");
+  await expect.poll(width).toBe(normal);
 });
 
 test("an error shakes the button, then it stops", async () => {

@@ -50,7 +50,7 @@ tests                      shared test code, never copied
 | Docs       | Fumadocs 16                                     |
 | Primitives | Native HTML, Base UI for overlays               |
 | Icons      | `lucide-react`                                  |
-| Tooling    | pnpm, Biome, Vitest, Playwright with axe        |
+| Tooling    | pnpm, Biome, Vitest (jsdom, real Chrome), axe   |
 
 ## Distribution
 

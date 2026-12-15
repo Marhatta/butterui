@@ -25,7 +25,7 @@ Otherwise review everything on this branch:
 ## Steps
 
 1. Read `AGENTS.md`, the code standards in `CONTRIBUTING.md` and `DESIGN.md`. For motion, also read the `butter-motion` skill. These are the rules. Do not invent new ones.
-2. Read each changed file in full, not only the diff. For a component, read its whole folder, `spec.md` first, and the files it imports from `components/shared/`.
+2. Read each changed file in full, not only the diff. For a component, read its whole folder (code, `docs.mdx`, both test files) and the files it imports from `components/shared/`.
 3. Run `pnpm typecheck`, `pnpm lint` and `pnpm test`. Report what fails. Do not report style the tools already pass.
 4. Go through the checks below.
 5. Try to disprove each finding before you keep it. Read the code again, or run something.
@@ -38,7 +38,7 @@ Do not edit, format or commit anything. Keep scratch files outside the repo.
 | --- | --- |
 | API and naming | Would we be happy to keep these names forever? Do they match other components? Are prop types exported? Can a prop combination contradict itself? |
 | Customising and control | Can the app drive the state from outside? Do native props, `ref`, `className` and events pass through? Do the component's own props override the user's by accident? Can text and icons be changed? |
-| States and edge cases | Every status in the spec. Double press, fast status changes, unmount mid-task, long labels, empty children, inside a form, two on one page, right-to-left. |
+| States and edge cases | Every status on the docs page. Double press, fast status changes, unmount mid-task, long labels, empty children, inside a form, two on one page, right-to-left. |
 | Accessibility | Native element, keyboard, visible focus, focus not lost, accessible name in every state, each change announced once, 44px targets, contrast in light and dark. |
 | Motion | Shared springs, transform and opacity only, can reverse halfway, reduced motion, nothing animating while hidden. |
 | Styling and tokens | `--butterui-*` only, works when the user changes just the tokens, `cn()` lets their classes win, no layout shift between states. |
@@ -46,10 +46,10 @@ Do not edit, format or commit anything. Keep scratch files outside the repo.
 | React and SSR | React 18 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
 | Dependencies and size | Nothing new without approval. No heavy import for a small job. |
 | Security | No `dangerouslySetInnerHTML`, no unchecked URLs or HTML from props, no secrets, no network calls. |
-| Tests | Do they fail if the behaviour breaks? Which line of the spec has no test? |
-| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. The spec and docs match the code. |
+| Tests | Do they fail if the behaviour breaks? Which behaviour on the docs page has no test? Is there a `.test.tsx` for behaviour and a `.browser.test.tsx` for what jsdom cannot see (axe, focus, tap area, reduced motion)? Is a shared hook's timing tested once, in the hook's own test? |
+| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. The docs page matches the code. |
 
-A claim in a spec or doc that nothing checks, such as support for a React version that is never tested, is a finding.
+A claim in a doc that nothing checks, such as support for a React version that is never tested, is a finding.
 
 ## Ranking
 

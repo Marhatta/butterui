@@ -5,7 +5,7 @@ paths:
 
 # Component rules
 
-- Read the "Code standards" section of CONTRIBUTING.md first. Build the component, its tests and its docs page together.
+- Read the "Code standards" section of CONTRIBUTING.md first. Build the component, its tests (`<name>.test.tsx` and `<name>.browser.test.tsx`) and its docs page together.
 - Works on React 18 and 19, and with any form library.
 - The file must stand alone when pasted: no imports from src/, only `motion`, `cn` and listed dependencies.
 - Named exports, one public component per folder, exported props type, JSDoc on public exports.
