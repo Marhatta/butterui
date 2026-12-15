@@ -48,6 +48,8 @@ jobs:
       - run: pnpm typecheck
       # Biome checks formatting and lint rules together.
       - run: pnpm lint
+      # Runs the fast tests, and the real-Chrome tests (*.browser.test.tsx).
+      # Chrome is already installed on GitHub's Ubuntu machines.
       - run: pnpm test
       - run: pnpm build
 
@@ -73,31 +75,3 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm check:fresh
-
-  # Job 3: opens the async button page in real Chrome and checks behavior and
-  # accessibility (axe). Chrome is already installed on GitHub's Ubuntu machines.
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile --ignore-scripts
-
-      # Start the site in the background, then wait until the page answers.
-      # The first request compiles the page, so give it up to two minutes.
-      - name: Start the site
-        run: |
-          pnpm dev > dev.log 2>&1 &
-          curl --silent --fail --retry 60 --retry-delay 2 --retry-all-errors \
-            --output /dev/null http://localhost:3000/lab/async-button
-
-      - run: pnpm check:browser
-
-      # If the browser check failed, show the site's log to find out why.
-      - if: failure()
-        run: cat dev.log

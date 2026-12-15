@@ -154,10 +154,9 @@ These get wired up when the app is scaffolded.
 - [ ] Keyboard, screen reader labels, 44px targets, reduced motion
 - [ ] Light and dark, at 320, 768 and 1280 wide
 - [ ] Still smooth on a throttled CPU
-- [ ] Unit tests for state, axe check on the demo
+- [ ] `<name>.test.tsx` for states and behavior, and `<name>.browser.test.tsx` for real Chrome: axe, focus, tap areas, reduced motion
 - [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`
 - [ ] `pnpm check:fresh` passes: copied into a new Next.js app, it builds
-- [ ] `pnpm check:browser` passes
 - [ ] Works when the user only changes `--butterui-*`
 - [ ] Docs page, `llms.txt` line, landing demo
 
