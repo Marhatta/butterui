@@ -9,7 +9,8 @@ components                 the library
 ├── <name>                 everything about one component
 │   ├── <name>.tsx         the file people copy
 │   ├── use-*.ts           hooks only this component uses, copied next to it
-│   ├── <name>.test.tsx    tests
+│   ├── <name>.test.tsx    behavior tests (fast, in jsdom)
+│   ├── <name>.browser.test.tsx  checks in real Chrome (axe, focus, motion)
 │   ├── docs.mdx           its docs page
 │   └── examples           live demos on its docs page
 │       ├── demo.tsx       every state, for /lab and check-fresh
@@ -24,8 +25,8 @@ src                        the website, never copied
 ├── app                    pages and URLs, including /docs, /lab and /llms
 ├── mdx                    the preview, code and file boxes used in docs pages
 └── lib                    loads the docs pages and builds the Markdown for AI tools
-scripts                    check-fresh, check-browser
-tests                      shared test setup
+scripts                    check-fresh, check-llms
+tests                      shared test setup and helpers
 └── react-18               React 18, only to run the component tests on it
 ```
 

@@ -1,5 +1,7 @@
 import path from "node:path";
-import { defineConfig } from "vitest/config";
+import { playwright } from "@vitest/browser-playwright";
+import { configDefaults, defineConfig } from "vitest/config";
+import { emulateMedia } from "./tests/browser-commands.ts";
 
 // The tests run twice: on React 19 (the repo's version) and on React 18,
 // because components promise to work on both. React 18 comes from the small
@@ -16,6 +18,8 @@ const useReact18 = [
 
 const shared = {
   environment: "jsdom",
+  // Real-Chrome tests run in their own project, below.
+  exclude: [...configDefaults.exclude, "**/*.browser.test.tsx"],
   setupFiles: "./tests/setup.ts",
 };
 
@@ -37,6 +41,25 @@ export default defineConfig({
             deps: {
               inline: [/motion/],
             },
+          },
+        },
+      },
+      {
+        // Real Chrome, for what jsdom can't know: layout, focus rings, motion,
+        // forced colors and axe. One file per component: <name>.browser.test.tsx.
+        extends: true,
+        // Listed so Vite doesn't find it mid-run and reload the test.
+        optimizeDeps: { include: ["axe-core"] },
+        test: {
+          name: "browser",
+          include: ["components/**/*.browser.test.tsx"],
+          setupFiles: "./tests/browser-setup.ts",
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({ launchOptions: { channel: "chrome" } }),
+            instances: [{ browser: "chromium" }],
+            commands: { emulateMedia },
           },
         },
       },
