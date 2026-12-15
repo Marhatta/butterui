@@ -18,7 +18,8 @@ components                 the library
 └── shared                 copied once per project
     ├── butter-motion.ts   shared springs
     ├── utils.ts           cn()
-    ├── hooks              hooks two or more components use, copied to hooks/
+    ├── hooks              hooks two or more components use, copied to hooks/,
+    │                      each with its own test (use-*.test.ts)
     └── tokens.css         colors and radius
 docs                       pages that aren't about one component
 src                        the website, never copied
@@ -26,7 +27,10 @@ src                        the website, never copied
 ├── mdx                    the preview, code and file boxes used in docs pages
 └── lib                    loads the docs pages and builds the Markdown for AI tools
 scripts                    check-fresh, check-llms
-tests                      shared test setup and helpers
+tests                      shared test code, never copied
+├── setup.ts, helpers.ts   setup and helpers for the fast tests
+├── motion.ts              turns "Reduce Motion" on in any test
+├── browser                setup, helpers and commands for real-Chrome tests
 └── react-18               React 18, only to run the component tests on it
 ```
 

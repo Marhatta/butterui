@@ -5,10 +5,9 @@ type Media = {
   forcedColors?: "active" | null;
 };
 
-// null puts a setting back to normal.
 // Chrome settings that only the test runner can change, such as the "Reduce
-// Motion" and "High contrast" system settings. Tests call this as
-// `commands.emulateMedia(...)`, imported from "vitest/browser".
+// Motion" and "High contrast" system settings. null puts one back to normal.
+// Tests reach this through `setMedia` in ./helpers.ts.
 export const emulateMedia: BrowserCommand<[Media]> = ({ page }, media) =>
   page.emulateMedia(media);
 

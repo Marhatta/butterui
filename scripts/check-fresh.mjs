@@ -103,7 +103,11 @@ for (const file of readdirSync(shared)) {
   if (/\.tsx?$/.test(file))
     cpSync(join(shared, file), join(app, "src/lib", file));
 }
-cpSync(join(shared, "hooks"), join(app, "src/hooks"), { recursive: true });
+// Users copy the hooks, not their tests.
+cpSync(join(shared, "hooks"), join(app, "src/hooks"), {
+  recursive: true,
+  filter: (path) => !/\.test\./.test(path),
+});
 
 const globals = join(app, "src/app/globals.css");
 const tokens = readFileSync(join(shared, "tokens.css"), "utf8");

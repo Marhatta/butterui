@@ -1,7 +1,7 @@
 import path from "node:path";
 import { playwright } from "@vitest/browser-playwright";
 import { configDefaults, defineConfig } from "vitest/config";
-import { emulateMedia } from "./tests/browser-commands.ts";
+import { emulateMedia } from "./tests/browser/commands.ts";
 
 // The tests run twice: on React 19 (the repo's version) and on React 18,
 // because components promise to work on both. React 18 comes from the small
@@ -19,7 +19,7 @@ const useReact18 = [
 const shared = {
   environment: "jsdom",
   // Real-Chrome tests run in their own project, below.
-  exclude: [...configDefaults.exclude, "**/*.browser.test.tsx"],
+  exclude: [...configDefaults.exclude, "**/*.browser.test.*"],
   setupFiles: "./tests/setup.ts",
 };
 
@@ -35,7 +35,7 @@ export default defineConfig({
           ...shared,
           name: "react-18",
           // Only component tests. The website itself runs on React 19.
-          include: ["components/**/*.test.tsx"],
+          include: ["components/**/*.test.{ts,tsx}"],
           // Packages that use React must load the swapped-in copy too.
           server: {
             deps: {
@@ -53,7 +53,7 @@ export default defineConfig({
         test: {
           name: "browser",
           include: ["components/**/*.browser.test.tsx"],
-          setupFiles: "./tests/browser-setup.ts",
+          setupFiles: "./tests/browser/setup.ts",
           browser: {
             enabled: true,
             headless: true,
