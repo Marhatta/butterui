@@ -1,0 +1,47 @@
+# GitHub Actions workflow. GitHub runs this file on its own servers.
+# Name shown in the "Actions" tab and on pull requests.
+name: CI
+
+# When to run: on every pull request, and on every push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The token this workflow gets can only read the repository.
+permissions:
+  contents: read
+
+# If you push again while a run is going, cancel the old run for that branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # One job. Branch protection will later require this name: "checks".
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Download the code into the runner.
+      - uses: actions/checkout@v4
+
+      # Install pnpm. The version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@v4
+
+      # Install Node and keep pnpm's download cache between runs.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # --frozen-lockfile: fail if package.json and pnpm-lock.yaml disagree.
+      # --ignore-scripts: skip "prepare", which installs Lefthook (git hooks).
+      #   Hooks are for local commits. CI runs the same checks below instead.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Each step fails the job if its command fails.
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
