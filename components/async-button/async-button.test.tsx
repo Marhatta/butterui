@@ -14,31 +14,35 @@ const saveButton = (status: AsyncButtonStatus, onClick?: () => void) => (
 const button = () => screen.getByRole<HTMLButtonElement>("button");
 const announcement = () => screen.getByRole("status").textContent;
 
-test.each<[AsyncButtonStatus, string]>([
+for (const [status, name] of [
   ["idle", "Save"],
   ["pending", "Working"],
   ["success", "Done"],
   ["error", "Retry"],
-])("when %s, the button is called %s", (status, name) => {
-  render(saveButton(status));
+] as [AsyncButtonStatus, string][]) {
+  test(`when ${status}, the button is called ${name}`, () => {
+    render(saveButton(status));
 
-  expect(screen.getByRole("button", { name })).toBeDefined();
-});
+    expect(screen.getByRole("button", { name })).toBeDefined();
+  });
+}
 
-test.each<[AsyncButtonStatus, number]>([
+for (const [status, times] of [
   ["idle", 1],
   ["pending", 0],
   ["success", 0],
   ["error", 1],
-])("when %s, a click runs onClick %i times", async (status, times) => {
-  const user = userEvent.setup();
-  const onClick = vi.fn();
-  render(saveButton(status, onClick));
+] as [AsyncButtonStatus, number][]) {
+  test(`when ${status}, a click runs onClick ${times} times`, async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(saveButton(status, onClick));
 
-  await user.click(button());
+    await user.click(button());
 
-  expect(onClick).toHaveBeenCalledTimes(times);
-});
+    expect(onClick).toHaveBeenCalledTimes(times);
+  });
+}
 
 test("works with the keyboard and keeps focus while working", async () => {
   const user = userEvent.setup();

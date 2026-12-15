@@ -9,9 +9,10 @@ type Status = "idle" | "pending" | "success" | "error";
 
 function setup(first: Status) {
   fakeClock();
-  const view = renderHook(({ status }) => useSteadyStatus(status), {
-    initialProps: { status: first },
-  });
+  const view = renderHook(
+    (props: { status: Status }) => useSteadyStatus(props.status),
+    { initialProps: { status: first } },
+  );
   const change = (status: Status) => view.rerender({ status });
   return { change, shown: () => view.result.current };
 }

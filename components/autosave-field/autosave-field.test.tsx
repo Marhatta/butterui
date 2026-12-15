@@ -18,17 +18,19 @@ const description = () =>
     .join(" ");
 const retryButton = () => screen.queryByRole("button", { name: "Retry" });
 
-test.each<[AutosaveStatus, string]>([
+for (const [status, words] of [
   ["idle", ""],
   ["pending", "Saving…"],
   ["success", "Saved"],
   ["error", "Couldn't save"],
-])("when %s, the field is described as %j", (status, words) => {
-  render(nameField(status));
+] as [AutosaveStatus, string][]) {
+  test(`when ${status}, the field is described as ${words}`, () => {
+    render(nameField(status));
 
-  expect(shownStatus()).toBe(status);
-  expect(description()).toBe(words);
-});
+    expect(shownStatus()).toBe(status);
+    expect(description()).toBe(words);
+  });
+}
 
 test("the label names the field", () => {
   render(nameField("idle"));
@@ -125,15 +127,17 @@ test("Retry is a normal button that does not send a form", async () => {
   expect(onSubmit).not.toHaveBeenCalled();
 });
 
-test.each<[AutosaveStatus, boolean, boolean]>([
+for (const [status, withSave, shows] of [
   ["error", true, true],
   ["error", false, false],
   ["pending", true, false],
-])("when %s with onSave %s, Retry shows: %s", (status, withSave, shows) => {
-  render(nameField(status, withSave ? () => {} : undefined));
+] as [AutosaveStatus, boolean, boolean][]) {
+  test(`when ${status} with onSave ${withSave}, Retry shows: ${shows}`, () => {
+    render(nameField(status, withSave ? () => {} : undefined));
 
-  expect(retryButton() !== null).toBe(shows);
-});
+    expect(retryButton() !== null).toBe(shows);
+  });
+}
 
 test("marks the field invalid only while a save has failed", () => {
   const view = render(nameField("error"));
