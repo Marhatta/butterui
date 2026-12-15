@@ -1,21 +1,27 @@
 import { render } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
-import { commands, page, userEvent } from "vitest/browser";
+import { afterEach, expect, test, vi } from "vitest";
+import { page, userEvent } from "vitest/browser";
 import { expectNoViolations } from "@/tests/a11y";
+import { setMedia } from "@/tests/media";
 import { AsyncButton } from "./async-button";
+
+// Motion reads the "Reduce Motion" setting once and caches it, so a test turns
+// it on here, the same way the fast tests do.
+const motionSetting = vi.hoisted(() => ({ reduced: false }));
+vi.mock("motion/react", async (original) => ({
+  ...(await original<typeof import("motion/react")>()),
+  useReducedMotion: () => motionSetting.reduced,
+}));
 
 const button = page.getByRole("button");
 const transform = () => getComputedStyle(button.element()).transform;
 // No transform, or one that moves nothing.
 const STILL = /^none$|matrix\(1, 0, 0, 1, 0, 0\)/;
 
-afterEach(() =>
-  commands.emulateMedia({ reducedMotion: null, forcedColors: null }),
-);
+afterEach(() => setMedia({ reducedMotion: null, forcedColors: null }));
 
-test.each(["light", "dark"])(
-  "passes axe in %s mode, in every status",
-  async (theme) => {
+for (const theme of ["light", "dark"]) {
+  test(`passes axe in ${theme} mode, in every status`, async () => {
     const { container } = render(
       <div className={`${theme} bg-butterui-background p-4`}>
         <AsyncButton status="idle">Save</AsyncButton>
@@ -26,8 +32,8 @@ test.each(["light", "dark"])(
     );
 
     await expectNoViolations(container);
-  },
-);
+  });
+}
 
 test("Tab shows a focus ring", async () => {
   render(<AsyncButton>Save</AsyncButton>);
@@ -70,7 +76,7 @@ test("an error shakes the button, then it stops", async () => {
 });
 
 test("with Reduce Motion, the spinner fades instead of spinning", async () => {
-  await commands.emulateMedia({ reducedMotion: "reduce" });
+  await setMedia({ reducedMotion: "reduce" });
   render(<AsyncButton status="pending">Save</AsyncButton>);
 
   const spinner = button.element().querySelector("svg");
@@ -80,7 +86,7 @@ test("with Reduce Motion, the spinner fades instead of spinning", async () => {
 });
 
 test("with Reduce Motion, an error does not shake", async () => {
-  await commands.emulateMedia({ reducedMotion: "reduce" });
+  motionSetting.reduced = true;
   const { rerender } = render(<AsyncButton status="idle">Save</AsyncButton>);
   rerender(<AsyncButton status="error">Save</AsyncButton>);
 
@@ -92,7 +98,7 @@ test("with Reduce Motion, an error does not shake", async () => {
 });
 
 test("in high contrast mode the button has a border", async () => {
-  await commands.emulateMedia({ forcedColors: "active" });
+  await setMedia({ forcedColors: "active" });
   render(<AsyncButton>Save</AsyncButton>);
 
   await expect.element(button).toHaveStyle({ borderTopWidth: "1px" });
