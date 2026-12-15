@@ -28,6 +28,13 @@ Aim for about 120 lines. Every spec uses these headings, in this order.
 7. **Done when.** A list of things we can test.
 8. **Decisions.** Table: decision, why. While drafting, put unsettled points under **Open questions**.
 
+## Keeping it small
+
+- Follow shadcn/ui: small files, a small API, standard accessibility patterns. Check how shadcn, Radix or React Aria do it before inventing something.
+- Only states the component can act on. If the app has to do the work (being offline, resending later), it is not a status.
+- No prop only to translate fixed words. They live in the file.
+- Announcements use `role="alert"`, `role="status"` or `aria-describedby`. No custom state for screen readers.
+
 ## Keeping it true
 
 When behaviour changes, update the spec in the same change.

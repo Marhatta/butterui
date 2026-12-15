@@ -1,0 +1,214 @@
+"use client";
+
+import { CheckIcon, CircleAlertIcon, LoaderCircleIcon } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import {
+  type ChangeEvent,
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  type ReactNode,
+  useId,
+  useRef,
+} from "react";
+import { useSteadyStatus } from "@/hooks/use-steady-status";
+import { butterSnappy, reducedMotionFallback } from "@/lib/butter-motion";
+import { cn } from "@/lib/utils";
+import { useDebouncedCallback } from "./use-debounced-callback";
+
+export type AutosaveStatus = "idle" | "pending" | "success" | "error";
+
+type AutosaveOwnProps = {
+  /** The field's visible name. */
+  label: ReactNode;
+  /** What the status line shows. Your app decides when it changes. */
+  status?: AutosaveStatus;
+  /** Called with the text when typing pauses, when the field loses focus, and on Retry. */
+  onSave?: (value: string) => void;
+  /** How long typing must pause before `onSave`, in milliseconds. */
+  debounceMs?: number;
+};
+
+export type AutosaveFieldProps = AutosaveOwnProps &
+  (
+    | ({ multiline?: false } & Omit<
+        ComponentPropsWithoutRef<"input">,
+        keyof AutosaveOwnProps
+      >)
+    | ({ multiline: true } & Omit<
+        ComponentPropsWithoutRef<"textarea">,
+        keyof AutosaveOwnProps
+      >)
+  );
+
+type Field = HTMLInputElement | HTMLTextAreaElement;
+
+/** A text field that saves as people type, and shows how the save is going. */
+// `forwardRef` is needed for React 18, where `ref` is not a normal prop.
+export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
+  function AutosaveField(
+    {
+      label,
+      status = "idle",
+      onSave,
+      debounceMs = 800,
+      multiline,
+      id,
+      className,
+      "aria-describedby": describedBy,
+      "aria-invalid": ariaInvalid,
+      ...props
+    },
+    ref,
+  ) {
+    const shown = useSteadyStatus(status);
+    const autoId = useId();
+    const fieldId = id ?? autoId;
+    const statusId = `${fieldId}-status`;
+
+    // The newest text in the field, for Retry.
+    const latestText = useRef(String(props.value ?? props.defaultValue ?? ""));
+
+    // Waits until typing pauses, then saves. `save.flush()` saves right away.
+    const save = useDebouncedCallback(
+      (text: string) => onSave?.(text),
+      debounceMs,
+    );
+
+    // Typing in the field bubbles up to the wrapper, after your own onChange.
+    function handleChange(event: ChangeEvent<HTMLDivElement>) {
+      const field = event.target;
+      if (
+        field instanceof HTMLInputElement ||
+        field instanceof HTMLTextAreaElement
+      ) {
+        latestText.current = field.value;
+        save(field.value);
+      }
+    }
+
+    function retry() {
+      // Retry goes away once saving starts, so focus goes back to the field.
+      document.getElementById(fieldId)?.focus();
+      onSave?.(latestText.current);
+    }
+
+    const fieldProps = {
+      // Passes your ref on, whether it is an object or a function.
+      ref: (element: Field | null) => {
+        if (typeof ref === "function") ref(element);
+        else if (ref) ref.current = element;
+      },
+      id: fieldId,
+      "aria-describedby":
+        cn(describedBy, shown !== "idle" && statusId) || undefined,
+      "aria-invalid": shown === "error" || ariaInvalid,
+      className: cn(
+        fieldStyles,
+        multiline ? "min-h-20 resize-y py-2" : "h-9",
+        className,
+      ),
+    };
+
+    return (
+      // Leaving the field saves at once.
+      // biome-ignore lint/a11y/noStaticElementInteractions: listens to the field inside, not to presses.
+      <div data-status={shown} onChange={handleChange} onBlur={save.flush}>
+        <label
+          htmlFor={fieldId}
+          className="mb-1.5 block font-medium text-butterui-foreground text-sm"
+        >
+          {label}
+        </label>
+
+        {/* `multiline` picks the element, so the other props fit it. */}
+        {multiline ? (
+          <textarea
+            {...(props as ComponentPropsWithoutRef<"textarea">)}
+            {...fieldProps}
+          />
+        ) : (
+          <input
+            {...(props as ComponentPropsWithoutRef<"input">)}
+            {...fieldProps}
+          />
+        )}
+
+        {/* Keeps its height in every status, so the page never jumps. */}
+        <div className="mt-1.5 flex min-h-5 items-center gap-2 text-butterui-muted text-xs">
+          {/* Always on the page, so screen readers read each new status. */}
+          <span role="status" className="contents">
+            {shown !== "idle" && (
+              <StatusText key={shown} id={statusId} status={shown} />
+            )}
+          </span>
+          {shown === "error" && onSave && (
+            <button type="button" onClick={retry} className={retryStyles}>
+              Retry
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  },
+);
+
+const STATUS_TEXT = {
+  pending: {
+    icon: (
+      // Reduced motion fades instead of spins.
+      <LoaderCircleIcon className="animate-spin text-butterui-accent-fill motion-reduce:animate-pulse" />
+    ),
+    text: "Saving…",
+  },
+  success: {
+    icon: <CheckIcon className="text-butterui-accent-fill" />,
+    text: "Saved",
+  },
+  error: { icon: <CircleAlertIcon />, text: "Couldn't save" },
+};
+
+/**
+ * The words under the field. They also describe the field, so screen readers
+ * read them again when someone comes back to it.
+ */
+function StatusText({
+  id,
+  status,
+}: {
+  id: string;
+  status: keyof typeof STATUS_TEXT;
+}) {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <motion.p
+      id={id}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={reducedMotion ? reducedMotionFallback : butterSnappy}
+      className={cn(
+        "inline-flex items-center gap-1.5 [&_svg]:size-3.5 [&_svg]:shrink-0",
+        status === "error" && "text-butterui-danger",
+      )}
+    >
+      {STATUS_TEXT[status].icon}
+      {STATUS_TEXT[status].text}
+    </motion.p>
+  );
+}
+
+const fieldStyles = cn(
+  "block w-full rounded-(--butterui-radius) px-3 text-sm",
+  "border border-butterui-muted/50 bg-butterui-surface text-butterui-foreground",
+  "placeholder:text-butterui-muted",
+  "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
+  "aria-invalid:border-butterui-danger",
+  "disabled:cursor-not-allowed disabled:opacity-50",
+);
+
+const retryStyles = cn(
+  // The invisible `after` box makes the tap area 44px tall.
+  "relative font-medium text-butterui-danger underline underline-offset-2",
+  "after:absolute after:-inset-x-2 after:-inset-y-3.5",
+  "rounded-sm focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
+);

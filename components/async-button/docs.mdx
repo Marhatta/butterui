@@ -37,9 +37,25 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 </Tab>
 <Tab value="Manual">
 
-If this is your first ButterUI component, follow [Installation](/docs/installation) once. Then create `components/butterui/async-button.tsx` and paste in this code.
+If this is your first ButterUI component, follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+
+### Packages
+
+```npm
+npm install motion lucide-react clsx tailwind-merge
+```
+
+If Installation is done, you already have these.
+
+### Files
+
+Save this as `components/butterui/async-button.tsx`.
 
 <ComponentSource path="components/async-button/async-button.tsx" />
+
+### Hooks
+
+This component uses [`use-steady-status`](/docs/hooks/use-steady-status). If you already copied it for another component, skip this step. If not, copy it from its page.
 
 </Tab>
 </Tabs>
