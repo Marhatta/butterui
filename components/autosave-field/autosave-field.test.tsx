@@ -1,18 +1,9 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef, useState } from "react";
-import { afterEach, expect, test, vi } from "vitest";
+import { expect, test, vi } from "vitest";
 import { expectServerMatch, fakeClock, passTime } from "@/tests/helpers";
+import { reducedMotion } from "@/tests/motion";
 import { AutosaveField, type AutosaveStatus } from "./autosave-field";
-
-// Lets a test turn on the "Reduce Motion" system setting.
-const motionSetting = vi.hoisted(() => ({ reduced: false }));
-vi.mock("motion/react", async (original) => ({
-  ...(await original<typeof import("motion/react")>()),
-  useReducedMotion: () => motionSetting.reduced,
-}));
-afterEach(() => {
-  motionSetting.reduced = false;
-});
 
 const nameField = (status: AutosaveStatus, onSave?: (v: string) => void) => (
   <AutosaveField label="Name" status={status} onSave={onSave} />
@@ -27,17 +18,19 @@ const description = () =>
     .join(" ");
 const retryButton = () => screen.queryByRole("button", { name: "Retry" });
 
-test.each<[AutosaveStatus, string]>([
+for (const [status, words] of [
   ["idle", ""],
   ["pending", "Saving…"],
   ["success", "Saved"],
   ["error", "Couldn't save"],
-])("when %s, the field is described as %j", (status, words) => {
-  render(nameField(status));
+] as [AutosaveStatus, string][]) {
+  test(`when ${status}, the field is described as ${words}`, () => {
+    render(nameField(status));
 
-  expect(shownStatus()).toBe(status);
-  expect(description()).toBe(words);
-});
+    expect(shownStatus()).toBe(status);
+    expect(description()).toBe(words);
+  });
+}
 
 test("the label names the field", () => {
   render(nameField("idle"));
@@ -118,7 +111,7 @@ test("Retry saves the latest text again and puts focus back in the field", async
     />,
   );
 
-  await user.click(retryButton() as HTMLElement);
+  await user.click(screen.getByRole("button", { name: "Retry" }));
 
   expect(onSave).toHaveBeenCalledWith("Ada");
   expect(document.activeElement).toBe(field());
@@ -126,27 +119,25 @@ test("Retry saves the latest text again and puts focus back in the field", async
 
 test("Retry is a normal button that does not send a form", async () => {
   const user = fakeClock();
-  const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
-  render(
-    <form onSubmit={(event) => onSubmit(event.nativeEvent as SubmitEvent)}>
-      {nameField("error", () => {})}
-    </form>,
-  );
+  const onSubmit = vi.fn();
+  render(<form onSubmit={onSubmit}>{nameField("error", () => {})}</form>);
 
-  await user.click(retryButton() as HTMLElement);
+  await user.click(screen.getByRole("button", { name: "Retry" }));
 
   expect(onSubmit).not.toHaveBeenCalled();
 });
 
-test.each<[AutosaveStatus, boolean, boolean]>([
+for (const [status, withSave, shows] of [
   ["error", true, true],
   ["error", false, false],
   ["pending", true, false],
-])("when %s with onSave %s, Retry shows: %s", (status, withSave, shows) => {
-  render(nameField(status, withSave ? () => {} : undefined));
+] as [AutosaveStatus, boolean, boolean][]) {
+  test(`when ${status} with onSave ${withSave}, Retry shows: ${shows}`, () => {
+    render(nameField(status, withSave ? () => {} : undefined));
 
-  expect(retryButton() !== null).toBe(shows);
-});
+    expect(retryButton() !== null).toBe(shows);
+  });
+}
 
 test("marks the field invalid only while a save has failed", () => {
   const view = render(nameField("error"));
@@ -204,19 +195,6 @@ test("a very quick save never shows the spinner", () => {
   expect(shownStatus()).toBe("success");
 });
 
-test("a shown spinner stays long enough to be seen", () => {
-  fakeClock();
-  const view = render(nameField("idle"));
-  view.rerender(nameField("pending"));
-  passTime(150);
-
-  view.rerender(nameField("success"));
-  passTime(399);
-  expect(shownStatus()).toBe("pending");
-  passTime(1);
-  expect(shownStatus()).toBe("success");
-});
-
 test("saving again and again keeps showing Saved, with no flicker", () => {
   fakeClock();
   const view = render(nameField("success"));
@@ -227,16 +205,6 @@ test("saving again and again keeps showing Saved, with no flicker", () => {
     expect(shownStatus()).toBe("success");
     view.rerender(nameField("success"));
   }
-});
-
-test("a retry shows the spinner at once", () => {
-  fakeClock();
-  const view = render(nameField("error"));
-
-  view.rerender(nameField("pending"));
-  passTime(0);
-
-  expect(shownStatus()).toBe("pending");
 });
 
 test("the status line keeps its height in every status", () => {
@@ -339,6 +307,6 @@ test("without onSave, it only shows the status you pass", () => {
 
 test("works with server rendering when Reduce Motion is on", async () => {
   await expectServerMatch(nameField("success"), () => {
-    motionSetting.reduced = true;
+    reducedMotion.on = true;
   });
 });

@@ -9,7 +9,8 @@ components                 the library
 ├── <name>                 everything about one component
 │   ├── <name>.tsx         the file people copy
 │   ├── use-*.ts           hooks only this component uses, copied next to it
-│   ├── <name>.test.tsx    tests
+│   ├── <name>.test.tsx    behavior tests (fast, in jsdom)
+│   ├── <name>.browser.test.tsx  checks in real Chrome (axe, focus, motion)
 │   ├── docs.mdx           its docs page
 │   └── examples           live demos on its docs page
 │       ├── demo.tsx       every state, for /lab and check-fresh
@@ -17,15 +18,19 @@ components                 the library
 └── shared                 copied once per project
     ├── butter-motion.ts   shared springs
     ├── utils.ts           cn()
-    ├── hooks              hooks two or more components use, copied to hooks/
+    ├── hooks              hooks two or more components use, copied to hooks/,
+    │                      each with its own test (use-*.test.ts)
     └── tokens.css         colors and radius
 docs                       pages that aren't about one component
 src                        the website, never copied
 ├── app                    pages and URLs, including /docs, /lab and /llms
 ├── mdx                    the preview, code and file boxes used in docs pages
 └── lib                    loads the docs pages and builds the Markdown for AI tools
-scripts                    check-fresh, check-browser
-tests                      shared test setup
+scripts                    check-fresh, check-llms
+tests                      shared test code, never copied
+├── setup.ts, helpers.ts   setup and helpers for the fast tests
+├── motion.ts              turns "Reduce Motion" on in any test
+├── browser                setup, helpers and commands for real-Chrome tests
 └── react-18               React 18, only to run the component tests on it
 ```
 
@@ -45,7 +50,7 @@ tests                      shared test setup
 | Docs       | Fumadocs 16                                     |
 | Primitives | Native HTML, Base UI for overlays               |
 | Icons      | `lucide-react`                                  |
-| Tooling    | pnpm, Biome, Vitest, Playwright with axe        |
+| Tooling    | pnpm, Biome, Vitest (jsdom, real Chrome), axe   |
 
 ## Distribution
 

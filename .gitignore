@@ -5,8 +5,6 @@ next-env.d.ts
 *.tsbuildinfo
 out/
 coverage/
-playwright-report/
-test-results/
 .env*
 !.env.example
 .DS_Store
@@ -15,3 +13,5 @@ test-results/
 private/
 CLAUDE.local.md
 .claude/settings.local.json
+.vitest/
+__screenshots__/

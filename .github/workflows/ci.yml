@@ -1,0 +1,84 @@
+# GitHub Actions workflow. GitHub runs this file on its own servers.
+#
+# Every "uses:" line below is pinned to a full commit ID, not a version tag.
+# A tag like v7 can be moved by the action's owner. A commit ID cannot, so a
+# hacked action can't change what runs here. The "# v7.0.1" comment is the version
+# a commit ID stands for. Dependabot (see dependabot.yml) updates them.
+name: CI
+
+# When to run: on every pull request, and on every push to main.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The token this workflow gets can only read the repository.
+permissions:
+  contents: read
+
+# If you push to a pull request again while a run is going, cancel the old
+# run. Runs on main are never cancelled, so every merge gets a full result.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Job 1: the fast checks. Branch protection will later require "checks".
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Download the code into the runner. persist-credentials: false means
+      # the GitHub token is not left in the runner's git settings, where any
+      # later step (or a package's install script) could read it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Install pnpm. The version comes from "packageManager" in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Install Node and keep pnpm's download cache between runs.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      # --frozen-lockfile: fail if package.json and pnpm-lock.yaml disagree.
+      # --ignore-scripts: skip "prepare", which installs Lefthook (git hooks).
+      #   Hooks are for local commits. CI runs the same checks below instead.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # Each step fails the job if its command fails.
+      - run: pnpm typecheck
+      # Biome checks formatting and lint rules together.
+      - run: pnpm lint
+      # Runs the fast tests, and the real-Chrome tests (*.browser.test.tsx).
+      # Chrome is already installed on GitHub's Ubuntu machines.
+      - run: pnpm test
+      - run: pnpm build
+
+      # Reads files the build just wrote, so it must come after the build.
+      - run: pnpm check:llms
+
+      # Lists packages with known security problems. It only reports: a red
+      # build over a problem you can't fix today would teach you to ignore red.
+      - run: pnpm audit --prod
+        continue-on-error: true
+
+  # Job 2: copies the components into a brand new Next.js app and builds it,
+  # the way a user would. It runs at the same time as the other jobs.
+  fresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check:fresh
