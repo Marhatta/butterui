@@ -25,8 +25,8 @@ tests
 
 | Path                 | Description                                                         |
 | -------------------- | ------------------------------------------------------------------- |
-| `components/<name>`  | One component: its file, tests, spec, docs page and examples.       |
-| `components/shared`  | Files every component needs: motion presets, icons, `cn` and tokens. |
+| `components/<name>`  | One component: its file, tests, docs page and examples.             |
+| `components/shared`  | Files set up once per project: motion presets, hooks, `cn` and tokens. |
 | `docs`               | Docs pages that aren't about one component, in MDX.                 |
 | `src`                | The Next.js application for the website.                            |
 | `scripts`            | Checks that run outside the test suite.                             |
@@ -64,7 +64,7 @@ pnpm install
 pnpm dev
 ```
 
-The site runs at `localhost:3000`. The docs are at `/docs`, and `/lab` shows every state of every component.
+The site runs at `localhost:3000`. The docs are at `/docs`, `/lab` lists every component, and `/lab/<name>` shows every state of one.
 
 ### Check your work
 
@@ -76,13 +76,12 @@ pnpm test
 
 ## Components
 
-Each component lives in `components/<name>/`, with its source, tests, `spec.md`, docs page (`docs.mdx`) and examples.
+Each component lives in `components/<name>/`, with its source, tests, docs page (`docs.mdx`) and examples.
 
 When adding or modifying a component, please make sure that:
 
-1. You update `spec.md` in the same pull request as the code. For a new component, open an issue first so we can agree on what it does.
+1. You update the docs page (`docs.mdx`) in the same pull request as the code. For a new component, open an issue first so we can agree on what it does.
 2. Your change meets the [code standards](#code-standards), including the definition of done.
-3. You update the documentation.
 
 Component files are copied straight into other people's apps, so they must not import from `src/` or hardcode colors. CI checks both.
 
@@ -94,21 +93,24 @@ Every file people copy from `components/` should pass code review in someone els
 
 | Area | Rule |
 | --- | --- |
-| Files | One job per file, kebab-case names, named exports. About 200 lines is the signal to split. |
-| Scope | Components handle UI and UI states only. The app fetches data, submits forms and decides the status. |
+| Files | One job per file, kebab-case names, named exports. A component file should read in one sitting: about 200 lines is the signal to split. |
+| Scope | Components handle UI and UI states only. The app fetches data, submits forms and decides the status. Don't add a status or prop for something the component can't act on by itself, such as being offline. |
 | Readability | A blank line between each step. Group related props and class names. Keep a component to one or two files. |
 | TypeScript | `strict` and `noUncheckedIndexedAccess`. No `any`, no unexplained `as`, no `@ts-ignore`. |
 | Component API | Native element props pass through, plus `className`. Controlled and uncontrolled both work. Same prop names across components. |
-| React | Derive values instead of syncing them with effects. Support React 18 and 19: pass `ref` with `forwardRef`, and do not require a React 19 API. |
+| React | Derive values instead of syncing them with effects. Support React 18 and 19: pass `ref` with `forwardRef`, and do not require a React 19 API. `pnpm test` runs the component tests on both, and `pnpm typecheck` checks the components against React 18's types. |
 | State | A discriminated union, never several booleans that can contradict each other. |
 | Async | Show the status the app passes in, block presses while busy, and clean up timers on unmount. |
 | Errors | Every failure is visible, announced to screen readers and recoverable. No empty `catch`. |
+| Announcements | Use the standard patterns, not custom code: `role="alert"` on error text, `role="status"` on a status region, `aria-describedby` to tie text to a field. No state or effects just to control what screen readers hear. |
+| Words | Fixed words such as "Saving…" live together in the file. No prop only for translating them: people edit their copy. |
 | SSR | No `window` or `document` at module scope. `"use client"` only when needed. Hydration-safe. |
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
 | Motion | Shared springs, transform and opacity, interruptible, reduced motion handled. |
 | Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
-| Abstraction | Extract on the third repeat. No wrapper until something besides the original uses it. |
-| Dependencies | `motion` and `cn()` by default. Icons a component draws are plain SVGs at the bottom of its own file, with paths from Lucide, so it needs no icon package. Anything else needs a written reason and approval. |
+| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/` (imported as `@/hooks/<name>`), and the Installation page sets up only what every component needs. A shared hook has a page in `docs/hooks/`; component pages link to it. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
+| Dependencies | `motion`, `lucide-react` (icons) and `cn()` by default. Anything else needs a written reason and approval. |
+| Types | No deprecated React types or APIs, such as `FormEvent`. |
 
 State example:
 
@@ -146,7 +148,7 @@ These get wired up when the app is scaffolded.
 
 ### Definition of done
 
-- [ ] `spec.md` written with the component and matches it
+- [ ] Docs page written with the component and matches it
 - [ ] Works on React 18 and 19
 - [ ] All states work, including failure and slow network
 - [ ] Keyboard, screen reader labels, 44px targets, reduced motion

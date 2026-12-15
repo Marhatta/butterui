@@ -1,12 +1,12 @@
 ---
 name: new-component
-description: Build a new ButterUI component, with its spec, tests and demo, in one step. Run only when someone asks for it by name.
+description: Build a new ButterUI component, with its tests, demo and docs page, in one step. Run only when someone asks for it by name.
 disable-model-invocation: true
 ---
 
 # New component
 
-Builds one component: spec, code, tests, demo and docs page together. Nothing else.
+Builds one component: code, tests, demo and docs page together. Nothing else.
 
 Takes the component name as the argument, in kebab-case: `/new-component async-button`.
 
@@ -23,7 +23,6 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
 
    ```
    components/<name>/
-     spec.md
      <name>.tsx
      <name>.test.tsx
      docs.mdx
@@ -32,16 +31,16 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
        preview.tsx
    ```
 
-   Write `spec.md` first, using the `component-spec` skill, and carry on without stopping. Every file a user copies starts with the component's name, or `use-`, so two components never clash.
+   Keep it simple, like a shadcn/ui component: the smallest API that does the component's job well. Anything that is the app's job (network, offline, retry timing) stays out. If the file passes about 200 lines, move hooks into their own files in the component folder. Code two components share goes in `components/shared/` (hooks in `components/shared/hooks/`). Every file a user copies starts with the component's name, or `use-`, so two components never clash.
 
-2. **Component file.** Follow the spec. Load the `butter-motion` skill before writing animation code. Follow the code standards in `CONTRIBUTING.md`. The file must work when pasted into an app that has only `lib/butter-motion.ts` and `lib/utils.ts` (from `components/shared/`): no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
+2. **Component file.** Load the `butter-motion` skill before writing animation code. Follow the code standards in `CONTRIBUTING.md`. The file must work when pasted into an app that has done the Installation setup (`lib/butter-motion.ts`, `lib/utils.ts`, and `lucide-react`; its own hooks sit next to it): no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
 
-3. **Demo.** Shows every state from the spec, with controls to force slow and failing paths.
+3. **Demo.** Shows every state, with controls to force slow and failing paths.
 
-4. **Tests.** One test for each status in the spec, plus presses while busy.
+4. **Tests.** One test for each status, plus presses while busy.
 
-5. **Docs page.** Follow the `docs-voice` skill. Copy the layout of `components/async-button/docs.mdx`. The Manual install tab shows only the component file and links to Installation for the one-time setup. Icons are inline SVGs from Lucide at the bottom of the component file. The frontmatter holds:
-   - `useWhen` and `avoidWhen`: copied from the spec. The page shows them in a box under the title.
+5. **Docs page.** Follow the `docs-voice` skill. Copy the layout of `components/async-button/docs.mdx`. The Manual install tab links to Installation for the one-time setup, then lists the packages and a Files section: the component, then each hook it imports, each in its own copy block saying where to save it. Icons come from `lucide-react`. The frontmatter holds:
+   - `useWhen` and `avoidWhen`: one sentence each. The page shows them in a box under the title.
 
 ## After
 

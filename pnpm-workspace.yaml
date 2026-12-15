@@ -2,3 +2,9 @@
 # lefthook's isn't needed: our own `prepare` script installs the hooks.
 allowBuilds:
   lefthook: false
+
+# tests/react-18 installs React 18, only to run the tests on it a second time
+# (see vitest.config.ts). It is its own small package, so its react-dom uses
+# React 18 and never the repo's React 19.
+packages:
+  - tests/react-18

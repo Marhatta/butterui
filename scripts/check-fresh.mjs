@@ -16,6 +16,42 @@ import { join, resolve } from "node:path";
 
 const components = resolve("components");
 const shared = join(components, "shared");
+
+// Every file a component imports from its own folder or from shared hooks must
+// be listed on its docs page. Otherwise people copy the component and it breaks.
+function checkDocsListFiles() {
+  const missing = [];
+  for (const name of readdirSync(components)) {
+    if (name === "shared") continue;
+    const folder = join(components, name);
+    const docs = readFileSync(join(folder, "docs.mdx"), "utf8");
+    for (const file of readdirSync(folder)) {
+      if (!/\.tsx?$/.test(file) || /\.(test|d)\./.test(file)) continue;
+      const code = readFileSync(join(folder, file), "utf8");
+      for (const [, path] of code.matchAll(
+        /from "((?:\.\/|@\/hooks\/)[^"]+)"/g,
+      )) {
+        const source = path.startsWith("./")
+          ? `components/${name}/${path.slice(2)}`
+          : `components/shared/hooks/${path.slice("@/hooks/".length)}`;
+        if (
+          !docs.includes(`path="${source}.ts"`) &&
+          !docs.includes(`path="${source}.tsx"`)
+        )
+          missing.push(
+            `${name}/${file} imports ${path}, but docs.mdx does not list ${source}`,
+          );
+      }
+    }
+  }
+  if (missing.length) {
+    console.error(
+      `FAIL: files missing from docs pages:\n${missing.join("\n")}`,
+    );
+    process.exit(1);
+  }
+}
+checkDocsListFiles();
 const workspace = mkdtempSync(join(tmpdir(), "butterui-fresh-"));
 const app = join(workspace, "app");
 
@@ -50,12 +86,13 @@ run(workspace, [
 
 // The same steps as the Installation page in docs/.
 console.log("Copying the components...");
-run(app, ["add", "motion", "clsx", "tailwind-merge"]);
+run(app, ["add", "motion", "lucide-react", "clsx", "tailwind-merge"]);
 mkdirSync(join(app, "src/lib"), { recursive: true });
 for (const file of readdirSync(shared)) {
   if (/\.tsx?$/.test(file))
     cpSync(join(shared, file), join(app, "src/lib", file));
 }
+cpSync(join(shared, "hooks"), join(app, "src/hooks"), { recursive: true });
 
 const globals = join(app, "src/app/globals.css");
 const tokens = readFileSync(join(shared, "tokens.css"), "utf8");

@@ -29,7 +29,7 @@ Gold is our main color. It fills the primary button and marks progress, focus ri
 | --- | --- | --- |
 | Headlines | Fraunces | SOFT ~70, weight ~350, `'WONK' 0`, italic on the gold word |
 | UI and body | Instrument Sans | website only |
-| Code | Geist Mono | code tabs, spec labels |
+| Code | Geist Mono | code tabs and labels |
 | Wordmark | Instrument Sans Semibold, converted to outlines | gold dot on the `i`, in the accent fill. Use the SVG, never live text |
 
 Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
