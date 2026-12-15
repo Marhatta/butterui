@@ -34,7 +34,18 @@ function checkDocsListFiles() {
         const source = path.startsWith("./")
           ? `components/${name}/${path.slice(2)}`
           : `components/shared/hooks/${path.slice("@/hooks/".length)}`;
+        // A shared hook may instead be linked to its own page in docs/hooks,
+        // and that page must list the file.
+        const hook =
+          path.startsWith("@/hooks/") && path.slice("@/hooks/".length);
+        const hookPage = hook && join("docs", "hooks", `${hook}.mdx`);
+        const linked =
+          hookPage &&
+          existsSync(hookPage) &&
+          docs.includes(`(/docs/hooks/${hook})`) &&
+          readFileSync(hookPage, "utf8").includes(`path="${source}.ts"`);
         if (
+          !linked &&
           !docs.includes(`path="${source}.ts"`) &&
           !docs.includes(`path="${source}.tsx"`)
         )
