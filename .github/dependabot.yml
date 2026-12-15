@@ -1,0 +1,18 @@
+# Dependabot opens a pull request when a GitHub Action used in .github/workflows
+# has a new version. This is needed because the actions are pinned to commit
+# IDs, which never change by themselves. npm packages are not listed on
+# purpose: those updates stay a manual decision.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait 7 days after a release before suggesting it. A hacked release is
+    # usually found and pulled within days, so this skips most of them.
+    cooldown:
+      default-days: 7
+    # One pull request for all action updates, instead of one each.
+    groups:
+      actions:
+        patterns: ["*"]

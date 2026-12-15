@@ -39,7 +39,7 @@ It's a first-class mode, not a fallback to tack on at the end.
 - Read it with motion's `useReducedMotion()`. Don't read `matchMedia` at module scope (SSR).
 - Swap the transition for `reducedMotionFallback`. Position and scale changes snap; opacity fades may stay if they're short and help comprehension.
 - Nothing essential can be conveyed by motion alone. A success state needs text or an icon, not just a bounce.
-- Spec it per transition in `spec.md`, and check it in the demo with the OS setting on.
+- Describe it on the docs page under Motion, and test it. In fast tests set `reducedMotion.on = true` (from `tests/motion.ts`). In `*.browser.test.tsx` also use `setMedia({ reducedMotion: "reduce" })` for CSS. Check the demo with the OS setting on.
 
 ## Review checklist
 

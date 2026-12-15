@@ -74,6 +74,8 @@ pnpm lint
 pnpm test
 ```
 
+`pnpm test` also runs checks in a real browser, so Google Chrome must be installed.
+
 ## Components
 
 Each component lives in `components/<name>/`, with its source, tests, docs page (`docs.mdx`) and examples.
@@ -83,7 +85,7 @@ When adding or modifying a component, please make sure that:
 1. You update the docs page (`docs.mdx`) in the same pull request as the code. For a new component, open an issue first so we can agree on what it does.
 2. Your change meets the [code standards](#code-standards), including the definition of done.
 
-Component files are copied straight into other people's apps, so they must not import from `src/` or hardcode colors. CI checks both.
+Component files are copied straight into other people's apps, so they must not import from `src/` or hardcode colors. Biome checks the imports in CI. Colors are checked in review.
 
 ## Code standards
 
@@ -133,17 +135,17 @@ type Status =
 
 ### Enforcement
 
-These get wired up when the app is scaffolded.
+These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). Run them yourself before you push.
 
 | Check | Catches | Runs |
 | --- | --- | --- |
-| `tsc` | type errors | before finishing, CI |
-| Biome | format, lint, basic accessibility | on edit, on commit, CI |
-| Repo script | hex colors, imports from `src/`, missing docs page | CI |
-| Vitest, with `userEvent` for clicks and keys | state and async behaviour | before finishing, CI |
-| Playwright with axe | keyboard and accessibility failures | CI |
-| Size check | over budget (start at 5 kB gzipped, without `motion`) | CI |
-| Fresh-app copy | files that do not stand alone | CI |
+| `pnpm typecheck` | type errors, on React 19 and React 18 types | before finishing, CI |
+| `pnpm lint` (Biome) | format, lint, basic accessibility, imports from `src/` in `components/` | on commit, CI |
+| `pnpm test` (Vitest) | state and async behaviour in jsdom, on React 19 and 18. Also axe, focus rings, tap areas and reduced motion in real Chrome (`*.browser.test.tsx`) | before finishing, CI |
+| `pnpm build` | a site that does not build | CI |
+| `pnpm check:llms` | AI Markdown pages with missing code | CI |
+| `pnpm check:fresh` | files that do not stand alone: copied into a new Next.js app, they must build | CI |
+| `pnpm audit --prod` | known security problems in dependencies. Reports only | CI |
 | Maintainer review | design, naming, anything the tools miss | every pull request |
 
 ### Definition of done
@@ -154,10 +156,9 @@ These get wired up when the app is scaffolded.
 - [ ] Keyboard, screen reader labels, 44px targets, reduced motion
 - [ ] Light and dark, at 320, 768 and 1280 wide
 - [ ] Still smooth on a throttled CPU
-- [ ] Unit tests for state, axe check on the demo
-- [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`
+- [ ] `<name>.test.tsx` for states and behavior, and `<name>.browser.test.tsx` for real Chrome: axe, focus, tap areas, reduced motion
+- [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`. A shared hook's rules are tested once, in its own test file, not again in each component
 - [ ] `pnpm check:fresh` passes: copied into a new Next.js app, it builds
-- [ ] `pnpm check:browser` passes
 - [ ] Works when the user only changes `--butterui-*`
 - [ ] Docs page, `llms.txt` line, landing demo
 
