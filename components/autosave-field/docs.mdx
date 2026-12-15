@@ -1,0 +1,283 @@
+---
+title: Autosave field
+description: A text field that saves as people type, and shows when it's saving, saved or failed.
+useWhen: People edit a value that should save on its own, such as a title, a name or notes.
+avoidWhen: Changes need a review step before they count (use a form with a submit button), or the field is a search or filter (use a normal input).
+---
+
+import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentSource } from "@/mdx/component-source";
+import AutosaveFieldDebounce from "./examples/debounce";
+import AutosaveFieldForm from "./examples/form";
+import AutosaveFieldPreview from "./examples/preview";
+import AutosaveFieldStatuses from "./examples/statuses";
+import AutosaveFieldTextarea from "./examples/textarea";
+
+<ComponentPreview path="components/autosave-field/examples/preview.tsx" className="min-h-56">
+  <AutosaveFieldPreview />
+</ComponentPreview>
+
+Use it where people expect their changes to stick without pressing Save, like a document title or a profile name. When they pause typing, the field asks your app to save. A small line under the field shows that it's saving, that it's saved, or that something went wrong.
+
+The field decides when to save. Your app does the saving and tells the field how it went, using the `status` prop. That keeps the field simple, and it works with any way you fetch data.
+
+## Installation
+
+<Tabs items={["With AI", "Manual"]}>
+<Tab value="With AI">
+
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+
+```txt
+Add the ButterUI autosave field to my project. Follow https://butterui.dev/docs/components/autosave-field.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+
+</Tab>
+<Tab value="Manual">
+
+If this is your first ButterUI component, follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+
+### Packages
+
+```npm
+npm install motion lucide-react clsx tailwind-merge
+```
+
+If Installation is done, you already have these.
+
+### Files
+
+Save this as `components/butterui/autosave-field/autosave-field.tsx`.
+
+<ComponentSource path="components/autosave-field/autosave-field.tsx" />
+
+Save this next to it, as `components/butterui/autosave-field/use-debounced-callback.ts`. It waits until typing stops, then runs once. Only this component uses it.
+
+<ComponentSource path="components/autosave-field/use-debounced-callback.ts" />
+
+### Hooks
+
+This component uses [`use-steady-status`](/docs/hooks/use-steady-status). If you already copied it for another component, skip this step. If not, copy it from its page.
+
+</Tab>
+</Tabs>
+
+## Usage
+
+Keep the status in state. `onSave` gets the text. Set the status to `pending` when the save starts, then to `success` or `error` when it ends.
+
+```tsx
+import { useState } from "react";
+import {
+  AutosaveField,
+  type AutosaveStatus,
+} from "@/components/butterui/autosave-field/autosave-field";
+
+export function TitleField() {
+  const [status, setStatus] = useState<AutosaveStatus>("idle");
+
+  async function save(value: string) {
+    setStatus("pending");
+    try {
+      await saveTitle(value);
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return <AutosaveField label="Title" status={status} onSave={save} />;
+}
+```
+
+`onSave` runs when typing pauses for 800ms, and right away when people leave the field. If the field goes away with a save still waiting, for example when people close a dialog, it saves then too. So no text is lost.
+
+People can keep typing while a save runs. If a slow save could finish after a newer one, only use the newest reply:
+
+```tsx
+const latest = useRef(0);
+
+async function save(value: string) {
+  const id = ++latest.current;
+  setStatus("pending");
+  try {
+    await saveTitle(value);
+    if (id === latest.current) setStatus("success");
+  } catch {
+    if (id === latest.current) setStatus("error");
+  }
+}
+```
+
+## Examples
+
+### Statuses
+
+The field has four statuses. Typing is never blocked, whatever the status.
+
+<ComponentPreview path="components/autosave-field/examples/statuses.tsx">
+  <AutosaveFieldStatuses />
+</ComponentPreview>
+
+| Status    | Shows                                                    |
+| --------- | -------------------------------------------------------- |
+| `idle`    | Nothing.                                                 |
+| `pending` | A spinner and "Saving…".                                 |
+| `success` | A tick and "Saved".                                      |
+| `error`   | An alert icon, "Couldn't save" and a Retry button.       |
+
+Retry calls `onSave` again with the current text. "Saved" stays until you set another status.
+
+### Textarea
+
+Add `multiline` for longer text. The class `field-sizing-content` lets it grow as people type, in browsers that support it.
+
+<ComponentPreview path="components/autosave-field/examples/textarea.tsx">
+  <AutosaveFieldTextarea />
+</ComponentPreview>
+
+### Debounce
+
+`debounceMs` sets how long typing must pause before a save. The default, 800ms, skips saving on every key but still feels quick. Use less for short values, more for long text or a costly save.
+
+<ComponentPreview path="components/autosave-field/examples/debounce.tsx">
+  <AutosaveFieldDebounce />
+</ComponentPreview>
+
+### Form
+
+Each field saves on its own, so people can fill in a form in any order. It's still a normal form, with `name` and `autoComplete` working as usual.
+
+<ComponentPreview path="components/autosave-field/examples/form.tsx">
+  <AutosaveFieldForm />
+</ComponentPreview>
+
+### React Hook Form
+
+Spread `register` as you would on an input. React Hook Form keeps track of the value, and the field still saves on its own.
+
+```tsx
+const { register } = useForm<{ title: string }>();
+
+<AutosaveField
+  label="Title"
+  {...register("title")}
+  status={status}
+  onSave={save}
+/>
+```
+
+If your form library already decides when to save, leave out `onSave` and only pass `status`. The field then just shows the status.
+
+## API Reference
+
+`AutosaveField` accepts every `<input>` prop, or every `<textarea>` prop with `multiline`, including `ref` and `className`. Your own `onChange` and `onBlur` run first, then the field's.
+
+<TypeTable
+  type={{
+    label: {
+      description: "The field's visible name.",
+      type: "ReactNode",
+      required: true,
+    },
+    status: {
+      description: "What the status line shows. Your app decides when it changes.",
+      type: '"idle" | "pending" | "success" | "error"',
+      default: '"idle"',
+    },
+    onSave: {
+      description: "Called with the text when typing pauses, when the field loses focus, and on Retry.",
+      type: "(value: string) => void",
+    },
+    debounceMs: {
+      description: "How long typing must pause before onSave, in milliseconds.",
+      type: "number",
+      default: "800",
+    },
+    multiline: {
+      description: "Makes the field a textarea.",
+      type: "boolean",
+      default: "false",
+    },
+  }}
+/>
+
+### Data attributes
+
+| Attribute     | Values                                                              |
+| ------------- | ------------------------------------------------------------------- |
+| `data-status` | `idle`, `pending`, `success` or `error`, on the outer `div`. The status being shown. |
+
+### Output
+
+The component renders one `div` with the label, the field and the status line under it. The status line is a `role="status"` area.
+
+## Accessibility
+
+The field is a native `<input>` or `<textarea>` with a real `<label>`, so it works with a keyboard and screen readers out of the box.
+
+### Keyboard Interactions
+
+| Key         | Description                                           |
+| ----------- | ----------------------------------------------------- |
+| `Tab`       | Moves focus to the field, then to Retry if it shows. Leaving the field saves at once. |
+| `Enter`, `Space` | On Retry, saves again and moves focus back to the field. |
+
+### Screen readers
+
+- Each new status is read out politely, without moving focus: "Saving…", "Saved" or "Couldn't save". Screen readers wait until they are quiet, so it never cuts in.
+- The status also describes the field, so people hear it again when they move back to it.
+- After a failed save, the field is marked invalid until the next status.
+
+### Size and contrast
+
+- The input is 36px tall. Retry has an invisible area that makes its tap area 44px tall.
+- The status line keeps its height, so nothing on the page jumps.
+- Status words use the muted text color. Gold is only used for icons, because bright gold is too light for small text.
+
+## Motion
+
+| What          | Motion                                       | Reduced motion    |
+| ------------- | -------------------------------------------- | ----------------- |
+| Status change | Fades in.                                    | Changes at once.  |
+| Spinner       | Spins.                                       | Fades in and out. |
+
+The spinner waits 150ms, so a fast save never flashes it. Once shown, it stays for at least 400ms. The field doesn't shake on error, because moving a field while someone types gets in the way.
+
+## Customization
+
+The field takes its colors and corners from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+
+| Token                     | Used for                             |
+| ------------------------- | ------------------------------------ |
+| `--butterui-surface`      | Field fill                           |
+| `--butterui-muted`        | Field edge and status words          |
+| `--butterui-foreground`   | Label and text                       |
+| `--butterui-accent-fill`  | Spinner and tick                     |
+| `--butterui-danger`       | Error words, icon and field edge     |
+| `--butterui-ring`         | Focus outline                        |
+| `--butterui-radius`       | Corners                              |
+
+To change the words, for example for another language, edit them in your copy of the file. They are together near the bottom, in `STATUS_TEXT`.
+
+## Troubleshooting
+
+<Accordions type="single">
+<Accordion title="onSave runs too often, or not often enough">
+
+Change `debounceMs`. A bigger number waits longer after the last key. Leaving the field always saves at once, whatever the number.
+
+</Accordion>
+<Accordion title="People lose text when they close the tab">
+
+The field saves on blur and unmount, but a closing tab can stop a save that is still running. If that matters, warn people with the browser's `beforeunload` event while the status is `pending`.
+
+</Accordion>
+<Accordion title="The spinner does not show">
+
+The spinner waits 150ms before it appears. If the save finishes sooner, the field goes straight to "Saved". A spinner that flashes for a split second looks like a glitch.
+
+</Accordion>
+</Accordions>

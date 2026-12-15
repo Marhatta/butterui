@@ -21,6 +21,7 @@ Copy-paste React (18 and 19) + Tailwind 4 components with motion, published at b
 - `"use client"` only where state, effects or browser APIs need it.
 - No new dependency without approval.
 - `components/` never imports from `src/`.
+- Keep components small and simple, like shadcn/ui. Shared code goes in `components/shared/`. App logic (network, offline) stays out.
 - A published component name never changes. People's imports and docs links point at it.
 
 ## Where to look

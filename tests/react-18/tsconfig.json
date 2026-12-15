@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [],
+    "paths": {
+      "@/lib/butter-motion": ["../../components/shared/butter-motion.ts"],
+      "@/lib/utils": ["../../components/shared/utils.ts"],
+      "@/hooks/*": ["../../components/shared/hooks/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"],
+      "lucide-react": ["./node_modules/lucide-react"]
+    }
+  },
+  "include": ["../../components/*/*.tsx"],
+  "exclude": ["../../components/**/*.test.tsx"]
+}

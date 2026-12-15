@@ -1,16 +1,14 @@
 "use client";
 
+import { CheckIcon, CircleAlertIcon, LoaderCircleIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type MouseEvent,
   type ReactNode,
-  type SVGProps,
-  useEffect,
-  useRef,
-  useState,
 } from "react";
+import { useSteadyStatus } from "@/hooks/use-steady-status";
 import {
   butterShake,
   butterSnappy,
@@ -133,11 +131,6 @@ export const AsyncButton = forwardRef<HTMLButtonElement, AsyncButtonProps>(
 
 const STATUSES = ["idle", "pending", "success", "error"] as const;
 
-// A task faster than the delay never shows a spinner. A spinner that does
-// show stays long enough to be seen.
-const SPINNER_DELAY = 150;
-const SPINNER_MINIMUM = 400;
-
 // Where the button moves: left, right, a smaller left and right, then still.
 // `butterShake` sets how long that takes.
 const SHAKE_POSITIONS = [0, -6, 6, -4, 4, 0].map((x) => x * MOTION_INTENSITY);
@@ -209,85 +202,4 @@ function Label({
 
 function isBusy(status: AsyncButtonStatus) {
   return status === "pending" || status === "success";
-}
-
-/** Holds back a spinner that would only flash, and keeps a shown one readable. */
-function useSteadyStatus(status: AsyncButtonStatus) {
-  const [steady, setSteady] = useState(status);
-  const spinnerShownAt = useRef(0);
-
-  useEffect(() => {
-    if (status === steady) return;
-
-    let wait = 0;
-    // A retry shows at once, so a fast second failure is still seen.
-    if (status === "pending") wait = steady === "error" ? 0 : SPINNER_DELAY;
-    else if (steady === "pending") {
-      wait = spinnerShownAt.current + SPINNER_MINIMUM - Date.now();
-    }
-
-    const timer = setTimeout(() => {
-      if (status === "pending") spinnerShownAt.current = Date.now();
-      setSteady(status);
-    }, wait);
-    return () => clearTimeout(timer);
-  }, [status, steady]);
-
-  // Only changes into or out of pending wait. Others show in the same render.
-  return status === "pending" || steady === "pending" ? steady : status;
-}
-
-/*
- * Icons. Plain SVGs, so there is no icon package to install. To use your own
- * icon set, change what these return. The paths come from Lucide
- * (https://lucide.dev), ISC License, Copyright (c) 2026 Lucide Icons and
- * Contributors.
- */
-
-function Icon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      // Decorative. The label and the status line say what happened.
-      aria-hidden="true"
-      {...props}
-    />
-  );
-}
-
-// Lucide: check
-function CheckIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="M20 6 9 17l-5-5" />
-    </Icon>
-  );
-}
-
-// Lucide: circle-alert
-function CircleAlertIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <circle cx="12" cy="12" r="10" />
-      <line x1="12" x2="12" y1="8" y2="12" />
-      <line x1="12" x2="12.01" y1="16" y2="16" />
-    </Icon>
-  );
-}
-
-// Lucide: loader-circle
-function LoaderCircleIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Icon {...props}>
-      <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-    </Icon>
-  );
 }

@@ -1,9 +1,9 @@
-// Checks the /lab page in a real browser. Start `pnpm dev`, then run
+// Checks the async button lab page in a real browser. Start `pnpm dev`, then run
 // `pnpm check:browser`. Uses the Google Chrome on your computer, hidden.
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
 
-const PAGE = "http://localhost:3000/lab";
+const PAGE = "http://localhost:3000/lab/async-button";
 const axePath = createRequire(import.meta.url).resolve("axe-core/axe.min.js");
 
 let failures = 0;

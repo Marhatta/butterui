@@ -1,0 +1,29 @@
+---
+title: useSteadyStatus
+description: Keeps a spinner from flashing, and keeps one that shows on screen long enough to see.
+---
+
+import { ComponentSource } from "@/mdx/component-source";
+
+`useSteadyStatus` takes a status that goes `idle`, `pending`, then `success` or `error`. It returns the same status, with two timing rules for `pending`:
+
+- A task that finishes in under 150ms never shows a spinner.
+- A spinner that does show stays for at least 400ms, so people can see it.
+
+[Async button](/docs/components/async-button) and [Autosave field](/docs/components/autosave-field) use it. If you already copied it for one of them, you don't need to copy it again.
+
+## Installation
+
+Save this as `hooks/use-steady-status.ts`.
+
+<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+
+## Usage
+
+```tsx
+import { useSteadyStatus } from "@/hooks/use-steady-status";
+
+const shown = useSteadyStatus(status);
+```
+
+Components import it as `@/hooks/use-steady-status`. If your project doesn't use the `@/` alias, change the import after you copy a component.
