@@ -77,7 +77,7 @@ export default function PrivacyPage() {
         <h2 className={headingClass}>Search</h2>
         <p className={textClass}>
           When you search the docs, the words you type are sent to our server to
-          find results.
+          find results. We do not use an outside search service.
         </p>
 
         <h2 className={headingClass}>Hosting</h2>
