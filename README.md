@@ -2,7 +2,7 @@
 
 A collection of accessible, animated React components for real product interfaces. Copy them into your app and make them your own. Open source. MIT licensed.
 
-> ButterUI is in early development. Nothing is ready to use yet.
+> ButterUI is in early development. The API of a component may change before 1.0.
 
 ## Documentation
 
@@ -15,5 +15,3 @@ Please read the [contributing guide](./CONTRIBUTING.md).
 ## License
 
 Licensed under the [MIT license](./LICENSE).
-
-ButterUI is free and open source. We may offer paid extras, such as templates, in the future. Every component released in this repository stays free under the MIT license.
