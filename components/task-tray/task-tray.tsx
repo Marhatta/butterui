@@ -159,6 +159,14 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
       defaultOpen,
       onOpenChange,
     );
+    // Start and end swap sides on a right-to-left page.
+    const [rtl, setRtl] = useState(false);
+    useEffect(() => {
+      const element = section.current;
+      // Read when the list opens, which is where the "Move" button is.
+      if (element && isOpen)
+        setRtl(getComputedStyle(element).direction === "rtl");
+    }, [isOpen]);
 
     const counts = countTasks(tasks);
     const status = headerStatus(counts);
@@ -170,7 +178,8 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
       inUse: () => {
         const active = document.activeElement;
         return Boolean(
-          section.current?.contains(active) && active?.closest("li"),
+          section.current?.contains(active) &&
+            active?.closest("[data-tray-list]"),
         );
       },
       enabled: autoCollapse,
@@ -280,6 +289,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
               <motion.div
                 layout="position"
                 layoutDependency={shapeKey}
+                transition={transition}
                 className="flex items-center"
               >
                 {/* A status area, so screen readers read each new summary. */}
@@ -297,7 +307,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                     }}
                     className={cn(
                       headerStyles,
-                      isOpen ? "min-h-14 w-full px-4" : "min-h-11 pr-4 pl-3",
+                      isOpen ? "min-h-14 w-full px-4" : "min-h-11 ps-3 pe-4",
                       // Stops the page from scrolling while people drag on touch screens.
                       draggable && "touch-none active:cursor-grabbing",
                     )}
@@ -319,7 +329,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                       />
                     </motion.span>
 
-                    <span className="min-w-0 flex-1 text-left">
+                    <span className="min-w-0 flex-1 text-start">
                       <span className="block truncate font-medium text-sm">
                         {title}
                       </span>
@@ -361,7 +371,9 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                     aria-label="All tasks"
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={overall.value}
+                    aria-valuenow={
+                      overall.value === undefined ? undefined : percent
+                    }
                     className="sr-only"
                   />
                 )}
@@ -372,7 +384,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                     type="button"
                     aria-label="Close tasks"
                     onClick={closeAll}
-                    className={cn(headerIconStyles, !isOpen && "-ml-2 mr-1")}
+                    className={cn(headerIconStyles, !isOpen && "-ms-2 me-1")}
                   >
                     <XIcon aria-hidden className="size-4" />
                   </button>
@@ -382,7 +394,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                 {draggable && isOpen && (
                   <button
                     type="button"
-                    aria-label={`Move to ${CORNER_NAME[NEXT_CORNER[where]]}`}
+                    aria-label={`Move to ${CORNER_NAME[rtl ? mirrored(NEXT_CORNER[where]) : NEXT_CORNER[where]]}`}
                     onClick={() => drag.moveTo(NEXT_CORNER[where])}
                     className={headerIconStyles}
                   >
@@ -396,6 +408,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                 {isOpen && (
                   <motion.div
                     key="list"
+                    data-tray-list
                     layout="position"
                     layoutDependency={shapeKey}
                     initial={{ opacity: 0 }}
@@ -506,8 +519,7 @@ const surfaceStyles = cn(
   "group-focus-visible/tray:outline-2 group-focus-visible/tray:outline-butterui-ring group-focus-visible/tray:outline-offset-2",
 );
 
-/** Each press moves a draggable tray on, going around the screen. */
-// As people see them in a left-to-right page.
+/** The corners as people see them on a left-to-right page. */
 const CORNER_NAME: Record<TrayCorner, string> = {
   "top-start": "top left",
   "top-end": "top right",
@@ -515,6 +527,13 @@ const CORNER_NAME: Record<TrayCorner, string> = {
   "bottom-start": "bottom left",
 };
 
+/** The same corner seen from the other side, for right-to-left pages. */
+const mirrored = (corner: TrayCorner): TrayCorner =>
+  corner.endsWith("end")
+    ? (corner.replace("end", "start") as TrayCorner)
+    : (corner.replace("start", "end") as TrayCorner);
+
+/** Each press moves a draggable tray on, going around the screen. */
 const NEXT_CORNER: Record<TrayCorner, TrayCorner> = {
   "top-start": "top-end",
   "top-end": "bottom-end",
@@ -527,7 +546,7 @@ const floatStyles =
   "fixed z-50 m-4 mb-[max(1rem,env(safe-area-inset-bottom))] w-[min(22rem,calc(100vw-2rem))]";
 
 const headerIconStyles = cn(
-  "mr-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-md text-butterui-muted hover:text-butterui-foreground",
+  "me-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-md text-butterui-muted hover:text-butterui-foreground",
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:-outline-offset-2",
 );
 

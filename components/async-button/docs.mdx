@@ -1,4 +1,5 @@
 ---
+icon: MousePointerClick
 title: Async button
 description: A button that shows people their action is working, done or failed.
 useWhen: A press starts a task that takes time and can fail, such as saving or uploading.
@@ -27,10 +28,7 @@ The button doesn't run the task itself. Your app does the work and tells the but
 
 ## Get the code
 
-<Tabs items={["With AI", "Manual"]}>
-<Tab value="With AI">
-
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
 
 ```txt
 Add the ButterUI async button to my project. Follow https://butterui.dev/docs/components/async-button.md
@@ -38,10 +36,12 @@ Add the ButterUI async button to my project. Follow https://butterui.dev/docs/co
 
 The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
-</Tab>
-<Tab value="Manual">
+<Callout title="First ButterUI component?">
+  Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+</Callout>
 
-If this is your first ButterUI component, follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+<Steps>
+<Step>
 
 ### Packages
 
@@ -51,11 +51,28 @@ npm install motion lucide-react clsx tailwind-merge
 
 If Installation is done, you already have these.
 
+</Step>
+<Step>
+
 ### Files
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <Folder name="hooks" defaultOpen>
+        <File name="use-steady-status.ts" />
+      </Folder>
+      <File name="async-button.tsx" />
+    </Folder>
+  </Folder>
+</Files>
 
 Save this as `components/butterui/async-button.tsx`.
 
 <ComponentSource path="components/async-button/async-button.tsx" />
+
+</Step>
+<Step>
 
 ### Shared hooks
 
@@ -71,14 +88,14 @@ Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinne
 </Accordion>
 </Accordions>
 
-</Tab>
-</Tabs>
+</Step>
+</Steps>
 
 ## Usage
 
 Keep the status in state. Set it to `pending` when the task starts, then to `success` or `error` when it ends.
 
-```tsx
+```tsx title="save-button.tsx"
 import { useState } from "react";
 import {
   AsyncButton,
@@ -99,7 +116,10 @@ export function SaveButton() {
   }
 
   return (
-    <AsyncButton status={status} onClick={save}>
+    <AsyncButton
+      status={status} // [!code highlight]
+      onClick={save}
+    >
       Save
     </AsyncButton>
   );
@@ -159,7 +179,8 @@ Inside a form, set `type="submit"`. Your submit handler sets the status, the sam
 
 Each example is a small part of a real app, with pretend work in place of your own requests. Press its button to start it.
 
-### Paying at checkout
+<Tabs items={["Checkout", "Follow", "Invite link", "Delete project"]}>
+<Tab value="Checkout">
 
 A checkout form submits a payment, and every second one is declined. The button uses all three labels: "Paying…", "Paid", and an error that tells people their card was declined.
 
@@ -167,7 +188,8 @@ A checkout form submits a payment, and every second one is declined. The button 
   <AsyncButtonCheckout />
 </ComponentPreview>
 
-### Following someone
+</Tab>
+<Tab value="Follow">
 
 A profile follow button uses only `status` and its text. The spinner and the tick show without words, and screen readers still hear "Working" and "Done".
 
@@ -175,7 +197,8 @@ A profile follow button uses only `status` and its text. The spinner and the tic
   <AsyncButtonFollow />
 </ComponentPreview>
 
-### Copying an invite link
+</Tab>
+<Tab value="Invite link">
 
 Copying a link finishes at once, so the spinner never shows. People see "Copied" right away.
 
@@ -183,13 +206,17 @@ Copying a link finishes at once, so the spinner never shows. People see "Copied"
   <AsyncButtonCopyLink />
 </ComponentPreview>
 
-### Deleting a project
+</Tab>
+<Tab value="Delete project">
 
 The delete button stays blocked until people type the project name. It uses `aria-disabled` instead of `disabled`, so keyboard users can still reach it, and screen readers hear why it is blocked.
 
 <ComponentPreview path="components/async-button/examples/delete-project.tsx" className="min-h-56">
   <AsyncButtonDeleteProject />
 </ComponentPreview>
+
+</Tab>
+</Tabs>
 
 ## API Reference
 
@@ -260,12 +287,18 @@ Each time the status changes, screen readers read the new label, so people know 
 
 Each animation is short and has a calmer version for people who turn on reduced motion in their system settings.
 
+<Accordions type="single">
+<Accordion title="What moves, and what reduced motion does">
+
 | What          | Motion                                                     | Reduced motion        |
 | ------------- | ---------------------------------------------------------- | --------------------- |
 | Press         | Shrinks to 98%.                                            | None.                 |
 | Label change  | Cross-fades. The new icon grows from 70%.                  | Changes at once.      |
 | Error         | Shakes left and right, like a "no".                        | None.                 |
 | Spinner       | Spins.                                                     | Fades in and out.     |
+
+</Accordion>
+</Accordions>
 
 The spinner waits 150ms, so a fast task never flashes it. Once shown, it stays for at least 400ms. Only `transform` and `opacity` animate, and any motion can turn back halfway.
 
@@ -288,12 +321,18 @@ For a one-off change, `className` works as usual. For example, `className="w-ful
 
 Every word you see on the button is yours to set.
 
+<Accordions type="single">
+<Accordion title="Change the words">
+
 | Text               | Set it with    | Default                      |
 | ------------------ | -------------- | ---------------------------- |
 | The button's name  | `children`     | None                         |
 | While it works     | `pendingLabel` | Only the spinner             |
 | When it's done     | `successLabel` | Only the tick                |
 | After it fails     | `errorLabel`   | "Retry"                      |
+
+</Accordion>
+</Accordions>
 
 Screen readers hear the same labels. Without them, they hear "Working" and "Done". After a failure they also hear "Failed." before the label. That word is part of the component, so change it in the file if your app isn't in English.
 
