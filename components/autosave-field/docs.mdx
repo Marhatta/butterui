@@ -1,4 +1,5 @@
 ---
+icon: TextCursorInput
 title: Autosave field
 description: A text field that saves as people type, and shows when it's saving, saved or failed.
 useWhen: People edit a value that should save on its own, such as a title, a name or notes.
@@ -26,10 +27,7 @@ The field decides when to save. Your app does the saving and tells the field how
 
 ## Get the code
 
-<Tabs items={["With AI", "Manual"]}>
-<Tab value="With AI">
-
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
 
 ```txt
 Add the ButterUI autosave field to my project. Follow https://butterui.dev/docs/components/autosave-field.md
@@ -37,10 +35,12 @@ Add the ButterUI autosave field to my project. Follow https://butterui.dev/docs/
 
 The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
-</Tab>
-<Tab value="Manual">
+<Callout title="First ButterUI component?">
+  Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+</Callout>
 
-If this is your first ButterUI component, follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+<Steps>
+<Step>
 
 ### Packages
 
@@ -50,7 +50,24 @@ npm install motion lucide-react clsx tailwind-merge
 
 If Installation is done, you already have these.
 
+</Step>
+<Step>
+
 ### Files
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <Folder name="hooks" defaultOpen>
+        <File name="use-steady-status.ts" />
+      </Folder>
+      <Folder name="autosave-field" defaultOpen>
+        <File name="autosave-field.tsx" />
+        <File name="use-debounced-callback.ts" />
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
 
 Save this as `components/butterui/autosave-field/autosave-field.tsx`.
 
@@ -68,6 +85,9 @@ Save this next to it, as `components/butterui/autosave-field/use-debounced-callb
 </Accordion>
 </Accordions>
 
+</Step>
+<Step>
+
 ### Shared hooks
 
 These files are shared between ButterUI components, such as the async button and the task tray. If you already copied one for another component, skip it.
@@ -82,14 +102,14 @@ Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinne
 </Accordion>
 </Accordions>
 
-</Tab>
-</Tabs>
+</Step>
+</Steps>
 
 ## Usage
 
 Keep the status in state. `onSave` gets the text. Set the status to `pending` when the save starts, then to `success` or `error` when it ends.
 
-```tsx
+```tsx title="title-field.tsx"
 import { useState } from "react";
 import {
   AutosaveField,
@@ -109,7 +129,7 @@ export function TitleField() {
     }
   }
 
-  return <AutosaveField label="Title" status={status} onSave={save} />;
+  return <AutosaveField label="Title" status={status} onSave={save} />; // [!code highlight]
 }
 ```
 
@@ -196,7 +216,8 @@ If your form library already decides when to save, leave out `onSave` and only p
 
 Each example is a small part of a real app, with pretend saves in place of your own requests. Type in a field to start it.
 
-### Profile settings
+<Tabs items={["Profile settings", "Document title", "Bad connection"]}>
+<Tab value="Profile settings">
 
 A settings page with three fields that each save on their own. The bio waits longer before it saves and has a length limit. The website field shows its own help text under the status. Type "admin" as the display name to see `errorLabel` say why a save failed.
 
@@ -204,7 +225,8 @@ A settings page with three fields that each save on their own. The bio waits lon
   <AutosaveFieldProfile />
 </ComponentPreview>
 
-### A document title
+</Tab>
+<Tab value="Document title">
 
 A document title uses only `label`, `status` and `onSave`.
 
@@ -212,13 +234,17 @@ A document title uses only `label`, `status` and `onSave`.
   <AutosaveFieldDocumentTitle />
 </ComponentPreview>
 
-### Notes on a bad connection
+</Tab>
+<Tab value="Bad connection">
 
 Every second save fails. `errorLabel` says "You're offline", and the Retry button shows. The text stays in the field, so nothing typed is lost.
 
 <ComponentPreview path="components/autosave-field/examples/flaky-network.tsx" className="min-h-56">
   <AutosaveFieldFlaky />
 </ComponentPreview>
+
+</Tab>
+</Tabs>
 
 ## API Reference
 
@@ -303,10 +329,16 @@ The field is a native `<input>` or `<textarea>` with a real `<label>`, so it wor
 
 ## Motion
 
+<Accordions type="single">
+<Accordion title="What moves, and what reduced motion does">
+
 | What          | Motion                                       | Reduced motion    |
 | ------------- | -------------------------------------------- | ----------------- |
 | Status change | Fades in.                                    | Changes at once.  |
 | Spinner       | Spins.                                       | Fades in and out. |
+
+</Accordion>
+</Accordions>
 
 The spinner waits 150ms, so a fast save never flashes it. Once shown, it stays for at least 400ms. The field doesn't shake on error, because moving a field while someone types gets in the way.
 
@@ -326,12 +358,18 @@ The field takes its colors and corners from the ButterUI tokens, so it follows t
 
 ### Text
 
+<Accordions type="single">
+<Accordion title="Change the words">
+
 | Text             | Set it with    | Default           |
 | ---------------- | -------------- | ----------------- |
 | The field's name | `label`        | None              |
 | While it saves   | `pendingLabel` | "Saving…"         |
 | After a save     | `successLabel` | "Saved"           |
 | After it fails   | `errorLabel`   | "Couldn't save"   |
+
+</Accordion>
+</Accordions>
 
 Use `errorLabel` to tell people why a save failed and what to do, such as "That name is taken".
 

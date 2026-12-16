@@ -23,8 +23,14 @@ components                 the library
     └── tokens.css         colors and radius
 docs                       pages that aren't about one component
 src                        the website, never copied
-├── app                    pages and URLs, including /docs, /lab and /llms
-├── mdx                    the preview, code and file boxes used in docs pages
+├── app                    pages and URLs; each page keeps its own code beside it
+│   ├── (home)             the home page at /; _components has one file per section
+│   ├── components         /components; _components has the cards, catalog.ts lists them
+│   ├── changelog          /changelog and its feed; _entries.ts holds the entries
+│   ├── docs               the docs pages; _mdx has the preview, code and file boxes
+│   ├── lab                every state of every component, in development only
+│   └── llms               the docs as Markdown for AI tools
+├── shell                  shared by every page: navigation, footer, headings, links
 └── lib                    loads the docs pages and builds the Markdown for AI tools
 scripts                    check-fresh, check-llms
 tests                      shared test code, never copied
@@ -37,7 +43,9 @@ tests                      shared test code, never copied
 ## Rules
 
 - Files in `components/` never import from `src/`. Lint fails if they do.
-- A new component is one new folder in `components/`. Nothing else needs to change.
+- Folders starting with `_` are never pages. `(home)` groups files without adding to the address.
+- A file named `page.dev.tsx` is a page only in development (see `next.config.ts`).
+- A new component is one new folder in `components/`, plus one entry in `src/app/components/_components/catalog.ts` so it shows on /components.
 - A published component name never changes, because imports and docs links depend on it.
 
 ## Stack

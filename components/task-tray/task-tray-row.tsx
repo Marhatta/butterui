@@ -1,7 +1,13 @@
 "use client";
 
 import { PauseIcon, PlayIcon, XIcon } from "lucide-react";
-import { memo, type ReactNode } from "react";
+import {
+  type FocusEvent,
+  memo,
+  type ReactNode,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { useSteadyStatus } from "@/components/butterui/hooks/use-steady-status";
 import { cn } from "@/lib/utils";
 import type { Task, TaskTrayProps } from "./task-tray";
@@ -17,6 +23,39 @@ const focusRow = (button: HTMLElement) =>
   button.closest<HTMLElement>("li")?.focus();
 export const focusTray = (button: HTMLElement) =>
   button.closest<HTMLElement>("section")?.focus();
+
+/**
+ * Keeps focus inside the tray when a focused button goes away because its task
+ * moved on. Spread the result on the element around the buttons. Focus goes to
+ * the nearest `fallback` around the button.
+ */
+export function useKeepFocus(fallback: "li" | "section") {
+  const held = useRef<{ button: Element; to: HTMLElement | null } | undefined>(
+    undefined,
+  );
+  useLayoutEffect(() => {
+    const kept = held.current;
+    if (!kept || kept.button.isConnected) return;
+    held.current = undefined;
+    if (document.activeElement === document.body)
+      kept.to?.focus({ preventScroll: true });
+  });
+
+  return {
+    onFocus: ({ target }: FocusEvent) => {
+      held.current = { button: target, to: target.closest(fallback) };
+    },
+    onBlur: ({ target, relatedTarget }: FocusEvent) => {
+      if (relatedTarget) held.current = undefined;
+      // A click on the page's background also blurs with nowhere to go. A
+      // button that is being removed is gone a moment later; this one stays.
+      else
+        queueMicrotask(() => {
+          if (target.isConnected) held.current = undefined;
+        });
+    },
+  };
+}
 
 /**
  * One task: its icon, name, status, buttons and ring. Used by `TaskTray`.
@@ -39,6 +78,8 @@ export const TaskTrayRow = memo(function TaskTrayRow({
       focus(button);
       handler(task);
     };
+
+  const focusKept = useKeepFocus("li");
 
   const shown = useSteadyStatus(task.status);
   const known = Number.isFinite(task.progress);
@@ -74,7 +115,7 @@ export const TaskTrayRow = memo(function TaskTrayRow({
       : (shown !== "canceled" && task.detail) || STATUS_TEXT[shown];
 
   return (
-    <div data-status={shown} className="flex items-center gap-3">
+    <div data-status={shown} {...focusKept} className="flex items-center gap-3">
       {task.icon && (
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-butterui-raised text-butterui-muted [&_svg]:size-4">
           {task.icon}
@@ -88,7 +129,7 @@ export const TaskTrayRow = memo(function TaskTrayRow({
             onClick={() => onTaskClick(task)}
             // The invisible `after` box makes the tap area 44px tall.
             className={cn(
-              "relative block max-w-full text-left font-medium text-sm hover:underline after:absolute after:-inset-y-3 after:inset-x-0",
+              "relative block max-w-full text-start font-medium text-sm hover:underline after:absolute after:-inset-y-3 after:inset-x-0",
               focusStyles,
             )}
           >
@@ -105,14 +146,15 @@ export const TaskTrayRow = memo(function TaskTrayRow({
         >
           <span className="truncate">{line}</span>
           {shown === "pending" && known && (
-            <span className="ml-auto tabular-nums">
+            <span className="ms-auto tabular-nums">
               {Math.round(progress)}%
             </span>
           )}
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-0.5">
+      {/* 16px apart, so the 44px tap areas of the icon buttons don't overlap. */}
+      <div className="flex shrink-0 items-center gap-4">
         {/* Your own action, such as Open or Undo. Always visible, because it's the next step. */}
         {task.action && (
           <button

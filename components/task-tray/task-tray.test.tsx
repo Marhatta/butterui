@@ -793,3 +793,40 @@ test("a paused task of unknown length shows no percent", () => {
   const bar = screen.getByRole("progressbar", { name: "All tasks" });
   expect(bar.hasAttribute("aria-valuenow")).toBe(false);
 });
+
+test("focus moves to the row when its focused button goes away", () => {
+  const running: Task = { id: "1", name: "a.jpg", status: "pending" };
+  const { rerender } = render(
+    <TaskTray tasks={[running]} onCancel={() => {}} />,
+  );
+  screen.getByRole("button", { name: "Cancel a.jpg" }).focus();
+
+  rerender(
+    <TaskTray
+      tasks={[{ ...running, status: "success" }]}
+      onCancel={() => {}}
+    />,
+  );
+
+  expect(document.activeElement).toBe(screen.getByRole("listitem"));
+});
+
+test("focus is not taken back after a click elsewhere", async () => {
+  const running: Task = { id: "1", name: "a.jpg", status: "pending" };
+  const { rerender } = render(
+    <TaskTray tasks={[running]} onCancel={() => {}} />,
+  );
+  const cancel = screen.getByRole("button", { name: "Cancel a.jpg" });
+  cancel.focus();
+  cancel.blur();
+  await Promise.resolve();
+
+  rerender(
+    <TaskTray
+      tasks={[{ ...running, status: "success" }]}
+      onCancel={() => {}}
+    />,
+  );
+
+  expect(document.activeElement).toBe(document.body);
+});

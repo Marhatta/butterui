@@ -1,0 +1,410 @@
+/* The home page's sections. */
+/* Columns split by thin lines: what you get and the details. */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--butterui-border);
+}
+
+.columns > * {
+  padding: 32px 32px 8px 0;
+}
+
+.columns > * + * {
+  padding-left: 32px;
+  border-left: 1px solid var(--butterui-border);
+}
+
+.columns h3 {
+  margin: 18px 0 10px;
+  font-size: 20px;
+}
+
+.columns p {
+  max-width: 36ch;
+  line-height: 1.6;
+  color: var(--butterui-muted);
+}
+
+.number {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--butterui-accent);
+}
+
+/* The details: the heading beside a plain list. */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 18px;
+  padding-block: 26px;
+  border-top: 1px solid var(--butterui-border);
+}
+
+.rows {
+  border-bottom: 1px solid var(--butterui-border);
+}
+
+/* Each icon in a small circle with a fine gold ring. */
+.rows svg {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--butterui-accent-fill) 55%, transparent);
+  color: var(--butterui-accent);
+}
+
+.rows h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.rows p {
+  margin-top: 4px;
+  line-height: 1.55;
+  color: var(--butterui-muted);
+}
+
+/* Works with AI: the words, and the flow drawn beside them. */
+.ai {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.ways {
+  display: grid;
+  gap: 24px;
+}
+
+.ways li {
+  display: flex;
+  gap: 16px;
+}
+
+.ways h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ways p {
+  max-width: 44ch;
+  line-height: 1.55;
+  color: var(--butterui-muted);
+}
+
+.icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--butterui-raised);
+  color: var(--butterui-accent);
+}
+
+.flow {
+  display: grid;
+  width: 100%;
+  max-width: 520px;
+  justify-self: end;
+  font-size: 13px;
+}
+
+.sheet {
+  display: grid;
+  gap: 16px;
+  width: 82%;
+  padding: 28px;
+}
+
+.line {
+  display: block;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--butterui-raised);
+}
+
+.docButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--butterui-border);
+  border-radius: 8px;
+  background: var(--butterui-raised);
+  font-weight: 500;
+}
+
+.thread {
+  width: 120px;
+  justify-self: center;
+  margin-block: 4px;
+}
+
+.chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  width: 82%;
+  justify-self: end;
+  padding: 16px;
+}
+
+.paste {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--butterui-background);
+  color: var(--butterui-muted);
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--butterui-foreground);
+  color: var(--butterui-background);
+}
+
+/* The line from the page to the chat. */
+.gold {
+  stroke: var(--butterui-accent-fill);
+  stroke-width: 2px;
+}
+
+/* The drawings play once, when seen. Without motion they simply stand there. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play] .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-play="true"] .draw {
+    animation: draw 1.4s ease-in-out forwards;
+  }
+
+  [data-play] .appear {
+    opacity: 0;
+  }
+
+  [data-play="true"] .appear {
+    animation: appear 0.8s ease-out 1.2s forwards;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Questions. */
+.faq {
+  border-top: 1px solid var(--butterui-border);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--butterui-border);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.faq summary:hover {
+  color: var(--butterui-accent);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A small arrow: down when closed, up when open. */
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border: solid var(--butterui-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease-out;
+}
+
+.faq details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.faq p {
+  max-width: 62ch;
+  padding-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--butterui-muted);
+}
+
+/* The small arrows change at once without motion. */
+@media (prefers-reduced-motion: reduce) {
+  .faq summary::after,
+  .next svg {
+    transition: none;
+  }
+}
+
+/* An answer opens at once, so nothing below it has to be animated, and fades in. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq details[open] p {
+    animation: appear 0.3s ease-out;
+  }
+}
+
+/* Get started: a quiet close with three links, split by hairlines. */
+.closing {
+  padding-block: clamp(72px, 14vh, 144px);
+}
+
+.next {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.next li + li {
+  border-left: 1px solid var(--butterui-border);
+}
+
+.next a {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 20px 24px;
+  border-radius: 12px;
+}
+
+.next strong {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.next svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease-out;
+}
+
+.next span {
+  color: var(--butterui-muted);
+  transition: color 0.2s;
+}
+
+.next a:hover span {
+  color: var(--butterui-foreground);
+}
+
+.next a:hover svg {
+  transform: translateX(2px);
+}
+
+@media (max-width: 860px) {
+  .columns,
+  .split,
+  .ai {
+    grid-template-columns: 1fr;
+  }
+
+  .split {
+    gap: 0;
+  }
+
+  .flow {
+    justify-self: center;
+  }
+
+  .columns > * {
+    padding: 30px 0;
+  }
+
+  .columns > * + * {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--butterui-border);
+  }
+}
+
+@media (max-width: 600px) {
+  .columns > * {
+    padding: 22px 0;
+  }
+
+  .columns h3 {
+    margin: 10px 0 6px;
+  }
+
+  .rows li {
+    padding-block: 20px;
+  }
+
+  .closing {
+    padding-block: 56px;
+  }
+
+  .next {
+    grid-template-columns: 1fr;
+  }
+
+  .next li + li {
+    border-left: 0;
+    border-top: 1px solid var(--butterui-border);
+  }
+
+  .sheet,
+  .chat {
+    width: 92%;
+  }
+
+  .sheet {
+    padding: 20px;
+  }
+}

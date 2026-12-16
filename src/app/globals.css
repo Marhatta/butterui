@@ -10,7 +10,8 @@
  * on the page color.
  */
 :root,
-.dark {
+.dark,
+.light {
   --color-fd-background: var(--butterui-background);
   --color-fd-foreground: var(--butterui-foreground);
   --color-fd-muted: var(--butterui-raised);
@@ -39,7 +40,6 @@
 @theme inline {
   --font-sans:
     var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -59,14 +59,113 @@
   }
 }
 
-/* Page titles use the display font, like the rest of the website. */
+/*
+ * Docs: 16px text, about 70 characters a line, Fraunces for the two top heading
+ * levels. The page is the lighter paper, so previews and the sidebar stand out.
+ */
+html:has(#nd-notebook-layout) body {
+  background-color: var(--butterui-surface);
+}
+
+#nd-sidebar {
+  background-color: var(--butterui-background);
+}
+/*
+ * The sidebar sits at the left edge and the contents list at the right. The
+ * page is centred between them, up to 900px wide. Text keeps a comfortable line
+ * length, while previews, code and tables use the whole column.
+ */
+#nd-notebook-layout {
+  --fd-layout-width: 100%;
+}
+
+/* Only the page title is Fraunces. Other headings use the text font. */
 #nd-page h1 {
   font-family: var(--font-fraunces), ui-serif, Georgia, serif;
-  font-weight: 350;
+  font-size: 2.375rem;
+  font-weight: 400;
   font-variation-settings:
-    "SOFT" 70,
-    "WONK" 0;
-  letter-spacing: -0.01em;
+    "SOFT" 100,
+    "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+#nd-page .prose {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+#nd-page .prose h2:not(.not-prose) {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 3rem;
+}
+
+#nd-page .prose h3:not(.not-prose) {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+#nd-page .prose [role="tabpanel"] {
+  font-size: 1rem;
+}
+
+#nd-page pre {
+  font-size: 0.875rem;
+}
+
+/*
+ * One top line: the first sidebar link, the breadcrumb or title, and "On this
+ * page" all start at the same height, about 34px under the top bar.
+ */
+#nd-sidebar {
+  padding-top: 10px;
+}
+
+@media (min-width: 80rem) {
+  #nd-page {
+    padding-top: 34px;
+  }
+
+  #nd-toc {
+    padding-top: 34px;
+  }
+}
+
+/* Room to breathe around the previous and next links. */
+#nd-page {
+  padding-bottom: 48px;
+}
+
+#nd-page > :last-child {
+  margin-top: 32px;
+}
+
+#nd-page > * {
+  width: 100%;
+  margin-inline: auto;
+}
+
+#nd-page .prose > :is(p, ul, ol) {
+  max-width: 72ch;
+}
+
+/* Some colors of the code theme are too faint to read; these pass AA. */
+#nd-page span[style*="--shiki-light:#E36209"] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
+  --shiki-light: #a04400 !important;
+}
+
+#nd-page span[style*="--shiki-light:#D73A49"] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
+  --shiki-light: #b31d28 !important;
+}
+
+#nd-page span[style*="--shiki-dark:#6A737D"] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
+  --shiki-dark: #8d96a0 !important;
 }
 
 /* Tabs show a focus ring for the keyboard only, not after a mouse click. */
@@ -80,32 +179,112 @@
   border-radius: 0.5rem;
 }
 
+/* The top bar runs the full width, the same as on every other page. */
+#nd-subnav {
+  grid-column: 1 / -1;
+  /*
+   * Its own content must not change how wide the columns below are. Padding
+   * would still count, so the side space sits on what is inside instead.
+   */
+  contain: inline-size;
+  padding-inline: 0;
+}
+
+#nd-subnav > :first-child {
+  margin-left: 1rem;
+}
+
+#nd-subnav > :last-child {
+  margin-right: 1rem;
+}
+
+@media (min-width: 48rem) {
+  #nd-subnav > :first-child {
+    margin-left: 1.5rem;
+  }
+
+  #nd-subnav > :last-child {
+    margin-right: 1.5rem;
+  }
+}
+
+/* The docs' grid needs the height of the shared top bar. */
+#nd-notebook-layout {
+  --fd-header-height: 3.5rem;
+}
+
+/* The page you're on, in the sidebar: gold behind it, text dark enough to read. */
+#nd-sidebar a[data-active="true"] {
+  color: var(--butterui-foreground);
+}
+
 /*
- * Landing page type. Fraunces at full softness for big headings, and the
- * italic with its "wonky" letters for the word we want to stress.
+ * The type scale. Sizes: text-sm 14, text-base 16, text-lg 18, text-xl 20,
+ * text-title for page and section headings, and the hero headline. Weights:
+ * 400, 500 and 600. Geist Mono is for code only.
  */
-@utility font-display-soft {
+@theme static {
+  --text-title: clamp(2rem, 3.2vw, 2.75rem);
+  --text-title--line-height: 1.1;
+}
+
+/* Fraunces, soft and upright, for headings. */
+@utility font-heading {
   font-family: var(--font-fraunces), ui-serif, Georgia, serif;
-  font-weight: 350;
+  font-weight: 400;
   font-variation-settings:
     "SOFT" 100,
-    "WONK" 0,
     "opsz" 144;
+  letter-spacing: -0.02em;
 }
 
-@utility font-display-wonk {
-  font-style: italic;
-  font-variation-settings:
-    "SOFT" 100,
-    "WONK" 1,
-    "opsz" 144;
+/* A faint paper grain over every page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The soft lift used by cards, toasts and panels on the landing page. */
-@utility shadow-card {
-  box-shadow:
-    0 0 0 1px var(--butterui-border),
-    0 10px 30px color-mix(in oklab, var(--butterui-foreground) 8%, transparent);
+.dark body::after {
+  opacity: 0.12;
+}
+
+/* In the base layer, so a component can draw its own ring instead. */
+@layer base {
+  [data-site] :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--butterui-foreground);
+    outline-offset: 3px;
+  }
+}
+
+.mail-link {
+  transition: color 0.3s ease-out;
+}
+
+/* The email link turns gold, rose and blue. Each shade passes AA on paper. */
+.mail-link:hover,
+.mail-link:focus-visible {
+  color: transparent;
+  background-image: linear-gradient(90deg, #8f6000, #b83a5e, #2563eb);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-decoration-color: var(--butterui-accent-fill);
+}
+
+/* Lighter shades for dark pages. Golden places stay light, so skip those. */
+.dark .mail-link:not(:where(.light *)):hover,
+.dark .mail-link:not(:where(.light *)):focus-visible {
+  background-image: linear-gradient(90deg, #efcb68, #ff9ab5, #8aa8ff);
+}
+
+/* Keeps a focused element clear of the website's top bar. */
+html:has([data-site]) {
+  scroll-padding-top: 4.5rem;
 }
 
 /*
@@ -134,49 +313,69 @@
   }
 }
 
-/* FAQ answers open and close smoothly, in browsers that support it. Only the FAQ uses .faq-item. */
-:root {
-  interpolate-size: allow-keywords;
-}
-
-.faq-item::details-content {
-  height: 0;
-  overflow: clip;
-  transition:
-    height 300ms ease,
-    content-visibility 300ms allow-discrete;
-}
-
-.faq-item[open]::details-content {
-  height: auto;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .butterui-dot {
     animation: none;
   }
-
-  .faq-item::details-content {
-    transition: none;
-  }
-
-  /* The undo toast's countdown line stays full instead of running out. */
-  .butterui-countdown-line {
-    animation: none;
-  }
 }
 
-/* The line under an undo toast, running out as time passes. Its length comes
-   from --countdown, set where the toast is used. */
-.butterui-countdown-line {
-  animation: butterui-countdown var(--countdown) linear forwards;
+/*
+ * Accordions, in the docs and in the home page questions: thin lines, a 16px
+ * title and a small arrow on the right.
+ */
+.quiet-accordion {
+  border-width: 1px 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-@keyframes butterui-countdown {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0);
-  }
+/* biome-ignore lint/style/noDescendingSpecificity: the docs heading rules skip these */
+.quiet-accordion h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* biome-ignore lint/style/noDescendingSpecificity: the docs heading rules skip these */
+.quiet-accordion h3:has(:focus-visible) {
+  background: transparent;
+}
+
+.quiet-accordion h3 button {
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.quiet-accordion h3 button:hover {
+  color: var(--butterui-accent);
+}
+
+.quiet-accordion h3 button:focus-visible {
+  outline: 2px solid var(--butterui-ring);
+  outline-offset: -2px;
+}
+
+.quiet-accordion h3 button > svg {
+  order: 1;
+  rotate: 90deg;
+}
+
+.quiet-accordion h3 button[data-state="open"] > svg {
+  rotate: -90deg;
+}
+
+.quiet-accordion [role="region"] > div {
+  padding-inline: 0;
+  padding-bottom: 1rem;
+}
+
+/* Even line breaks in headings, and no single word left alone in a paragraph. */
+:is([data-site], #nd-page) :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:is([data-site], #nd-page) p {
+  text-wrap: pretty;
 }
