@@ -1,4 +1,4 @@
-import { entries } from "@/changelog/entries";
+import { entries } from "@/app/changelog/_entries";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Built once with the site: the list only changes when the code does.

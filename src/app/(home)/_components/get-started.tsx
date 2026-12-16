@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { COMPONENTS_URL, START_URL, THEMING_URL } from "@/site/links-data";
-import { Section, SectionHead } from "@/site/section";
-import { Dot } from "@/site/type";
+import { COMPONENTS_URL, START_URL, THEMING_URL } from "@/shell/links-data";
+import { Section, SectionHead } from "@/shell/section";
+import { Dot } from "@/shell/type";
 import styles from "./landing.module.css";
 
 const links = [

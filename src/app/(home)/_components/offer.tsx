@@ -1,5 +1,5 @@
-import { Section, SectionHead } from "@/site/section";
-import { Dot } from "@/site/type";
+import { Section, SectionHead } from "@/shell/section";
+import { Dot } from "@/shell/type";
 import styles from "./landing.module.css";
 
 const offers = [

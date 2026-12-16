@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { PillLink } from "@/site/links";
-import { COMPONENTS_URL, START_URL } from "@/site/links-data";
-import site from "@/site/site.module.css";
+import { PillLink } from "@/shell/links";
+import { COMPONENTS_URL, START_URL } from "@/shell/links-data";
+import site from "@/shell/site.module.css";
 import { ButterCanvas } from "./butter-canvas";
 import styles from "./hero.module.css";
 

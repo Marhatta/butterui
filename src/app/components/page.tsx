@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Gallery } from "@/gallery/gallery";
+import { Gallery } from "@/app/components/_components/gallery";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { PageShell } from "@/site/page-shell";
-import { PageTitle } from "@/site/page-title";
-import site from "@/site/site.module.css";
-import { Dot } from "@/site/type";
+import { PageShell } from "@/shell/page-shell";
+import { PageTitle } from "@/shell/page-title";
+import site from "@/shell/site.module.css";
+import { Dot } from "@/shell/type";
 
 export const metadata: Metadata = {
   title: "Components",

@@ -8,10 +8,10 @@ import {
   DOCS_URL,
   START_URL,
   THEMING_URL,
-} from "@/site/links-data";
-import { Logo } from "@/site/logo";
-import { MailLink } from "@/site/mail-link";
-import site from "@/site/site.module.css";
+} from "@/shell/links-data";
+import { Logo } from "@/shell/logo";
+import { MailLink } from "@/shell/mail-link";
+import site from "@/shell/site.module.css";
 import { FeedLink } from "./feed-link";
 
 type FooterLink = {
