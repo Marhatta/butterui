@@ -1,51 +1,45 @@
 ---
+icon: BookOpen
 title: Introduction
 description: Complete React components for real product interfaces. Copy them into your project, and they are yours.
 ---
 
-ButterUI is a collection of React components for real product interfaces. Each one solves a whole problem that you would otherwise build yourself, with the details already done.
+import { ListChecks, MousePointerClick, TextCursorInput } from "lucide-react";
+import { Questions } from "@/mdx/questions";
 
-**It is not a set of building blocks.** You won't find an input, a checkbox or a dialog here. Keep the ones you already use. ButterUI gives you the larger pieces that sit on top of them.
+ButterUI is a collection of React components for real product interfaces. **It is not a set of building blocks.** Keep the inputs, checkboxes and dialogs you already use. ButterUI gives you the larger pieces that sit on top of them.
+
+## Components
+
+<Cards>
+  <Card icon={<MousePointerClick />} title="Async button" href="/docs/components/async-button">
+    Shows that an action is working, done or failed.
+  </Card>
+  <Card icon={<TextCursorInput />} title="Autosave field" href="/docs/components/autosave-field">
+    Saves as people type.
+  </Card>
+  <Card icon={<ListChecks />} title="Task tray" href="/docs/components/task-tray">
+    Background tasks with progress, retry and cancel.
+  </Card>
+</Cards>
 
 ## Why ButterUI
 
-Most of the work in a component isn't how it looks. It's the details: keyboard support, screen readers, focus, error states, slow networks, content of any length, and motion that never gets in the way.
-
-These are the details that get cut when a deadline is close, and they are what make an app feel finished. ButterUI gets them right in every component, so you can copy one and ship it.
+Most of the work in a component isn't how it looks. It's keyboard support, screen readers, focus, error states, slow networks, content of any length, and motion that never gets in the way. These details get cut when a deadline is close, and they are what make an app feel finished.
 
 ## Principles
 
-### Complete
+- **Complete.** Each one solves a whole problem, including errors, empty and very long content, fast and slow networks, and people who click twice.
+- **Your app stays in charge.** Components handle the interface and its states. Your app keeps its data and requests, so they work with `fetch`, server actions, React Query or anything else.
+- **Yours to change.** There's no package to install. Copy a few small files into your project, and edit them as you like.
+- **Accessible.** Native HTML elements, [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/) patterns, keyboard support, a clear focus ring, 44px tap areas and WCAG 2.2 AA contrast. Screen readers hear each change without losing their place.
+- **Motion with a purpose.** Springs show what changed, and an interrupted animation turns back from where it is. Movement uses `transform` and `opacity`, with small paint-only touches such as a progress ring. With reduced motion on, things change at once.
+- **Themeable.** Set a short list of CSS variables once, and every component matches. See [Theming](/docs/theming).
+- **Tested.** Each state is tested on React 18 and 19 and in a real browser, with accessibility checks. Before a release, each component is copied into a new Next.js app and built.
 
-A component handles every case it can meet, not only the one in the screenshot. That includes errors, empty and very long content, fast and slow networks, and people who click twice.
+## Ready for AI tools
 
-### Your app stays in charge
-
-Components handle the interface and its states. Your app keeps its data, requests and business logic, and passes in what to show. So they work with `fetch`, server actions, React Query or anything else.
-
-### Yours to change
-
-There's no package to install. You copy a few small files into your project, and from then on they're yours. Need a change? Edit the file. You never wait for us to add an option.
-
-### Accessible
-
-Components use native HTML elements and follow the [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/) patterns. They work with a keyboard, show a clear focus ring, have 44px tap areas and meet WCAG 2.2 AA contrast. Changes are read out by screen readers without moving focus.
-
-### Motion with a purpose
-
-Motion shows what changed. Animations use springs, so one you interrupt turns back from where it is. Only `transform` and `opacity` animate, so motion stays smooth on a busy page. With reduced motion turned on, things change at once.
-
-### Themeable
-
-Colors and corners come from a short list of CSS variables. Set your brand once, and every component matches. See [Theming](/docs/theming).
-
-### Tested
-
-Every component has tests for each state, on React 18 and React 19. They also run in a real browser, with automatic accessibility checks. Before a release, we copy each component into a new Next.js app and build it, to make sure the files work on their own.
-
-### Ready for AI tools
-
-Every page is also available as Markdown with the full code. Paste one line into Cursor, Claude Code or Copilot, and it adds the component for you.
+Every page is also Markdown with the full code, so Cursor, Claude Code or Copilot can add a component for you. Use "Copy Markdown" at the top of a page, or start from [/llms.txt](/llms.txt).
 
 ## Requirements
 
@@ -53,6 +47,12 @@ Every page is also available as Markdown with the full code. Paste one line into
 - Tailwind CSS 4.
 
 ButterUI works in any React setup that uses Tailwind CSS, such as Next.js or Vite.
+
+## Questions
+
+<Questions />
+
+Something else on your mind? Email [hello@butterui.dev](mailto:hello@butterui.dev).
 
 ## Next steps
 

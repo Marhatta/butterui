@@ -27,10 +27,13 @@ Gold is our main color. It fills the primary button and marks progress, focus ri
 
 | Role | Font | Notes |
 | --- | --- | --- |
-| Headlines | Fraunces | SOFT ~70, weight ~350, `'WONK' 0`, italic on the gold word |
-| UI and body | Instrument Sans | website only |
-| Code | Geist Mono | code tabs and labels |
+| Headlines | Fraunces | hero and page or section titles, upright, weight 400, `font-heading`. The one italic is the gold word in the hero. Section and page titles end with the gold dot |
+| UI and body | Instrument Sans | website only: text, labels, navigation, buttons |
+| Code | Geist Mono | code blocks and inline code only |
 | Wordmark | Instrument Sans Semibold, converted to outlines | gold dot on the `i`, in the accent fill. Use the SVG, never live text |
+| Icon | b and a dot | dark on butter gold at favicon sizes, on a still picture of the butter at 180px and up. The dot is dark here, because gold vanishes on gold |
+
+Sizes: 14, 16, 18, 20, `text-title` and the hero headline. Weights: 400, 500, 600.
 
 Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
 

@@ -153,11 +153,11 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 Every component page has the same sections, in this order, so people always know where to look:
 
 1. Preview, then a sentence or two on what it is. "Use it when" and "Avoid it when" come from the frontmatter.
-2. **Get the code**: the "With AI" and "Manual" tabs. The main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
+2. **Get the code**: the line to paste into an AI tool, then the steps. The main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
 3. **Usage**: the smallest code that works.
 4. **Examples**: one per feature or prop.
-5. **Real-world examples**: small pieces of real apps, some with most props and some with only the required ones.
-6. **API Reference**, **Accessibility**, **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**.
+5. **Real-world examples**: small pieces of real apps in tabs, some with most props and some with only the required ones.
+6. **API Reference**, **Accessibility**, **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**. The Motion and Text tables are folded.
 
 ### Definition of done
 
