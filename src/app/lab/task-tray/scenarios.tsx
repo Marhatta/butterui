@@ -30,7 +30,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     title: "Generating images from prompts",
-    what: "Unknown length, cancel with Undo as an action, finished names open the image, and it stays a pill until you open it.",
+    what: "Unknown length, cancel with Undo as an action, and it stays a pill until you open it.",
     Example: ImageGeneration,
   },
   {

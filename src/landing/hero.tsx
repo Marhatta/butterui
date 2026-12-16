@@ -1,44 +1,52 @@
-import Link from "next/link";
-import { AppScene } from "./app-scene";
-import { HeroTitle } from "./hero-title";
-import { PillLink, TextLink } from "./links";
-import { COMPONENTS_URL, DOCS_URL, GITHUB_URL } from "./links-data";
-import { Reveal } from "./reveal";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { PillLink } from "@/site/links";
+import { COMPONENTS_URL, START_URL } from "@/site/links-data";
+import site from "@/site/site.module.css";
+import { ButterCanvas } from "./butter-canvas";
+import styles from "./hero.module.css";
 
-const stack = ["React", "TypeScript", "Tailwind CSS", "Motion", "MIT"];
+/** One word of the headline. Rises into place after `delay` seconds. */
+function Word({ delay, children }: { delay: number; children: ReactNode }) {
+  return (
+    <span className={styles.word} style={{ animationDelay: `${delay}s` }}>
+      {children}
+    </span>
+  );
+}
 
 export function Hero() {
   return (
-    <section className="pt-16 text-center sm:pt-24">
-      <Link
-        href={COMPONENTS_URL}
-        className="mb-9 inline-flex items-center gap-2 rounded-full bg-butterui-surface px-3.5 py-1.5 text-[13px] shadow-[0_0_0_1px_var(--butterui-border)]"
-      >
-        <span className="size-1.5 rounded-full bg-butterui-accent-fill" />
-        New: Async button
-        <span aria-hidden="true" className="text-butterui-muted">
-          →
-        </span>
-      </Link>
-      <HeroTitle />
-      <Reveal delay={0.45}>
-        <p className="mx-auto mt-8 max-w-[500px] text-base text-butterui-muted leading-normal sm:text-lg">
-          React components for the moments your app is busy, unsure or wrong.
-          Copy the file and it's yours.
+    <section className={cn("light", site.gold, styles.hero)}>
+      <ButterCanvas />
+      <div className={styles.heroCopy}>
+        <h1 className={cn("font-heading", styles.heroTitle)}>
+          <Word delay={0}>Small</Word> <Word delay={0.08}>parts,</Word>
+          <br />{" "}
+          <Word delay={0.16}>
+            <em>finely</em>
+          </Word>{" "}
+          <Word delay={0.24}>made.</Word>
+        </h1>
+        <p
+          className={cn(styles.fadeIn, styles.sub)}
+          style={{ animationDelay: "0.8s" }}
+        >
+          Complete React components for real product interfaces. Copy them into
+          your project, and they are yours.
         </p>
-        <div className="mt-10 flex items-center justify-center gap-7">
-          <TextLink href={GITHUB_URL}>GitHub</TextLink>
-          <PillLink href={DOCS_URL}>Get started</PillLink>
+        <div
+          className={cn(styles.fadeIn, "mt-8")}
+          style={{ animationDelay: "1s" }}
+        >
+          <div className="flex flex-wrap justify-center gap-2.5">
+            <PillLink href={START_URL}>Get started</PillLink>
+            <PillLink href={COMPONENTS_URL} variant="line">
+              Browse components
+            </PillLink>
+          </div>
         </div>
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-butterui-muted text-xs uppercase tracking-[0.06em]">
-          {stack.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </Reveal>
-      <Reveal delay={0.7}>
-        <AppScene />
-      </Reveal>
+      </div>
     </section>
   );
 }

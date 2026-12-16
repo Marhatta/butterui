@@ -1,0 +1,170 @@
+/*
+ * The look shared by every page: paper, gold, headings and buttons. Colors come from the ButterUI tokens.
+ */
+.page {
+  --cocoa: #3a2a12;
+  --butter-fallback: radial-gradient(
+    120% 90% at 30% 20%,
+    #fff7e0,
+    #f9e2a2 55%,
+    #e9c46a
+  );
+  background: var(--butterui-background);
+  color: var(--butterui-foreground);
+  overflow-x: clip;
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules syntax */
+:global(.dark) .page {
+  --cocoa: color-mix(
+    in srgb,
+    var(--butterui-foreground) 82%,
+    var(--butterui-background)
+  );
+}
+
+/*
+ * The butter is our brand: golden in both themes. Places that sit on it also
+ * take the class "light", so their text and buttons use the light tokens.
+ */
+.gold {
+  --cocoa: #3a2a12;
+  --butter-fallback: radial-gradient(
+    120% 90% at 30% 20%,
+    #fff7e0,
+    #f9e2a2 55%,
+    #e9c46a
+  );
+  color: var(--butterui-foreground);
+}
+
+/* Buttons: a plain shade change on hover, nothing more. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--butterui-foreground);
+  color: var(--butterui-background);
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.btn:hover {
+  opacity: 0.86;
+}
+
+.btnLine {
+  background: transparent;
+  color: var(--butterui-foreground);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--butterui-foreground) 30%, transparent);
+}
+
+.btnLine:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--butterui-foreground) 5%, transparent);
+}
+
+/* The one page grid: every section, page and the footer share its edges. */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 6vw, 96px);
+}
+
+/* Sections. */
+.sec {
+  composes: wrap;
+  padding-block: clamp(48px, 9vh, 96px);
+}
+
+.secHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.secHead h2 {
+  text-wrap: balance;
+  font-size: var(--text-title);
+  line-height: 1.1;
+}
+
+.secHead > p {
+  justify-self: end;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: var(--butterui-muted);
+}
+
+@media (max-width: 860px) {
+  .secHead {
+    grid-template-columns: 1fr;
+  }
+
+  .secHead {
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+
+  .secHead > p {
+    justify-self: start;
+  }
+}
+
+/* The text under the title: in a narrow column, or centered. */
+.secHead.stacked,
+.secHead.centered {
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.secHead.centered {
+  justify-items: center;
+  text-align: center;
+}
+
+.secHead.stacked > p {
+  justify-self: start;
+}
+
+.secHead.centered > p {
+  justify-self: center;
+}
+
+/* Phones: less space between and inside sections. */
+@media (max-width: 600px) {
+  .sec {
+    padding-block: 34px;
+  }
+
+  .secHead {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+}
+
+/* Each section rises into place as it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sec > * {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

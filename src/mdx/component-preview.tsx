@@ -8,7 +8,7 @@ import {
 import { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc";
 import type { ReactNode } from "react";
 import { readSource, readSourceAsMarkdown } from "@/lib/read-source";
-import { cn } from "@/lib/utils";
+import { PreviewStage } from "./preview-stage";
 
 /**
  * A live example with Preview and Code tabs. `path` is the example file, and
@@ -36,14 +36,7 @@ export async function ComponentPreview({
         <CodeBlockTabsTrigger value="code">Code</CodeBlockTabsTrigger>
       </CodeBlockTabsList>
       <CodeBlockTab value="preview">
-        <div
-          className={cn(
-            "-mx-px -mb-px flex min-h-48 flex-wrap items-center justify-center gap-6 rounded-b-xl border bg-butterui-background p-8 text-butterui-foreground",
-            className,
-          )}
-        >
-          {children}
-        </div>
+        <PreviewStage className={className}>{children}</PreviewStage>
       </CodeBlockTab>
       <CodeBlockTab value="code">
         <ServerCodeBlock code={code} lang={lang} />
