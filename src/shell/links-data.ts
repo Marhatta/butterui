@@ -6,6 +6,7 @@ export const THEMING_URL = "/docs/theming";
 export const AI_DOCS_URL = "/docs#ready-for-ai-tools";
 export const COMPONENTS_URL = "/components";
 export const CHANGELOG_URL = "/changelog";
+export const PRIVACY_URL = "/privacy";
 export const FEED_URL = "/changelog/rss.xml";
 
 export const CONTACT_EMAIL = "hello@butterui.dev";
