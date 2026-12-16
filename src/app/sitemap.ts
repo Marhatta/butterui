@@ -10,6 +10,8 @@ import { source } from "@/lib/source";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL },
+    { url: `${SITE_URL}/components` },
+    { url: `${SITE_URL}/changelog` },
     ...source.getPages().map((page) => ({ url: `${SITE_URL}${page.url}` })),
   ];
 }

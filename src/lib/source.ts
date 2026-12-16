@@ -1,5 +1,7 @@
 import { loader } from "fumadocs-core/source";
+import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
+import { applyMdxPreset } from "fumadocs-mdx/config";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
 
@@ -8,12 +10,18 @@ const schema = pageSchema.extend({
   avoidWhen: z.string().optional(),
 });
 
+// Remembers the package manager someone picks, across code blocks and pages.
+const mdxOptions = applyMdxPreset({
+  remarkNpmOptions: { persist: { id: "package-manager" } },
+});
+
 const guides = defineDocs({
   dir: "docs",
   docs: {
     schema,
     // Also make a Markdown copy of each page, for AI tools (see llms.ts).
     postprocess: { includeProcessedMarkdown: true },
+    mdxOptions,
   },
   meta: { schema: metaSchema },
 });
@@ -25,6 +33,7 @@ const components = defineDocs({
     files: ["*/docs.mdx"],
     // Also make a Markdown copy of each page, for AI tools (see llms.ts).
     postprocess: { includeProcessedMarkdown: true },
+    mdxOptions,
   },
   meta: { schema: metaSchema, files: [] },
 });
@@ -35,6 +44,8 @@ const components = defineDocs({
  */
 export const source = loader({
   baseUrl: "/docs",
+  // Draws the `icon` named at the top of a page beside it in the sidebar.
+  plugins: [lucideIconsPlugin()],
   slugs: (file, next) => {
     const match = /^([\w-]+)\/docs\.mdx$/.exec(file.path);
     return match?.[1] ? ["components", match[1]] : next();

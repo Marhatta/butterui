@@ -16,17 +16,27 @@ const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
 });
 
+// Headings. SOFT rounds the letters, opsz draws large sizes with finer detail.
 const fraunces = Fraunces({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  // Extra variable font axes: SOFT rounds the letters, WONK swaps in quirkier ones.
-  axes: ["SOFT", "WONK"],
+  axes: ["SOFT", "opsz"],
   variable: "--font-fraunces",
 });
 
+// Only the one word in the home headline, so other pages don't download it.
+const frauncesItalic = Fraunces({
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["SOFT", "WONK", "opsz"],
+  variable: "--font-fraunces-italic",
+  preload: false,
+});
+
+// Code only, so it loads when a page has some.
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -60,7 +70,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${fraunces.variable} ${geistMono.variable}`}
+      className={`${instrumentSans.variable} ${fraunces.variable} ${frauncesItalic.variable} ${geistMono.variable}`}
     >
       {/* Browser extensions add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
