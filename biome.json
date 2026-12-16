@@ -47,7 +47,6 @@
                       "@/app/**",
                       "@/mdx/**",
                       "@/lib/**",
-                      "!@/lib/butter-motion",
                       "!@/lib/utils",
                       "**/src/**"
                     ],

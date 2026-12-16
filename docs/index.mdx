@@ -1,37 +1,51 @@
 ---
 title: Introduction
-description: Accessible, production-ready React components that you copy into your app and own.
+description: Complete React components for real product interfaces. Copy them into your project, and they are yours.
 ---
 
-ButterUI is a collection of React components for building real product interfaces. Each component is accessible, tested and styled with Tailwind CSS, so you can use it in production without extra work.
+ButterUI is a collection of React components for real product interfaces. Each one solves a whole problem that you would otherwise build yourself, with the details already done.
 
-You don't install ButterUI as a package. You add a component's code to your project, and from then on the code is yours. Nothing is hidden in `node_modules`, and you never wait for us to add an option you need.
+**It is not a set of building blocks.** You won't find an input, a checkbox or a dialog here. Keep the ones you already use. ButterUI gives you the larger pieces that sit on top of them.
 
 ## Why ButterUI
 
-Most of the work in a component isn't how it looks. It's the details: keyboard support, screen readers, focus, loading and error states, slow networks, and content of any length. ButterUI gets those details right in every component, so your team can spend its time on the product.
+Most of the work in a component isn't how it looks. It's the details: keyboard support, screen readers, focus, error states, slow networks, content of any length, and motion that never gets in the way.
+
+These are the details that get cut when a deadline is close, and they are what make an app feel finished. ButterUI gets them right in every component, so you can copy one and ship it.
 
 ## Principles
 
-### Accessible
+### Complete
 
-Components are built on native HTML elements and follow the [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/) patterns. They work with a keyboard, show a clear focus ring, meet WCAG 2.2 AA contrast and are checked with real screen readers.
+A component handles every case it can meet, not only the one in the screenshot. That includes errors, empty and very long content, fast and slow networks, and people who click twice.
 
-### Tested
+### Your app stays in charge
 
-Every component has tests for each state it can be in. We also build each one in a brand new app, to make sure the files work on their own.
-
-### Themeable
-
-Colors and corners come from a short list of CSS variables. Set your brand once, and every component you add matches it. You don't edit component files to change how they look. See [Theming](/docs/theming).
+Components handle the interface and its states. Your app keeps its data, requests and business logic, and passes in what to show. So they work with `fetch`, server actions, React Query or anything else.
 
 ### Yours to change
 
-Because the code lives in your project, you can read it, change it and extend it. Each component is one or two files with a small API.
+There's no package to install. You copy a few small files into your project, and from then on they're yours. Need a change? Edit the file. You never wait for us to add an option.
 
-### Considered motion
+### Accessible
 
-Motion is used where it helps people understand what changed, such as a status update or a failed action. It is short, can be interrupted, and turns off when someone asks for reduced motion.
+Components use native HTML elements and follow the [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/) patterns. They work with a keyboard, show a clear focus ring, have 44px tap areas and meet WCAG 2.2 AA contrast. Changes are read out by screen readers without moving focus.
+
+### Motion with a purpose
+
+Motion shows what changed. Animations use springs, so one you interrupt turns back from where it is. Only `transform` and `opacity` animate, so motion stays smooth on a busy page. With reduced motion turned on, things change at once.
+
+### Themeable
+
+Colors and corners come from a short list of CSS variables. Set your brand once, and every component matches. See [Theming](/docs/theming).
+
+### Tested
+
+Every component has tests for each state, on React 18 and React 19. They also run in a real browser, with automatic accessibility checks. Before a release, we copy each component into a new Next.js app and build it, to make sure the files work on their own.
+
+### Ready for AI tools
+
+Every page is also available as Markdown with the full code. Paste one line into Cursor, Claude Code or Copilot, and it adds the component for you.
 
 ## Requirements
 
@@ -48,8 +62,5 @@ ButterUI works in any React setup that uses Tailwind CSS, such as Next.js or Vit
   </Card>
   <Card title="Theming" href="/docs/theming">
     Set your colors and corners.
-  </Card>
-  <Card title="Async button" href="/docs/components/async-button">
-    Add your first component.
   </Card>
 </Cards>

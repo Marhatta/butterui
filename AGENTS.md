@@ -14,7 +14,7 @@ Copy-paste React (18 and 19) + Tailwind 4 components with motion, published at b
 
 - TypeScript strict. No `any` in public APIs. Export prop types.
 - Colors only through `--butterui-*` tokens. No hex in components.
-- Animate transform and opacity only, with the shared springs.
+- Never animate layout. Prefer transform and opacity, with the shared springs. Small paint-only animations, such as an SVG progress ring, are fine.
 - Every animation is interruptible and respects reduced motion.
 - Native elements, keyboard support, visible focus. WCAG 2.2 AA.
 - Components handle UI and UI states only. Async UI shows idle, pending, success and error, and the app runs the task.

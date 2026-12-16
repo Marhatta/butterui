@@ -7,6 +7,10 @@ avoidWhen: The action is instant (use a normal button), or it opens another page
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import AsyncButtonCheckout from "./examples/checkout";
+import AsyncButtonFollow from "./examples/follow";
+import AsyncButtonCopyLink from "./examples/copy-link";
+import AsyncButtonDeleteProject from "./examples/delete-project";
 import AsyncButtonForm from "./examples/form";
 import AsyncButtonIcon from "./examples/icon";
 import AsyncButtonLabels from "./examples/labels";
@@ -21,7 +25,7 @@ Use it for any action that takes a moment, such as saving a form or uploading a 
 
 The button doesn't run the task itself. Your app does the work and tells the button what to show, using the `status` prop. That keeps the button simple, and it works with any way you fetch data.
 
-## Installation
+## Get the code
 
 <Tabs items={["With AI", "Manual"]}>
 <Tab value="With AI">
@@ -53,9 +57,19 @@ Save this as `components/butterui/async-button.tsx`.
 
 <ComponentSource path="components/async-button/async-button.tsx" />
 
-### Hooks
+### Shared hooks
 
-This component uses [`use-steady-status`](/docs/hooks/use-steady-status). If you already copied it for another component, skip this step. If not, copy it from its page.
+These files are shared between ButterUI components, such as the autosave field and the task tray. If you already copied one for another component, skip it.
+
+<Accordions type="multiple">
+<Accordion title="use-steady-status.ts">
+
+Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinner from flashing on a fast task, and keeps one that does show on screen for at least 400ms.
+
+<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+
+</Accordion>
+</Accordions>
 
 </Tab>
 </Tabs>
@@ -139,6 +153,42 @@ Inside a form, set `type="submit"`. Your submit handler sets the status, the sam
 
 <ComponentPreview path="components/async-button/examples/form.tsx">
   <AsyncButtonForm />
+</ComponentPreview>
+
+## Real-world examples
+
+Each example is a small part of a real app, with pretend work in place of your own requests. Press its button to start it.
+
+### Paying at checkout
+
+A checkout form submits a payment, and every second one is declined. The button uses all three labels: "Paying…", "Paid", and an error that tells people their card was declined.
+
+<ComponentPreview path="components/async-button/examples/checkout.tsx" className="min-h-56">
+  <AsyncButtonCheckout />
+</ComponentPreview>
+
+### Following someone
+
+A profile follow button uses only `status` and its text. The spinner and the tick show without words, and screen readers still hear "Working" and "Done".
+
+<ComponentPreview path="components/async-button/examples/follow.tsx" className="min-h-56">
+  <AsyncButtonFollow />
+</ComponentPreview>
+
+### Copying an invite link
+
+Copying a link finishes at once, so the spinner never shows. People see "Copied" right away.
+
+<ComponentPreview path="components/async-button/examples/copy-link.tsx" className="min-h-56">
+  <AsyncButtonCopyLink />
+</ComponentPreview>
+
+### Deleting a project
+
+The delete button stays blocked until people type the project name. It uses `aria-disabled` instead of `disabled`, so keyboard users can still reach it, and screen readers hear why it is blocked.
+
+<ComponentPreview path="components/async-button/examples/delete-project.tsx" className="min-h-56">
+  <AsyncButtonDeleteProject />
 </ComponentPreview>
 
 ## API Reference
@@ -233,6 +283,19 @@ You don't need to edit this file to match your brand. The button takes its color
 | `--butterui-radius`             | Corners                |
 
 For a one-off change, `className` works as usual. For example, `className="w-full"` makes the button fill its container.
+
+### Text
+
+Every word you see on the button is yours to set.
+
+| Text               | Set it with    | Default                      |
+| ------------------ | -------------- | ---------------------------- |
+| The button's name  | `children`     | None                         |
+| While it works     | `pendingLabel` | Only the spinner             |
+| When it's done     | `successLabel` | Only the tick                |
+| After it fails     | `errorLabel`   | "Retry"                      |
+
+Screen readers hear the same labels. Without them, they hear "Working" and "Done". After a failure they also hear "Failed." before the label. That word is part of the component, so change it in the file if your app isn't in English.
 
 ## Troubleshooting
 

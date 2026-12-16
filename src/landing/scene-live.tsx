@@ -7,7 +7,10 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { type ReactNode, useRef } from "react";
-import { butterSnappy, butterSpring } from "@/lib/butter-motion";
+import {
+  butterSnappy,
+  butterSpring,
+} from "@/components/butterui/butter-motion";
 import { cn } from "@/lib/utils";
 import { MockButton, MockSpinner, MockToast } from "./mocks";
 import { useLoop } from "./use-loop";
