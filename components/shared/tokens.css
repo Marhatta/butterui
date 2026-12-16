@@ -29,6 +29,9 @@
   /* Failed actions and errors: text, icons and a faint fill. */
   --butterui-danger: #8f2414;
 
+  /* Finished and successful actions: icons and bars. */
+  --butterui-success: #2e7d32;
+
   /* Secondary text: descriptions, hints, placeholders. Not a background. */
   --butterui-muted: #6b675e;
 
@@ -56,6 +59,7 @@
   --butterui-primary: #efcb68;
   --butterui-primary-foreground: #0c0c0b;
   --butterui-danger: #ffb4a5;
+  --butterui-success: #86d98f;
   --butterui-muted: #938f86;
   --butterui-border: rgb(255 248 230 / 0.08);
   --butterui-accent: #efcb68;
@@ -79,6 +83,7 @@
   --color-butterui-primary: var(--butterui-primary);
   --color-butterui-primary-foreground: var(--butterui-primary-foreground);
   --color-butterui-danger: var(--butterui-danger);
+  --color-butterui-success: var(--butterui-success);
   --color-butterui-muted: var(--butterui-muted);
   --color-butterui-border: var(--butterui-border);
   --color-butterui-accent: var(--butterui-accent);

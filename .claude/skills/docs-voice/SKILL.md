@@ -50,7 +50,7 @@ Cut these on sight:
 
 | Kind | Reader | Notes |
 | --- | --- | --- |
-| Component docs page | developer evaluating or copying | Demo first, then install, then the details they'll hit. Keyboard map and reduced-motion note are not optional. |
+| Component docs page | developer evaluating or copying | Demo first, then the code, then the details they'll hit, in the order under "Docs page" in `CONTRIBUTING.md`. Keyboard map and reduced-motion note are not optional. |
 | Internal notes (plans, decision records) | maintainers only | Kept out of the public repo. Context, decision, why, cost, and options considered when an alternative really lost. Under a page. Dated. |
 | README | someone who's never heard of us | shadcn/Radix shape: one-line description, then links to docs, contributing and license. |
 | Landing copy | someone who's never heard of us | Concrete claims they can check in ten seconds. Show, then tell. |

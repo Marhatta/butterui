@@ -105,12 +105,12 @@ Every file people copy from `components/` should pass code review in someone els
 | Async | Show the status the app passes in, block presses while busy, and clean up timers on unmount. |
 | Errors | Every failure is visible, announced to screen readers and recoverable. No empty `catch`. |
 | Announcements | Use the standard patterns, not custom code: `role="alert"` on error text, `role="status"` on a status region, `aria-describedby` to tie text to a field. No state or effects just to control what screen readers hear. |
-| Words | Fixed words such as "Saving…" live together in the file. No prop only for translating them: people edit their copy. |
+| Words | Fixed words such as "Saving…" are plain text in the file, where they are used. No prop for translating them: people edit their copy, or swap in their own `t()` calls. Words that change from one use to the next, such as a button's success text, are normal props. |
 | SSR | No `window` or `document` at module scope. `"use client"` only when needed. Hydration-safe. |
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
-| Motion | Shared springs, transform and opacity, interruptible, reduced motion handled. |
+| Motion | Shared springs. Never animate layout, prefer transform and opacity (small paint-only animations such as an SVG ring are fine). Interruptible, reduced motion handled. |
 | Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
-| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/` (imported as `@/hooks/<name>`), and the Installation page sets up only what every component needs. A shared hook has a page in `docs/hooks/`; component pages link to it. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
+| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/` (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Get the code. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
 | Dependencies | `motion`, `lucide-react` (icons) and `cn()` by default. Anything else needs a written reason and approval. |
 | Types | No deprecated React types or APIs, such as `FormEvent`. |
 
@@ -148,9 +148,21 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 | `pnpm audit --prod` | known security problems in dependencies. Reports only | CI |
 | Maintainer review | design, naming, anything the tools miss | every pull request |
 
+### Docs page
+
+Every component page has the same sections, in this order, so people always know where to look:
+
+1. Preview, then a sentence or two on what it is. "Use it when" and "Avoid it when" come from the frontmatter.
+2. **Get the code**: the "With AI" and "Manual" tabs. The main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
+3. **Usage**: the smallest code that works.
+4. **Examples**: one per feature or prop.
+5. **Real-world examples**: small pieces of real apps, some with most props and some with only the required ones.
+6. **API Reference**, **Accessibility**, **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**.
+
 ### Definition of done
 
 - [ ] Docs page written with the component and matches it
+- [ ] Real-world examples: a few apps that use the component, some with every prop and some with only the required ones. They live in `examples/`, and both the docs page and the lab page show them
 - [ ] Works on React 18 and 19
 - [ ] All states work, including failure and slow network
 - [ ] Keyboard, screen reader labels, 44px targets, reduced motion

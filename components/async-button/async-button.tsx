@@ -8,13 +8,13 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
-import { useSteadyStatus } from "@/hooks/use-steady-status";
 import {
   butterShake,
   butterSnappy,
   MOTION_INTENSITY,
   reducedMotionFallback,
-} from "@/lib/butter-motion";
+} from "@/components/butterui/butter-motion";
+import { useSteadyStatus } from "@/components/butterui/hooks/use-steady-status";
 import { cn } from "@/lib/utils";
 
 export type AsyncButtonStatus = "idle" | "pending" | "success" | "error";
@@ -30,6 +30,7 @@ export type AsyncButtonProps = Omit<
   pendingLabel?: ReactNode;
   /** Text beside the tick. Without it, only the tick shows. */
   successLabel?: ReactNode;
+  /** Text beside the alert icon. Without it, the button says "Retry". */
   errorLabel?: ReactNode;
 };
 
@@ -137,7 +138,7 @@ const SHAKE_POSITIONS = [0, -6, 6, -4, 4, 0].map((x) => x * MOTION_INTENSITY);
 
 const buttonStyles = cn(
   // Layout. The invisible `after` box makes the tap area 44px tall.
-  "relative inline-grid min-h-9 min-w-9 select-none place-items-center px-3.5 py-1.5",
+  "relative inline-grid min-h-9 cursor-pointer min-w-9 select-none place-items-center px-3.5 py-1.5",
   "after:absolute after:-inset-y-1 after:inset-x-0",
   // Text and icons. Your own icons get the same size as the status icons.
   "font-medium text-[13.5px] text-butterui-primary-foreground tracking-[-0.01em]",
@@ -158,6 +159,8 @@ const buttonStyles = cn(
   // Other states. High contrast mode drops shadows, so it needs a border.
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-50",
+  // Blocked by your app with `aria-disabled`, not by a running task.
+  "data-[status=idle]:aria-disabled:cursor-not-allowed data-[status=idle]:aria-disabled:opacity-50",
   "data-[status=pending]:cursor-progress",
   "forced-colors:border",
 );

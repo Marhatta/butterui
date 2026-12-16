@@ -32,6 +32,27 @@ for (const [status, words] of [
   });
 }
 
+test("your own status labels replace the default text", () => {
+  const withLabels = (status: AutosaveStatus) => (
+    <AutosaveField
+      label="Name"
+      status={status}
+      pendingLabel="Syncing…"
+      successLabel="Saved to drafts"
+      errorLabel="That name is taken"
+    />
+  );
+  for (const [status, words] of [
+    ["pending", "Syncing…"],
+    ["success", "Saved to drafts"],
+    ["error", "That name is taken"],
+  ] as [AutosaveStatus, string][]) {
+    const view = render(withLabels(status));
+    expect(description()).toBe(words);
+    view.unmount();
+  }
+});
+
 test("the label names the field", () => {
   render(nameField("idle"));
 
