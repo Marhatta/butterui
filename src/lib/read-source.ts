@@ -37,10 +37,13 @@ export async function readSource(file: string) {
 
   return {
     code: code
-      .replace(/@\/components\/([\w-]+)\/([\w-]+)"/g, (_, name, file) =>
-        hasOwnFiles(name)
-          ? `@/components/butterui/${name}/${file}"`
-          : `@/components/butterui/${file}"`,
+      // `butterui/` paths are already the ones people have.
+      .replace(
+        /@\/components\/(?!butterui\/)([\w-]+)\/([\w-]+)"/g,
+        (_, name, file) =>
+          hasOwnFiles(name)
+            ? `@/components/butterui/${name}/${file}"`
+            : `@/components/butterui/${file}"`,
       )
       .trimEnd(),
     lang: LANGUAGES[path.extname(file)] ?? "text",

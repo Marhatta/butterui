@@ -29,11 +29,12 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
      examples/
        demo.tsx
        preview.tsx
+       <real-app>.tsx           real-world examples, also shown in /lab/<name>
    ```
 
-   Keep it simple, like a shadcn/ui component: the smallest API that does the component's job well. Anything that is the app's job (network, offline, retry timing) stays out. If the file passes about 200 lines, move hooks into their own files in the component folder. Code two components share goes in `components/shared/` (hooks in `components/shared/hooks/`, each with its own `use-*.test.ts`). Every file a user copies starts with the component's name, or `use-`, so two components never clash.
+   Keep it simple, like a shadcn/ui component: the smallest API that does the component's job well. Anything that is the app's job (network, offline, retry timing) stays out. Text that changes from one use to the next is a prop (`pendingLabel`, `successLabel`, `errorLabel` for status text). Fixed words are plain text in the file. No `words` object and no prop only for translation. If the file passes about 200 lines, move hooks into their own files in the component folder. Code two components share goes in `components/shared/` (hooks in `components/shared/hooks/`, each with its own `use-*.test.ts`). Every file a user copies starts with the component's name, or `use-`, so two components never clash.
 
-2. **Component file.** Load the `butter-motion` skill before writing animation code. Follow the code standards in `CONTRIBUTING.md`. The file must work when pasted into an app that has done the Installation setup (`lib/butter-motion.ts`, `lib/utils.ts`, and `lucide-react`; its own hooks sit next to it): no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
+2. **Component file.** Load the `butter-motion` skill before writing animation code. Follow the code standards in `CONTRIBUTING.md`. The file must work when pasted into an app that has done the Installation setup (`components/butterui/butter-motion.ts`, `lib/utils.ts`, and `lucide-react`; its own hooks sit next to it, shared ones in `components/butterui/hooks/`): no imports from `src/`, no imports between component folders unless the docs page lists the other component as a file to copy.
 
 3. **Demo.** Shows every state, with controls to force slow and failing paths. It also feeds `/lab/<name>`.
 
@@ -41,7 +42,7 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
    - `<name>.test.tsx`: one test for each status, plus presses while busy. Helpers are in `tests/helpers.ts`. Turn on Reduce Motion with `reducedMotion.on = true` from `tests/motion.ts`.
    - `<name>.browser.test.tsx`: axe in light and dark, focus ring, 44px tap area, reduced motion, high contrast. Helpers are in `tests/browser/helpers.ts`. Copy the async-button file as the model.
 
-5. **Docs page.** Follow the `docs-voice` skill. Copy the layout of `components/async-button/docs.mdx`. The Manual install tab links to Installation for the one-time setup, then lists the packages and a Files section: the component, then each hook it imports, each in its own copy block saying where to save it. Icons come from `lucide-react`. The frontmatter holds `title`, `description`, `useWhen` and `avoidWhen` (one sentence each; the page shows them in a box under the title).
+5. **Docs page.** Follow the `docs-voice` skill, and the section order under "Docs page" in `CONTRIBUTING.md`. Copy the layout of `components/async-button/docs.mdx`. In Get the code, the Manual tab links to Installation for the one-time setup, then lists the packages, the Files (the main file open, helper files folded) and the Shared hooks (folded), each saying where to save it under `components/butterui/`. Customization ends with a Text table: which text is a prop. Icons come from `lucide-react`. The frontmatter holds `title`, `description`, `useWhen` and `avoidWhen` (one sentence each; the page shows them in a box under the title).
 
 ## After
 

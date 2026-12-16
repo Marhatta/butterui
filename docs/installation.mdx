@@ -41,17 +41,15 @@ npm install motion lucide-react clsx tailwind-merge
 
 ### Add the helpers
 
-Create these two files in your `lib/` folder.
+Everything that belongs to ButterUI goes in one folder, `components/butterui/`. Create the springs file there, as `components/butterui/butter-motion.ts`. It holds the shared springs, so every component moves the same way.
 
 <ComponentSource path="components/shared/butter-motion.ts" />
 
-`butter-motion.ts` holds the shared springs, so every component moves the same way.
+Then create `lib/utils.ts`. It exports `cn`, which combines class names. If you already have a `cn` helper there, for example from shadcn/ui, keep yours.
 
 <ComponentSource path="components/shared/utils.ts" />
 
-`utils.ts` exports `cn`, which combines class names. If you already have a `cn` helper, for example from shadcn/ui, keep yours.
-
-Components import these files as `@/lib/butter-motion` and `@/lib/utils`. If your project doesn't use the `@/` alias, change those imports after you copy a component.
+Components import these files as `@/components/butterui/butter-motion` and `@/lib/utils`. If your project doesn't use the `@/` alias, change those imports after you copy a component.
 
 </Step>
 <Step>
@@ -62,23 +60,26 @@ Paste this into your global CSS file, below `@import "tailwindcss"`.
 
 <ComponentSource path="components/shared/tokens.css" />
 
-These variables set every color in ButterUI. To use your brand color, change `--butterui-primary`. Every component follows, so you never edit component files to restyle them. See [Theming](/docs/theming).
+These variables set every color in ButterUI. Change them to match your brand, so you never edit component files to restyle them. See [Theming](/docs/theming).
 
 </Step>
 <Step>
 
 ### Add a component
 
-You're ready. Open a component page, such as [Async button](/docs/components/async-button), and copy the files it lists. If it uses a hook you don't have yet, the page links to the hook's page under Hooks.
+You're ready. Open a component page, such as [Async button](/docs/components/async-button), and copy the files under Get the code. Some components share a hook. The page shows it under Shared hooks.
 
 <Files>
   <Folder name="components" defaultOpen>
     <Folder name="butterui" defaultOpen>
+      <Folder name="hooks" defaultOpen>
+        <File name="use-steady-status.ts" />
+      </Folder>
       <File name="async-button.tsx" />
+      <File name="butter-motion.ts" />
     </Folder>
   </Folder>
   <Folder name="lib" defaultOpen>
-    <File name="butter-motion.ts" />
     <File name="utils.ts" />
   </Folder>
 </Files>

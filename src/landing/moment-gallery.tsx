@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
-import { butterSnappy } from "@/lib/butter-motion";
+import { butterSnappy } from "@/components/butterui/butter-motion";
 import { cn } from "@/lib/utils";
 import { TextLink } from "./links";
 import { moments } from "./moments";

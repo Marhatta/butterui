@@ -7,6 +7,9 @@ avoidWhen: Changes need a review step before they count (use a form with a submi
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import AutosaveFieldProfile from "./examples/profile-settings";
+import AutosaveFieldDocumentTitle from "./examples/document-title";
+import AutosaveFieldFlaky from "./examples/flaky-network";
 import AutosaveFieldDebounce from "./examples/debounce";
 import AutosaveFieldForm from "./examples/form";
 import AutosaveFieldPreview from "./examples/preview";
@@ -21,7 +24,7 @@ Use it where people expect their changes to stick without pressing Save, like a 
 
 The field decides when to save. Your app does the saving and tells the field how it went, using the `status` prop. That keeps the field simple, and it works with any way you fetch data.
 
-## Installation
+## Get the code
 
 <Tabs items={["With AI", "Manual"]}>
 <Tab value="With AI">
@@ -53,13 +56,31 @@ Save this as `components/butterui/autosave-field/autosave-field.tsx`.
 
 <ComponentSource path="components/autosave-field/autosave-field.tsx" />
 
-Save this next to it, as `components/butterui/autosave-field/use-debounced-callback.ts`. It waits until typing stops, then runs once. Only this component uses it.
+This file sits next to it. Open it to copy it.
+
+<Accordions type="multiple">
+<Accordion title="use-debounced-callback.ts">
+
+Save this next to it, as `components/butterui/autosave-field/use-debounced-callback.ts`. It waits until typing stops, then runs once.
 
 <ComponentSource path="components/autosave-field/use-debounced-callback.ts" />
 
-### Hooks
+</Accordion>
+</Accordions>
 
-This component uses [`use-steady-status`](/docs/hooks/use-steady-status). If you already copied it for another component, skip this step. If not, copy it from its page.
+### Shared hooks
+
+These files are shared between ButterUI components, such as the async button and the task tray. If you already copied one for another component, skip it.
+
+<Accordions type="multiple">
+<Accordion title="use-steady-status.ts">
+
+Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinner from flashing on a fast task, and keeps one that does show on screen for at least 400ms.
+
+<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+
+</Accordion>
+</Accordions>
 
 </Tab>
 </Tabs>
@@ -171,6 +192,34 @@ const { register } = useForm<{ title: string }>();
 
 If your form library already decides when to save, leave out `onSave` and only pass `status`. The field then just shows the status.
 
+## Real-world examples
+
+Each example is a small part of a real app, with pretend saves in place of your own requests. Type in a field to start it.
+
+### Profile settings
+
+A settings page with three fields that each save on their own. The bio waits longer before it saves and has a length limit. The website field shows its own help text under the status. Type "admin" as the display name to see `errorLabel` say why a save failed.
+
+<ComponentPreview path="components/autosave-field/examples/profile-settings.tsx" className="min-h-56">
+  <AutosaveFieldProfile />
+</ComponentPreview>
+
+### A document title
+
+A document title uses only `label`, `status` and `onSave`.
+
+<ComponentPreview path="components/autosave-field/examples/document-title.tsx" className="min-h-56">
+  <AutosaveFieldDocumentTitle />
+</ComponentPreview>
+
+### Notes on a bad connection
+
+Every second save fails. `errorLabel` says "You're offline", and the Retry button shows. The text stays in the field, so nothing typed is lost.
+
+<ComponentPreview path="components/autosave-field/examples/flaky-network.tsx" className="min-h-56">
+  <AutosaveFieldFlaky />
+</ComponentPreview>
+
 ## API Reference
 
 `AutosaveField` accepts every `<input>` prop, or every `<textarea>` prop with `multiline`, including `ref` and `className`. Your own `onChange` and `onBlur` run first, then the field's.
@@ -195,6 +244,21 @@ If your form library already decides when to save, leave out `onSave` and only p
       description: "How long typing must pause before onSave, in milliseconds.",
       type: "number",
       default: "800",
+    },
+    pendingLabel: {
+      description: "Status text while saving.",
+      type: "ReactNode",
+      default: '"Saving…"',
+    },
+    successLabel: {
+      description: "Status text after a save.",
+      type: "ReactNode",
+      default: '"Saved"',
+    },
+    errorLabel: {
+      description: "Status text after a failed save, such as the reason.",
+      type: "ReactNode",
+      default: '"Couldn\'t save"',
     },
     multiline: {
       description: "Makes the field a textarea.",
@@ -260,7 +324,27 @@ The field takes its colors and corners from the ButterUI tokens, so it follows t
 | `--butterui-ring`         | Focus outline                        |
 | `--butterui-radius`       | Corners                              |
 
-To change the words, for example for another language, edit them in your copy of the file. They are together near the bottom, in `STATUS_TEXT`.
+### Text
+
+| Text             | Set it with    | Default           |
+| ---------------- | -------------- | ----------------- |
+| The field's name | `label`        | None              |
+| While it saves   | `pendingLabel` | "Saving…"         |
+| After a save     | `successLabel` | "Saved"           |
+| After it fails   | `errorLabel`   | "Couldn't save"   |
+
+Use `errorLabel` to tell people why a save failed and what to do, such as "That name is taken".
+
+```tsx
+<AutosaveField
+  label="Username"
+  status={status}
+  onSave={save}
+  errorLabel={error?.message}
+/>
+```
+
+The word on the "Retry" button is part of the component. Change it in your copy of the file.
 
 ## Troubleshooting
 

@@ -24,7 +24,7 @@ Multiply durations or distances by `MOTION_INTENSITY` where it makes sense, so t
 
 ## Rules
 
-1. **Transform and opacity only.** Never animate `width`, `height`, `top`, `left`, `margin` or `box-shadow`. For size changes use motion's `layout` prop, which animates with transforms.
+1. **Never animate layout, prefer transform and opacity.** Never animate `width`, `height`, `top`, `left` or `margin`: they make the browser lay out the page again on every frame. For size changes use motion's `layout` prop, which animates with transforms. Transform and opacity run on the graphics chip, so they stay smooth while JavaScript is busy. Small paint-only animations are fine, such as `pathLength` on a small SVG progress ring. Never animate large paints such as `box-shadow` or `filter` on big areas.
 2. **Interruptible.** A spring reversing mid-flight must continue from where it is, with its current velocity. No keyframe arrays for anything the user can reverse, no `await animation.finished` chains that block input, no restarting from zero.
 3. **Never block input on animation.** The component's state changes immediately; motion catches up. A user who clicks twice fast gets the second result, not a queued animation.
 4. **Gestures carry velocity.** On drag release, read velocity: a fast flick dismisses or advances, a slow release snaps back. Snap with `butterSpring`.

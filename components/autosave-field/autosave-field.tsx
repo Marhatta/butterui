@@ -10,8 +10,11 @@ import {
   useId,
   useRef,
 } from "react";
-import { useSteadyStatus } from "@/hooks/use-steady-status";
-import { butterSnappy, reducedMotionFallback } from "@/lib/butter-motion";
+import {
+  butterSnappy,
+  reducedMotionFallback,
+} from "@/components/butterui/butter-motion";
+import { useSteadyStatus } from "@/components/butterui/hooks/use-steady-status";
 import { cn } from "@/lib/utils";
 import { useDebouncedCallback } from "./use-debounced-callback";
 
@@ -26,6 +29,12 @@ type AutosaveOwnProps = {
   onSave?: (value: string) => void;
   /** How long typing must pause before `onSave`, in milliseconds. */
   debounceMs?: number;
+  /** Status text while saving. Without it, the field says "Saving…". */
+  pendingLabel?: ReactNode;
+  /** Status text after a save. Without it, the field says "Saved". */
+  successLabel?: ReactNode;
+  /** Status text after a failed save, such as the reason. Without it, the field says "Couldn't save". */
+  errorLabel?: ReactNode;
 };
 
 export type AutosaveFieldProps = AutosaveOwnProps &
@@ -51,6 +60,9 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
       status = "idle",
       onSave,
       debounceMs = 800,
+      pendingLabel,
+      successLabel,
+      errorLabel,
       multiline,
       id,
       className,
@@ -61,6 +73,11 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
     ref,
   ) {
     const shown = useSteadyStatus(status);
+    const labels = {
+      pending: pendingLabel,
+      success: successLabel,
+      error: errorLabel,
+    };
     const autoId = useId();
     const fieldId = id ?? autoId;
     const statusId = `${fieldId}-status`;
@@ -138,7 +155,12 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
           {/* Always on the page, so screen readers read each new status. */}
           <span role="status" className="contents">
             {shown !== "idle" && (
-              <StatusText key={shown} id={statusId} status={shown} />
+              <StatusText
+                key={shown}
+                id={statusId}
+                status={shown}
+                label={labels[shown]}
+              />
             )}
           </span>
           {shown === "error" && onSave && (
@@ -174,9 +196,12 @@ const STATUS_TEXT = {
 function StatusText({
   id,
   status,
+  label,
 }: {
   id: string;
   status: keyof typeof STATUS_TEXT;
+  /** Your own text. The default shows without it. */
+  label?: ReactNode;
 }) {
   const reducedMotion = useReducedMotion();
 
@@ -192,7 +217,7 @@ function StatusText({
       )}
     >
       {STATUS_TEXT[status].icon}
-      {STATUS_TEXT[status].text}
+      {label || STATUS_TEXT[status].text}
     </motion.p>
   );
 }
@@ -208,7 +233,7 @@ const fieldStyles = cn(
 
 const retryStyles = cn(
   // The invisible `after` box makes the tap area 44px tall.
-  "relative font-medium text-butterui-danger underline underline-offset-2",
+  "relative cursor-pointer font-medium text-butterui-danger underline underline-offset-2",
   "after:absolute after:-inset-x-2 after:-inset-y-3.5",
   "rounded-sm focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
 );
