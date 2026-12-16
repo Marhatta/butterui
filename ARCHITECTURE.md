@@ -24,6 +24,10 @@ components                 the library
 docs                       pages that aren't about one component
 src                        the website, never copied
 ├── app                    pages and URLs, including /docs, /lab and /llms
+├── site                   shared by every page: navigation, footer, headings, links
+├── landing                the home page, one file per section
+├── gallery                the cards on /components; catalog.ts lists them
+├── changelog              the entries behind /changelog and its feed
 ├── mdx                    the preview, code and file boxes used in docs pages
 └── lib                    loads the docs pages and builds the Markdown for AI tools
 scripts                    check-fresh, check-llms
@@ -37,7 +41,7 @@ tests                      shared test code, never copied
 ## Rules
 
 - Files in `components/` never import from `src/`. Lint fails if they do.
-- A new component is one new folder in `components/`. Nothing else needs to change.
+- A new component is one new folder in `components/`, plus one entry in `src/gallery/catalog.ts` so it shows on /components.
 - A published component name never changes, because imports and docs links depend on it.
 
 ## Stack
