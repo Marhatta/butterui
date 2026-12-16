@@ -1,8 +1,12 @@
 import { createMDX } from "fumadocs-mdx/next";
 import type { NextConfig } from "next";
 
+const dev = process.env.NODE_ENV === "development";
+
 const config: NextConfig = {
   reactStrictMode: true,
+  // Files named page.dev.tsx, such as /lab, are pages only in development.
+  pageExtensions: [...(dev ? ["dev.tsx"] : []), "tsx", "ts", "jsx", "js"],
   // Stops `next dev` from writing its own instructions into AGENTS.md.
   agentRules: false,
   experimental: { agentUpgrade: false },

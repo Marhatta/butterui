@@ -24,6 +24,7 @@
       "@/components/butterui/hooks/*": ["./components/shared/hooks/*"],
       "@/components/*": ["./components/*"],
       "@/tests/*": ["./tests/*"],
+      "@/mdx/*": ["./src/app/docs/_mdx/*"],
       "@/*": ["./src/*"]
     }
   },

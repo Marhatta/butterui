@@ -1,4 +1,5 @@
 ---
+icon: ListChecks
 title: Task tray
 description: A list of background tasks, such as uploads, with progress, retry and cancel.
 useWhen: People start work that runs in the background and takes a while, such as uploads, exports or imports.
@@ -27,10 +28,7 @@ Your app runs the tasks and tells the tray how they are going. The tray only sho
 
 ## Get the code
 
-<Tabs items={["With AI", "Manual"]}>
-<Tab value="With AI">
-
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot.
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
 
 ```txt
 Add the ButterUI task tray to my project. Follow https://butterui.dev/docs/components/task-tray.md
@@ -38,10 +36,12 @@ Add the ButterUI task tray to my project. Follow https://butterui.dev/docs/compo
 
 The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
-</Tab>
-<Tab value="Manual">
+<Callout title="First ButterUI component?">
+  Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+</Callout>
 
-If this is your first ButterUI component, follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+<Steps>
+<Step>
 
 ### Packages
 
@@ -51,7 +51,31 @@ npm install motion lucide-react clsx tailwind-merge
 
 If Installation is done, you already have these.
 
+</Step>
+<Step>
+
 ### Files
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <Folder name="hooks" defaultOpen>
+        <File name="use-steady-status.ts" />
+        <File name="use-controllable-state.ts" />
+      </Folder>
+      <Folder name="task-tray" defaultOpen>
+        <File name="task-tray.tsx" />
+        <File name="task-tray-row.tsx" />
+        <File name="task-tray-ring.tsx" />
+        <File name="task-tray-list.tsx" />
+        <File name="task-tray-summary.ts" />
+        <File name="use-auto-dismiss.ts" />
+        <File name="use-corner-drag.ts" />
+        <File name="use-auto-collapse.ts" />
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
 
 Save this as `components/butterui/task-tray/task-tray.tsx`.
 
@@ -117,6 +141,9 @@ Save this next to it, as `components/butterui/task-tray/use-auto-collapse.ts`. I
 </Accordion>
 </Accordions>
 
+</Step>
+<Step>
+
 ### Shared hooks
 
 These files are shared between ButterUI components, such as the async button and the autosave field. If you already copied one for another component, skip it.
@@ -138,14 +165,14 @@ Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets a pr
 </Accordion>
 </Accordions>
 
-</Tab>
-</Tabs>
+</Step>
+</Steps>
 
 ## Usage
 
 Keep the tasks in state. Change a task's `status` and `progress` as your work moves on. The tray updates.
 
-```tsx
+```tsx title="uploads.tsx"
 import { useState } from "react";
 import {
   type Task,
@@ -163,7 +190,7 @@ export function Uploads() {
 
   return (
     <TaskTray
-      tasks={tasks}
+      tasks={tasks} // [!code highlight]
       onCancel={(task) => {
         stopUpload(task.id);
         change(task.id, { status: "canceled" });
@@ -352,7 +379,20 @@ Retry calls `onRetry` with the task. Set the task back to `queued` or `pending` 
 
 Each example is a small part of a real app, with pretend work in place of your own requests. Press its button to start it.
 
-### Photo uploads in a gallery app
+The examples share two small helpers for their frame and their pretend work. Copy them too if you copy an example.
+
+<Accordions type="single">
+<Accordion title="The two helper files">
+
+<ComponentSource path="components/task-tray/examples/example-frame.tsx" />
+
+<ComponentSource path="components/task-tray/examples/use-fake-work.ts" />
+
+</Accordion>
+</Accordions>
+
+<Tabs items={["Photo uploads", "Report export", "Video rendering", "Contact import", "Image generation", "Folder sync"]}>
+<Tab value="Photo uploads">
 
 A gallery uploads photos three at a time. It uses most of the props: file tiles, sizes as detail, a View action, all the handlers, its own header text, a shorter list, and the close button once everything is done. Press "Float it" to drag it to another corner.
 
@@ -360,7 +400,8 @@ A gallery uploads photos three at a time. It uses most of the props: file tiles,
   <PhotoUploads />
 </ComponentPreview>
 
-### Exporting a report
+</Tab>
+<Tab value="Report export">
 
 The smallest setup: only `tasks`. With no handlers, there are no cancel or close buttons. The export's length is unknown, so the ring spins, and a Download action appears when the file is ready.
 
@@ -368,7 +409,8 @@ The smallest setup: only `tasks`. With no handlers, there are no cancel or close
   <ReportExport />
 </ComponentPreview>
 
-### Rendering videos in an editor
+</Tab>
+<Tab value="Video rendering">
 
 An editor renders one video at a time. The app controls `open` with its own button, people can pause and resume, the detail shows the time left, and auto collapse is off.
 
@@ -376,7 +418,8 @@ An editor renders one video at a time. The app controls `open` with its own butt
   <VideoRendering />
 </ComponentPreview>
 
-### Importing contacts in a CRM
+</Tab>
+<Tab value="Contact import">
 
 A CRM imports files, and some fail with a reason. Retry, "Retry failed", "Clear finished" and "Cancel all" all show, the list scrolls past 200px, and `align="end"` keeps the pill on the right of a side panel.
 
@@ -384,7 +427,8 @@ A CRM imports files, and some fail with a reason. Retry, "Retry failed", "Clear 
   <ContactImport />
 </ComponentPreview>
 
-### Generating images from prompts
+</Tab>
+<Tab value="Image generation">
 
 Prompts turn into images one at a time, with no known length. Canceling one swaps in an Undo action that puts it back in the queue. It stays a pill until people open it.
 
@@ -392,13 +436,17 @@ Prompts turn into images one at a time, with no known length. Canceling one swap
   <ImageGeneration />
 </ComponentPreview>
 
-### Syncing folders in a sidebar
+</Tab>
+<Tab value="Folder sync">
 
 Folders sync in a narrow sidebar. It starts as a pill, opens while work runs, collapses when done, then `autoDismiss` clears it five seconds later.
 
 <ComponentPreview path="components/task-tray/examples/sidebar-sync.tsx" className="min-h-96">
   <SidebarSync />
 </ComponentPreview>
+
+</Tab>
+</Tabs>
 
 ## API Reference
 
@@ -570,9 +618,12 @@ After Cancel or Retry, focus moves to that row. After Dismiss or "Clear finished
 ### Size and contrast
 
 - Every button has a 44px tap area, even though icons are 16px.
-- The open header is 56px tall, and the pill is 44px. Status words use the muted text color. Gold, green and red are only used for rings and icons, because they are too light for small text.
+- The open header is 56px tall, and the pill is 44px. Status words use the muted text color. Gold and green are only used for rings and icons, because they are too light for small text. Failed words and Retry are red.
 
 ## Motion
+
+<Accordions type="single">
+<Accordion title="What moves, and what reduced motion does">
 
 | What            | Motion                                          | Reduced motion       |
 | --------------- | ----------------------------------------------- | -------------------- |
@@ -587,9 +638,12 @@ After Cancel or Retry, focus moves to that row. After Dismiss or "Clear finished
 | Spinner         | Spins.                                          | Fades in and out.    |
 | All done        | The header ring settles with a soft bounce.     | No bounce.           |
 
+</Accordion>
+</Accordions>
+
 ## Customization
 
-The tray takes its colors and corners from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+The tray takes its colors from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
 
 | Token                     | Used for                          |
 | ------------------------- | --------------------------------- |
@@ -602,11 +656,13 @@ The tray takes its colors and corners from the ButterUI tokens, so it follows th
 | `--butterui-muted`        | Status words, paused ring and icon buttons |
 | `--butterui-danger`       | Failed words, ring and Retry      |
 | `--butterui-ring`         | Focus outline                     |
-| `--butterui-radius`       | Corners                           |
 
 ### Text
 
 Text that depends on your tasks is set through props:
+
+<Accordions type="single">
+<Accordion title="Change the words">
 
 | Text                          | Set it with                |
 | ----------------------------- | -------------------------- |
@@ -614,6 +670,9 @@ Text that depends on your tasks is set through props:
 | A task's name                 | `name`                     |
 | The line under the name       | `detail`, or `error`       |
 | Your own button on a row      | `action.label`             |
+
+</Accordion>
+</Accordions>
 
 The words that are the same in every tray, such as "Waiting", "Retry" and "Clear finished", are part of the component. Change them once in your copy: status words and row buttons are in `task-tray-row.tsx`, the buttons under the list in `task-tray-list.tsx`, the Close and Move buttons in `task-tray.tsx`, and the default header lines in `task-tray-summary.ts`.
 

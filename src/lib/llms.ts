@@ -17,7 +17,10 @@ export const docsLlms = llms(source, {
       page.data.description && `> ${page.data.description}`,
       page.data.useWhen && `Use it when: ${page.data.useWhen}`,
       page.data.avoidWhen && `Avoid it when: ${page.data.avoidWhen}`,
-      (await page.data.getText("processed")).trim(),
+      // Line marks are for the website only.
+      (await page.data.getText("processed"))
+        .replace(/ ?\/\/ \[!code highlight\]/g, "")
+        .trim(),
     ]
       .filter(Boolean)
       .join("\n\n");

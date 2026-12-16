@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: page.url,
+      images: "/opengraph-image",
     },
   };
 }
@@ -43,15 +44,30 @@ export default async function Page({ params }: Props) {
   // The same page as Markdown, for AI tools. See src/lib/llms.ts.
   const markdownUrl = `${page.url}.md`;
 
-  return (
-    <DocsPage toc={toc}>
-      <DocsTitle>{title}</DocsTitle>
-      <DocsDescription className="mb-0">{description}</DocsDescription>
+  // Component pages are long, so "On this page" lists only their main parts.
+  const contents = page.url.startsWith("/docs/components/")
+    ? toc.filter((item) => item.depth <= 2)
+    : toc;
 
-      <div className="flex items-center gap-2 border-b pb-6">
-        <MarkdownCopyButton markdownUrl={markdownUrl} />
-        <ViewOptionsPopover markdownUrl={markdownUrl} />
+  return (
+    <DocsPage
+      toc={contents}
+      breadcrumb={{
+        enabled: page.url.startsWith("/docs/components/"),
+        includePage: true,
+        includeSeparator: true,
+      }}
+      tableOfContent={{ style: "clerk" }}
+      tableOfContentPopover={{ style: "clerk" }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <DocsTitle>{title}</DocsTitle>
+        <div className="flex items-center gap-2">
+          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <ViewOptionsPopover markdownUrl={markdownUrl} />
+        </div>
       </div>
+      <DocsDescription className="mb-0">{description}</DocsDescription>
 
       {(useWhen || avoidWhen) && (
         <dl className="grid gap-3 rounded-lg border bg-fd-card p-4 text-sm sm:grid-cols-2">
