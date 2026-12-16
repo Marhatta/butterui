@@ -1,15 +1,12 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 
 /**
- * Development-only list of every component with a lab page. A component shows
+ * List of every component with a lab page. A component shows
  * up here once it has `examples/demo.tsx` and a page at `/lab/<name>`.
  */
 export default function LabPage() {
-  if (process.env.NODE_ENV === "production") notFound();
-
   const folder = path.join(process.cwd(), "components");
   const names = readdirSync(folder).filter((name) =>
     existsSync(path.join(folder, name, "examples", "demo.tsx")),
