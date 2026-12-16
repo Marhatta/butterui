@@ -10,7 +10,7 @@ Visit [butterui.dev](https://butterui.dev) to view the documentation.
 
 ## Contributing
 
-Please read the [contributing guide](./CONTRIBUTING.md).
+Please read the [contributing guide](./CONTRIBUTING.md) and follow our [code of conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
