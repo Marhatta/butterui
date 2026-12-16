@@ -1,8 +1,8 @@
 import { questions } from "@/lib/questions";
-import { CONTACT_EMAIL } from "@/site/links-data";
-import { MailLink } from "@/site/mail-link";
-import { Section, SectionHead } from "@/site/section";
-import { Dot } from "@/site/type";
+import { CONTACT_EMAIL } from "@/shell/links-data";
+import { MailLink } from "@/shell/mail-link";
+import { Section, SectionHead } from "@/shell/section";
+import { Dot } from "@/shell/type";
 import styles from "./landing.module.css";
 
 /** Common questions. */

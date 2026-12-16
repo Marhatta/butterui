@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { beforeAll, expect, test, vi } from "vitest";
-import HomePage from "@/app/page";
+import HomePage from "@/app/(home)/page";
 
 beforeAll(() => {
   // jsdom has no IntersectionObserver. The page uses it to start animations on

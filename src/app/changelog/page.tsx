@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { entries, formatDate } from "@/changelog/entries";
+import { entries, formatDate } from "@/app/changelog/_entries";
 import { SITE_NAME } from "@/lib/site";
-import { FeedLink } from "@/site/feed-link";
-import { TextLink } from "@/site/links";
-import { FEED_URL } from "@/site/links-data";
-import { PageShell } from "@/site/page-shell";
-import { PageTitle } from "@/site/page-title";
-import { Dot } from "@/site/type";
+import { FeedLink } from "@/shell/feed-link";
+import { TextLink } from "@/shell/links";
+import { FEED_URL } from "@/shell/links-data";
+import { PageShell } from "@/shell/page-shell";
+import { PageTitle } from "@/shell/page-title";
+import { Dot } from "@/shell/type";
 
 export const metadata: Metadata = {
   title: "Changelog",

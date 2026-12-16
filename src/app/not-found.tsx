@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { cn } from "@/lib/utils";
-import { PillLink } from "@/site/links";
-import { COMPONENTS_URL } from "@/site/links-data";
-import { PageShell } from "@/site/page-shell";
-import site from "@/site/site.module.css";
-import { Dot } from "@/site/type";
+import { PillLink } from "@/shell/links";
+import { COMPONENTS_URL } from "@/shell/links-data";
+import { PageShell } from "@/shell/page-shell";
+import site from "@/shell/site.module.css";
+import { Dot } from "@/shell/type";
 
 export const metadata: Metadata = { title: "Page not found" };
 

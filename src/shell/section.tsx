@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import site from "@/site/site.module.css";
+import site from "@/shell/site.module.css";
 
 type HeadProps = {
   id: string;

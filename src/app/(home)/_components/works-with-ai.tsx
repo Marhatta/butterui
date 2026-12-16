@@ -1,6 +1,6 @@
 import { Copy, FileText, MessageSquare } from "lucide-react";
-import { Section, SectionHead } from "@/site/section";
-import { Dot } from "@/site/type";
+import { Section, SectionHead } from "@/shell/section";
+import { Dot } from "@/shell/type";
 import { AiArt } from "./ai-art";
 import styles from "./landing.module.css";
 

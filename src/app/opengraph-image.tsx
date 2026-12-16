@@ -17,15 +17,15 @@ const INK = "#1c1a16";
 
 /** A still picture of the home page's butter. */
 const readButter = async () =>
-  `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "src/app/og-butter.jpg"))).toString("base64")}`;
+  `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "src/app/_og/butter.jpg"))).toString("base64")}`;
 
 /*
  * The fonts are Instrument Sans and Fraunces, the same as the site. They sit in
- * ./og-fonts as small files (Latin letters only, from Google Fonts, SIL Open
+ * ./_og/fonts as small files (Latin letters only, from Google Fonts, SIL Open
  * Font License), so the image never depends on a download during the build.
  */
 const readFont = (name: string) =>
-  readFile(join(process.cwd(), "src/app/og-fonts", name));
+  readFile(join(process.cwd(), "src/app/_og/fonts", name));
 
 /** The real logo file, as a data address so the image can draw it. */
 const readLogo = async () =>
