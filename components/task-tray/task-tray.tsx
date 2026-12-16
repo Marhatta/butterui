@@ -483,11 +483,13 @@ function summarizeProgress(tasks: Task[]) {
       task.status === "paused",
   );
 
-  // Nothing to show yet: a task is running and nothing says how far along it is.
+  // Nothing to show yet: a task has started and nothing says how far along it is.
   const unknown =
     total === 0 &&
     counted.some(
-      (task) => task.status === "pending" && !Number.isFinite(task.progress),
+      (task) =>
+        (task.status === "pending" || task.status === "paused") &&
+        !Number.isFinite(task.progress),
     );
 
   return {

@@ -785,3 +785,11 @@ test("the list stays open while focus is on a row", () => {
 
   expect(header()).toBeTruthy();
 });
+
+test("a paused task of unknown length shows no percent", () => {
+  render(<TaskTray tasks={[task("paused")]} defaultOpen={false} />);
+
+  expect(screen.queryByText(/%/)).toBeNull();
+  const bar = screen.getByRole("progressbar", { name: "All tasks" });
+  expect(bar.hasAttribute("aria-valuenow")).toBe(false);
+});
