@@ -29,23 +29,12 @@ function checkDocsListFiles() {
       if (!/\.tsx?$/.test(file) || /\.(test|d)\./.test(file)) continue;
       const code = readFileSync(join(folder, file), "utf8");
       for (const [, path] of code.matchAll(
-        /from "((?:\.\/|@\/hooks\/)[^"]+)"/g,
+        /from "((?:\.\/|@\/components\/butterui\/hooks\/)[^"]+)"/g,
       )) {
         const source = path.startsWith("./")
           ? `components/${name}/${path.slice(2)}`
-          : `components/shared/hooks/${path.slice("@/hooks/".length)}`;
-        // A shared hook may instead be linked to its own page in docs/hooks,
-        // and that page must list the file.
-        const hook =
-          path.startsWith("@/hooks/") && path.slice("@/hooks/".length);
-        const hookPage = hook && join("docs", "hooks", `${hook}.mdx`);
-        const linked =
-          hookPage &&
-          existsSync(hookPage) &&
-          docs.includes(`(/docs/hooks/${hook})`) &&
-          readFileSync(hookPage, "utf8").includes(`path="${source}.ts"`);
+          : `components/shared/hooks/${path.slice("@/components/butterui/hooks/".length)}`;
         if (
-          !linked &&
           !docs.includes(`path="${source}.ts"`) &&
           !docs.includes(`path="${source}.tsx"`)
         )
@@ -98,13 +87,13 @@ run(workspace, [
 // The same steps as the Installation page in docs/.
 console.log("Copying the components...");
 run(app, ["add", "motion", "lucide-react", "clsx", "tailwind-merge"]);
+const target = join(app, "src/components/butterui");
 mkdirSync(join(app, "src/lib"), { recursive: true });
-for (const file of readdirSync(shared)) {
-  if (/\.tsx?$/.test(file))
-    cpSync(join(shared, file), join(app, "src/lib", file));
-}
+mkdirSync(target, { recursive: true });
+cpSync(join(shared, "utils.ts"), join(app, "src/lib/utils.ts"));
+cpSync(join(shared, "butter-motion.ts"), join(target, "butter-motion.ts"));
 // Users copy the hooks, not their tests.
-cpSync(join(shared, "hooks"), join(app, "src/hooks"), {
+cpSync(join(shared, "hooks"), join(target, "hooks"), {
   recursive: true,
   filter: (path) => !/\.test\./.test(path),
 });
@@ -119,8 +108,6 @@ writeFileSync(
   ),
 );
 
-const target = join(app, "src/components/butterui");
-mkdirSync(target, { recursive: true });
 const demos = [];
 for (const name of readdirSync(components)) {
   if (name === "shared") continue;

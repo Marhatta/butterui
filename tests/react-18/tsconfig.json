@@ -4,9 +4,11 @@
     "noEmit": true,
     "types": [],
     "paths": {
-      "@/lib/butter-motion": ["../../components/shared/butter-motion.ts"],
+      "@/components/butterui/butter-motion": [
+        "../../components/shared/butter-motion.ts"
+      ],
       "@/lib/utils": ["../../components/shared/utils.ts"],
-      "@/hooks/*": ["../../components/shared/hooks/*"],
+      "@/components/butterui/hooks/*": ["../../components/shared/hooks/*"],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"],
       "react-dom": ["./node_modules/@types/react-dom"],

@@ -17,9 +17,11 @@
     "incremental": true,
     "plugins": [{ "name": "next" }],
     "paths": {
-      "@/lib/butter-motion": ["./components/shared/butter-motion.ts"],
+      "@/components/butterui/butter-motion": [
+        "./components/shared/butter-motion.ts"
+      ],
       "@/lib/utils": ["./components/shared/utils.ts"],
-      "@/hooks/*": ["./components/shared/hooks/*"],
+      "@/components/butterui/hooks/*": ["./components/shared/hooks/*"],
       "@/components/*": ["./components/*"],
       "@/tests/*": ["./tests/*"],
       "@/*": ["./src/*"]

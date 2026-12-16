@@ -64,9 +64,9 @@ People set up a project once, as described on the Installation page (`docs/insta
 
 After that, people copy each component from its docs page. A single-file component is saved as `components/butterui/<name>.tsx`. A component with its own hook is saved as a folder, `components/butterui/<name>/`, with the same files it has here. No barrel (`index.ts`) files.
 
-A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/hooks/use-*`) and gets its own page in `docs/hooks/`. Component pages then link to that page instead of repeating the code. `pnpm check:fresh` fails if a component imports a file its page does not cover.
+A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/components/butterui/hooks/use-*`) and each component page that uses it shows it, folded, under "Shared hooks". Hooks have no pages of their own, so people don't mistake them for general tools. `pnpm check:fresh` fails if a component imports a file its page does not cover.
 
-Components import `@/lib/butter-motion`, `@/lib/utils` and `@/hooks/use-*`, the paths they have after copying. In this repo, `tsconfig.json` points those paths at `components/shared/` and `components/shared/hooks/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
+Components import `@/components/butterui/butter-motion`, `@/components/butterui/hooks/use-*` and `@/lib/utils`, the paths they have after copying. Everything ButterUI owns lands in the user's `components/butterui/`; only `cn` stays in `lib/`, where most projects already have it. In this repo, `tsconfig.json` points those paths at `components/shared/` and `components/shared/hooks/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
 
 ## Docs and AI tools
 

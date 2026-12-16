@@ -47,6 +47,7 @@ All color values live in `components/shared/tokens.css`. To rebrand, change thes
   --butterui-primary: #e6ad14;
   --butterui-primary-foreground: #1c1a16;
   --butterui-danger: #8f2414;
+  --butterui-success: #2e7d32;
   --butterui-muted: #6b675e;
   --butterui-border: rgb(60 45 10 / 0.09);
   --butterui-accent: #8f6000;      /* small text, code highlights */
@@ -63,6 +64,7 @@ All color values live in `components/shared/tokens.css`. To rebrand, change thes
   --butterui-primary: #efcb68;
   --butterui-primary-foreground: #0c0c0b;
   --butterui-danger: #ffb4a5;
+  --butterui-success: #86d98f;
   --butterui-muted: #938f86;
   --butterui-border: rgb(255 248 230 / 0.08);
   --butterui-accent: #efcb68;
@@ -82,6 +84,7 @@ Colors are registered with `@theme inline` so dark mode and user overrides apply
   --color-butterui-primary: var(--butterui-primary);
   --color-butterui-primary-foreground: var(--butterui-primary-foreground);
   --color-butterui-danger: var(--butterui-danger);
+  --color-butterui-success: var(--butterui-success);
   --color-butterui-muted: var(--butterui-muted);
   --color-butterui-border: var(--butterui-border);
   --color-butterui-accent: var(--butterui-accent);
@@ -148,7 +151,9 @@ export const reducedMotionFallback = {
 
 - Animations are interruptible. A spring reverses from its current position without snapping or restarting.
 - Gestures are velocity-aware. A fast flick dismisses, a slow release snaps back.
-- Only `transform` and `opacity` are animated. Never width, height, top or left.
+- Never animate layout: width, height, top, left or margin. Changing them makes the browser work out the whole page again on every frame, which stutters. Use motion's `layout` prop for size changes.
+- Prefer `transform` and `opacity`. The graphics chip draws them, away from JavaScript, so they stay smooth while the app is busy.
+- Small paint-only animations are fine, such as the line of a small SVG progress ring. They only redraw that one element.
 - `will-change` only on elements that animate continuously.
 - With reduced motion enabled, animations jump to their end state or are skipped.
 

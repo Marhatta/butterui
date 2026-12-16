@@ -2,7 +2,10 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { butterSpring, MOTION_INTENSITY } from "@/lib/butter-motion";
+import {
+  butterSpring,
+  MOTION_INTENSITY,
+} from "@/components/butterui/butter-motion";
 import { smoothSpring } from "./smooth";
 
 /** One word of the headline. Rises into place after `delay` seconds. */

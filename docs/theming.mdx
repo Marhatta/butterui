@@ -7,16 +7,19 @@ ButterUI components never use fixed colors. They read a short list of CSS variab
 
 ## Change the brand color
 
-Most apps only need to change one token. Open your global CSS file and set `--butterui-primary` to your brand color. Then set `--butterui-primary-foreground` to a color that is easy to read on top of it.
+Open your global CSS file and set these tokens to your brand color.
 
 ```css
 :root {
-  --butterui-primary: #2563eb;
-  --butterui-primary-foreground: #ffffff;
+  --butterui-primary: #2563eb; /* Fill of the main action */
+  --butterui-primary-foreground: #ffffff; /* Text on top of it */
+  --butterui-accent-fill: #2563eb; /* Spinners, ticks and progress */
+  --butterui-accent: #1d4ed8; /* Small text and links */
+  --butterui-ring: #2563eb; /* Focus outline */
 }
 ```
 
-Every button, spinner and highlight now uses your color.
+Every component now uses your color.
 
 ## Change the corners
 
@@ -36,6 +39,9 @@ Dark values live in the `.dark` block. Add the `dark` class to `<html>`, or to a
 .dark {
   --butterui-primary: #60a5fa;
   --butterui-primary-foreground: #0b1220;
+  --butterui-accent-fill: #60a5fa;
+  --butterui-accent: #93c5fd;
+  --butterui-ring: #60a5fa;
 }
 ```
 
@@ -50,6 +56,7 @@ Dark values live in the `.dark` block. Add the `dark` class to `<html>`, or to a
 | `--butterui-primary`            | The main action, such as a Save button.          |
 | `--butterui-primary-foreground` | Text and icons on top of primary.                |
 | `--butterui-danger`             | Errors and failed actions.                       |
+| `--butterui-success`            | Finished and successful actions.                 |
 | `--butterui-muted`              | Secondary text, such as hints and descriptions.  |
 | `--butterui-border`             | Dividers and decorative borders.                 |
 | `--butterui-accent`             | Small highlighted text and links.                |
@@ -61,9 +68,9 @@ Text tokens should keep at least 4.5:1 contrast with the background they sit on,
 
 ## Icons
 
-Components draw their own icons, such as the tick and the spinner, as plain SVGs at the bottom of the component file. There is no icon package to install, and they work next to any icon set you already use. They take their color from the text around them.
+Components use icons from [Lucide](https://lucide.dev), through the `lucide-react` package you install during [Installation](/docs/installation). Icons take their color from the text around them.
 
-To use different icons, replace the SVG in that section of the file. The default shapes come from [Lucide](https://lucide.dev).
+To use another icon set, change the icon imports at the top of the component file. Most components use two or three icons.
 
 ## Tailwind classes
 
