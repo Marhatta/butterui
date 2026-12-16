@@ -28,6 +28,9 @@ export function Faq() {
           </details>
         ))}
       </div>
+      <p className="mt-6 text-butterui-muted text-sm">
+        The code is MIT licensed.
+      </p>
     </Section>
   );
 }

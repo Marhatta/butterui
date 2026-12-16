@@ -6,6 +6,7 @@ import {
   COMPONENTS_URL,
   CONTACT_EMAIL,
   DOCS_URL,
+  PRIVACY_URL,
   START_URL,
   THEMING_URL,
 } from "@/shell/links-data";
@@ -40,7 +41,10 @@ const columns: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: "More",
-    links: [{ href: "/llms.txt", label: "llms.txt", file: true }],
+    links: [
+      { href: "/llms.txt", label: "llms.txt", file: true },
+      { href: PRIVACY_URL, label: "Privacy" },
+    ],
   },
 ];
 

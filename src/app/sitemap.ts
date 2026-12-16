@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL },
     { url: `${SITE_URL}/components` },
     { url: `${SITE_URL}/changelog` },
+    { url: `${SITE_URL}/privacy` },
     ...source.getPages().map((page) => ({ url: `${SITE_URL}${page.url}` })),
   ];
 }
