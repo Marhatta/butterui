@@ -80,6 +80,20 @@ test("every button has a tap area at least 44px tall", async () => {
   }
 });
 
+test("the tap areas of neighbouring icon buttons do not overlap", () => {
+  render(tray);
+  const area = (name: string) => {
+    const button = page.getByRole("button", { name }).element();
+    const box = button.getBoundingClientRect();
+    const extra = -Number.parseFloat(getComputedStyle(button, "::after").left);
+    return { left: box.left - extra, right: box.right + extra };
+  };
+
+  expect(area("Pause running.jpg").right).toBeLessThanOrEqual(
+    area("Cancel running.jpg").left,
+  );
+});
+
 test("with a mouse, a row's buttons appear when it is hovered", async () => {
   render(tray);
   const cancel = page.getByRole("button", { name: "Cancel queued.jpg" });
@@ -130,4 +144,25 @@ test("dragging the header and letting go lands in the nearest corner", async () 
   await expect.poll(() => tray.dataset.corner).toBe("top-start");
   // The drag doesn't also close the list.
   expect(header.element().getAttribute("aria-expanded")).toBe("true");
+});
+
+test("in a real browser, a removed button hands focus to its row", async () => {
+  const running: Task = { id: "1", name: "a.jpg", status: "pending" };
+  const { rerender } = render(
+    <TaskTray tasks={[running]} onCancel={() => {}} />,
+  );
+  await userEvent.tab();
+  await userEvent.tab();
+  await expect
+    .element(page.getByRole("button", { name: "Cancel a.jpg" }))
+    .toHaveFocus();
+
+  rerender(
+    <TaskTray
+      tasks={[{ ...running, status: "success" }]}
+      onCancel={() => {}}
+    />,
+  );
+
+  await expect.element(page.getByRole("listitem")).toHaveFocus();
 });

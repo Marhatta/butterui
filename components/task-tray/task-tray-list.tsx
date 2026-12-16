@@ -13,6 +13,7 @@ import {
   type TaskHandlers,
   TaskTrayRow,
   textButtonStyles,
+  useKeepFocus,
 } from "./task-tray-row";
 
 /** The rows, and the buttons under them. Used by `TaskTray`. */
@@ -27,6 +28,8 @@ export function TaskTrayList({
   const { onCancel, onRetry, onDismiss } = handlers;
   const reducedMotion = useReducedMotion();
   const transition = reducedMotion ? reducedMotionFallback : butterSpring;
+  // "Cancel all" and its neighbours go away when the tasks change.
+  const focusKept = useKeepFocus("section");
 
   const finished = tasks.filter(
     (task) => task.status === "success" || task.status === "canceled",
@@ -96,7 +99,10 @@ export function TaskTrayList({
       </div>
 
       {(showClear || showRetryAll || showCancelAll) && (
-        <div className="flex justify-end gap-2 border-butterui-border border-t px-2 py-2">
+        <div
+          {...focusKept}
+          className="flex justify-end gap-2 border-butterui-border border-t px-2 py-2"
+        >
           {showCancelAll && (
             <button
               type="button"
@@ -104,7 +110,7 @@ export function TaskTrayList({
                 focusTray(event.currentTarget);
                 for (const task of active) onCancel(task);
               }}
-              className={cn(textButtonStyles, "mr-auto text-butterui-muted")}
+              className={cn(textButtonStyles, "me-auto text-butterui-muted")}
             >
               Cancel all
             </button>
