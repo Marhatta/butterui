@@ -2,6 +2,8 @@
 
 Thanks for your interest in contributing to ButterUI. We're happy to have you here.
 
+Please follow our [code of conduct](./CODE_OF_CONDUCT.md) when you take part.
+
 Please take a moment to review this document before submitting your first pull request. We also recommend checking open issues and pull requests to see if someone else is already working on something similar.
 
 ## About this repository
