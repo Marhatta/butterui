@@ -22,7 +22,7 @@ export default function LabPage() {
         {names.map((name) => (
           <li key={name}>
             <Link
-              href={`/lab/${name}`}
+              href={`/lab/${encodeURIComponent(name)}`}
               className="flex min-h-11 items-center rounded-(--butterui-radius) px-3 hover:bg-butterui-raised focus-visible:outline-2 focus-visible:outline-butterui-ring"
             >
               {toTitle(name)}
