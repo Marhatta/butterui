@@ -8,5 +8,6 @@ export const COMPONENTS_URL = "/components";
 export const CHANGELOG_URL = "/changelog";
 export const PRIVACY_URL = "/privacy";
 export const FEED_URL = "/changelog/rss.xml";
+export const GITHUB_URL = "https://github.com/Marhatta/butterui";
 
 export const CONTACT_EMAIL = "hello@butterui.dev";

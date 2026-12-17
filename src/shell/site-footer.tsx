@@ -6,6 +6,7 @@ import {
   COMPONENTS_URL,
   CONTACT_EMAIL,
   DOCS_URL,
+  GITHUB_URL,
   PRIVACY_URL,
   START_URL,
   THEMING_URL,
@@ -44,6 +45,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: "/llms.txt", label: "llms.txt", file: true },
       { href: PRIVACY_URL, label: "Privacy" },
+      { href: GITHUB_URL, label: "GitHub" },
     ],
   },
 ];

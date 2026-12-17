@@ -5,14 +5,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CHANGELOG_URL, COMPONENTS_URL, DOCS_URL } from "./links-data";
+import {
+  CHANGELOG_URL,
+  COMPONENTS_URL,
+  DOCS_URL,
+  GITHUB_URL,
+} from "./links-data";
 import { Logo } from "./logo";
 
 const links = [
   { href: DOCS_URL, label: "Docs" },
   { href: COMPONENTS_URL, label: "Components" },
-  // The footer has it too, so phones can leave it out of the solid bar.
+  // The footer has these too, so phones can leave them out of the solid bar.
   { href: CHANGELOG_URL, label: "Changelog", className: "max-[480px]:hidden" },
+  { href: GITHUB_URL, label: "GitHub", className: "max-[480px]:hidden" },
 ];
 
 /** The navigation at the top of every page, the docs included. */
