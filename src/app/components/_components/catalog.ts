@@ -1,8 +1,18 @@
 import type { ComponentType } from "react";
-import { AutosavePreview, ButtonPreview, TrayPreview } from "./previews";
+import {
+  AutosavePreview,
+  ButtonPreview,
+  DockPreview,
+  TrayPreview,
+} from "./previews";
 
 /** The groups, in the order the gallery shows them. */
-export const categories = ["Buttons", "Forms", "Feedback"] as const;
+export const categories = [
+  "Buttons",
+  "Forms",
+  "Feedback",
+  "Navigation",
+] as const;
 
 export type Entry = {
   name: string;
@@ -34,5 +44,12 @@ export const catalog: Entry[] = [
     line: "Background work, with progress, pause, cancel and retry.",
     category: "Feedback",
     Preview: TrayPreview,
+  },
+  {
+    name: "Dock",
+    href: "/docs/components/dock",
+    line: "Icons that grow as the pointer comes near.",
+    category: "Navigation",
+    Preview: DockPreview,
   },
 ];

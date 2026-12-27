@@ -47,7 +47,9 @@ Do not edit, format or commit anything. Keep scratch files outside the repo.
 | Dependencies and size | Nothing new without approval. No heavy import for a small job. |
 | Security | No `dangerouslySetInnerHTML`, no unchecked URLs or HTML from props, no secrets, no network calls. |
 | Tests | Do they fail if the behaviour breaks? Which behaviour on the docs page has no test? Is there a `.test.tsx` for behaviour and a `.browser.test.tsx` for what jsdom cannot see (axe, focus, tap area, reduced motion)? Is a shared hook's timing tested once, in the hook's own test? |
-| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. The docs page matches the code. |
+| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. Every hard part (maths, a browser quirk, a non-obvious trick) has a short, plain explanation another developer can follow; a missing one, or one full of jargon or derivations, is a finding. The docs page matches the code. |
+| Single responsibility | Each file does one job: one component part, one hook, one helper or one settings table. A file that needs "and" to describe it, or holds a second component, an inline hook, or an unrelated helper, is a finding. The main file only re-exports the other parts. |
+| Styling parts | A piece people may want to style is its own small component with `className`, passed in a prop, and a plain value is wrapped for them. A `<part>ClassName` prop or a CSS variable that exists only so users can override a style is a finding. |
 
 A claim in a doc that nothing checks, such as support for a React version that is never tested, is a finding.
 
