@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { LinkIcon } from "lucide-react";
+import { useRef, useState } from "react";
 import {
   AsyncButton,
   type AsyncButtonStatus,
@@ -8,22 +9,44 @@ import {
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** The live example at the top of the docs page. */
-export default function AsyncButtonPreview() {
+/** Your app runs the task and sets the status. Here the task is a short wait. */
+function useFakeTask(ms: number) {
   const [status, setStatus] = useState<AsyncButtonStatus>("idle");
+  const runs = useRef(0);
 
-  // Your app runs the task and sets the status. Here the task is a short wait.
-  async function save() {
+  async function run() {
+    runs.current += 1;
+    // Every third run fails, so the error state can be tried too.
+    const fails = runs.current % 3 === 0;
     setStatus("pending");
-    await wait(1500);
-    setStatus("success");
-    await wait(2000);
+    await wait(ms);
+    setStatus(fails ? "error" : "success");
+    if (fails) return;
+    await wait(1600);
     setStatus("idle");
   }
+  return [status, run] as const;
+}
+
+/** The live example at the top of the docs page. */
+export default function AsyncButtonPreview() {
+  const [publish, runPublish] = useFakeTask(1400);
+  const [copy, runCopy] = useFakeTask(800);
 
   return (
-    <AsyncButton status={status} onClick={save}>
-      Save
-    </AsyncButton>
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <AsyncButton
+        status={publish}
+        onClick={runPublish}
+        pendingLabel="Publishing"
+        successLabel="Published"
+      >
+        Publish
+      </AsyncButton>
+      <AsyncButton status={copy} onClick={runCopy}>
+        <LinkIcon />
+        Copy link
+      </AsyncButton>
+    </div>
   );
 }

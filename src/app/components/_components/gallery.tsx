@@ -1,78 +1,154 @@
 "use client";
 
-import { useState } from "react";
+import { SearchIcon, XIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import { catalog, categories, type Entry } from "./catalog";
+import { search as rank, termsOf } from "./search";
 import { Tile } from "./tile";
 
-/**
- * With fewer components than this, a search box and group headings are only
- * clutter. From here on both appear by themselves.
- */
-const MANY = 8;
+type Filter = "All" | (typeof categories)[number];
 
-const grid = "grid gap-4 md:grid-cols-2 lg:grid-cols-3";
+const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2";
 
-/** Every component, in one grid, or grouped by kind once there are many. */
+/** Every component, live, with a filter by kind and a search by name. */
 export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
   const [query, setQuery] = useState("");
-  const many = entries.length >= MANY;
-  const found = entries.filter((entry) =>
-    entry.name.toLowerCase().includes(query.trim().toLowerCase()),
+  const [filter, setFilter] = useState<Filter>("All");
+  const search = useRef<HTMLInputElement>(null);
+
+  // Press "/" anywhere to jump to the search box, unless you are typing.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      const target = event.target;
+      const typing =
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+      if (event.key !== "/" || typing || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      search.current?.focus();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const terms = termsOf(query);
+  // The chip narrows by kind. The search then keeps the best matches first.
+  const found = rank(
+    entries.filter((entry) => filter === "All" || entry.category === filter),
+    query,
   );
+  const clear = () => {
+    setQuery("");
+    setFilter("All");
+  };
+  const chips: { label: Filter; count: number }[] = [
+    { label: "All", count: entries.length },
+    ...categories
+      .map((label) => ({
+        label,
+        count: entries.filter((entry) => entry.category === label).length,
+      }))
+      .filter((chip) => chip.count > 0),
+  ];
 
   return (
     <>
-      {many && (
-        <div className="mb-8">
+      <div className="sticky top-14 z-10 flex flex-wrap items-center justify-between gap-3 border-butterui-border border-b bg-butterui-background/90 py-3 backdrop-blur">
+        <div className="flex flex-wrap gap-2">
+          {chips.map(({ label, count }) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={filter === label}
+              onClick={() => setFilter(label)}
+              className={cn(
+                "min-h-9 rounded-full border px-3.5 text-sm transition-colors",
+                focusRing,
+                filter === label
+                  ? "border-butterui-foreground bg-butterui-foreground text-butterui-background"
+                  : "border-butterui-border text-butterui-muted hover:text-butterui-foreground",
+              )}
+            >
+              {label}{" "}
+              <span className={filter === label ? "opacity-70" : undefined}>
+                {count}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="relative w-full sm:w-64">
+          <SearchIcon
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-butterui-muted"
+          />
           <input
+            ref={search}
             type="search"
             aria-label="Search components"
             placeholder="Search components"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            className="h-11 w-full max-w-sm rounded-xl border border-butterui-muted bg-butterui-surface px-4 outline-none focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2"
+            onKeyDown={(event) => {
+              // Escape clears the text first, then leaves the box.
+              if (event.key !== "Escape") return;
+              if (query) setQuery("");
+              else event.currentTarget.blur();
+            }}
+            className={cn(
+              "h-9 w-full [&::-webkit-search-cancel-button]:hidden rounded-full border border-butterui-border bg-butterui-surface pr-9 pl-9 text-sm outline-none",
+              focusRing,
+            )}
           />
-          <p role="status" className="sr-only">
-            {query && `${found.length} found`}
-          </p>
+          {query ? (
+            <button
+              type="button"
+              aria-label="Clear search"
+              onClick={() => {
+                setQuery("");
+                search.current?.focus();
+              }}
+              className={cn(
+                "absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-butterui-muted after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2 hover:text-butterui-foreground",
+                focusRing,
+              )}
+            >
+              <XIcon aria-hidden="true" className="size-3.5" />
+            </button>
+          ) : (
+            <kbd className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-butterui-border px-1.5 text-butterui-muted text-xs">
+              /
+            </kbd>
+          )}
         </div>
-      )}
-      {found.length === 0 && (
-        <p className="text-butterui-muted">No component has that name.</p>
-      )}
-      {many ? (
-        <div className="grid gap-10">
-          {categories.map((category) => {
-            const group = found.filter((entry) => entry.category === category);
-            if (group.length === 0) return null;
-            return (
-              <section key={category} aria-labelledby={`group-${category}`}>
-                <h2
-                  id={`group-${category}`}
-                  className="mb-3 font-medium text-butterui-muted text-sm"
-                >
-                  {category}
-                </h2>
-                <ul className={grid}>
-                  {group.map((entry) => (
-                    <Tile key={entry.name} heading="h3" {...entry} />
-                  ))}
-                </ul>
-              </section>
-            );
-          })}
+        <p role="status" className="sr-only">
+          {(query || filter !== "All") && `${found.length} found`}
+        </p>
+      </div>
+
+      {found.length === 0 ? (
+        <div className="mt-10 grid justify-items-center gap-3 text-center">
+          <p className="text-butterui-muted">No component matches that.</p>
+          <button
+            type="button"
+            onClick={clear}
+            className={cn(
+              "min-h-9 rounded-full border border-butterui-border px-4 text-sm hover:border-butterui-muted",
+              focusRing,
+            )}
+          >
+            Show all components
+          </button>
         </div>
       ) : (
-        <ul className={grid}>
+        <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(262px,1fr))] gap-3.5">
           {found.map((entry) => (
-            <Tile key={entry.name} heading="h2" {...entry} />
+            <Tile key={entry.name} terms={terms} {...entry} />
           ))}
         </ul>
       )}
-      {/* At the end and quiet, so it is never mistaken for one you can use. */}
-      <p className="mt-10 text-center text-butterui-muted text-sm">
-        Coming next: File dropzone. Drop files and see each one finish.
-      </p>
     </>
   );
 }

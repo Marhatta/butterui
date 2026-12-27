@@ -3,7 +3,6 @@ import { Gallery } from "@/app/components/_components/gallery";
 import { SITE_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { PageShell } from "@/shell/page-shell";
-import { PageTitle } from "@/shell/page-title";
 import site from "@/shell/site.module.css";
 import { Dot } from "@/shell/type";
 
@@ -26,17 +25,16 @@ export const metadata: Metadata = {
 export default function ComponentsPage() {
   return (
     <PageShell>
-      <div className={cn(site.wrap, "py-12")}>
-        <PageTitle
-          title={
-            <>
-              See them work
-              <Dot />
-            </>
-          }
-        >
-          Open a component to see its states and get the code.
-        </PageTitle>
+      <div className={cn(site.wrap, "pb-12")}>
+        <header className="py-8">
+          <h1 className="font-heading text-title">
+            Components
+            <Dot />
+          </h1>
+          <p className="mt-2 text-butterui-muted">
+            Every one is live. Try it right here, then open it for the code.
+          </p>
+        </header>
         <Gallery />
       </div>
     </PageShell>

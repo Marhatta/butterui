@@ -75,7 +75,9 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
         className={cn(
           backgroundStyles,
           "origin-top-left border-transparent bg-transparent",
-          "shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--butterui-foreground)_18%,transparent)]",
+          // The text color on gold is dark in light and dark mode. The normal
+          // text color would glow in dark mode.
+          "shadow-[0_8px_24px_-8px_color-mix(in_oklab,var(--butterui-primary-foreground)_22%,transparent)]",
         )}
       />
       {/* The middle strip: from the end of the start corners to the start of
