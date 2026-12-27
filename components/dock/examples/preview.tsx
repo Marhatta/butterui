@@ -3,22 +3,23 @@
 import {
   CalendarIcon,
   FolderIcon,
-  ImageIcon,
   MailIcon,
   MusicIcon,
-  SettingsIcon,
   Trash2Icon,
 } from "lucide-react";
 import { useState } from "react";
-import { Dock, DockItem, DockSeparator } from "@/components/dock/dock";
+import {
+  Dock,
+  DockBadge,
+  DockItem,
+  DockSeparator,
+} from "@/components/dock/dock";
 
 const APPS = [
   { name: "Files", icon: <FolderIcon /> },
   { name: "Mail", icon: <MailIcon /> },
   { name: "Calendar", icon: <CalendarIcon /> },
-  { name: "Photos", icon: <ImageIcon /> },
   { name: "Music", icon: <MusicIcon /> },
-  { name: "Settings", icon: <SettingsIcon /> },
 ];
 
 /** The live example at the top of the docs page. */
@@ -43,6 +44,14 @@ export default function DockPreview() {
           icon={icon}
           active={open.includes(name)}
           onClick={() => toggle(name)}
+          // Screen readers hear "Mail, 3 unread".
+          badge={
+            name === "Mail" ? (
+              <DockBadge>
+                3<span className="sr-only"> unread</span>
+              </DockBadge>
+            ) : undefined
+          }
         />
       ))}
       <DockSeparator />

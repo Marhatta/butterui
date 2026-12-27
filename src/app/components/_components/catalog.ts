@@ -1,10 +1,9 @@
 import type { ComponentType } from "react";
-import {
-  AutosavePreview,
-  ButtonPreview,
-  DockPreview,
-  TrayPreview,
-} from "./previews";
+// The same live examples as the top of each docs page. One file for both.
+import ButtonPreview from "@/components/async-button/examples/preview";
+import AutosavePreview from "@/components/autosave-field/examples/preview";
+import DockPreview from "@/components/dock/examples/preview";
+import TrayPreview from "@/components/task-tray/examples/preview";
 
 /** The groups, in the order the gallery shows them. */
 export const categories = [
@@ -18,8 +17,12 @@ export type Entry = {
   name: string;
   href: string;
   line: string;
+  /** Other words people may type to find it. Only search reads these. */
+  keywords: string[];
   category: (typeof categories)[number];
   Preview: ComponentType;
+  /** Shrinks a preview that is too big for its tile. 1 if left out. */
+  scale?: number;
 };
 
 /** Every component in the gallery. A new one only needs a line here. */
@@ -27,29 +30,37 @@ export const catalog: Entry[] = [
   {
     name: "Async button",
     href: "/docs/components/async-button",
-    line: "A button that shows the work, then the result.",
+    line: "Shows the work, then the result.",
+    keywords: ["loading", "spinner", "submit", "save", "pending"],
     category: "Buttons",
     Preview: ButtonPreview,
+    scale: 1,
   },
   {
     name: "Autosave field",
     href: "/docs/components/autosave-field",
-    line: "A field that saves when you pause typing.",
+    line: "Saves when you pause typing.",
+    keywords: ["input", "text", "draft", "form", "debounce"],
     category: "Forms",
     Preview: AutosavePreview,
+    scale: 0.8,
   },
   {
     name: "Task tray",
     href: "/docs/components/task-tray",
-    line: "Background work, with progress, pause, cancel and retry.",
+    line: "Progress, pause, cancel and retry.",
+    keywords: ["upload", "download", "progress", "queue", "toast", "jobs"],
     category: "Feedback",
     Preview: TrayPreview,
+    scale: 0.66,
   },
   {
     name: "Dock",
     href: "/docs/components/dock",
-    line: "Icons that grow as the pointer comes near.",
+    line: "Icons that grow near the pointer.",
+    keywords: ["menu", "toolbar", "macos", "launcher", "icons", "magnify"],
     category: "Navigation",
     Preview: DockPreview,
+    scale: 0.8,
   },
 ];
