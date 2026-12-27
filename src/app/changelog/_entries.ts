@@ -14,6 +14,12 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
+    date: "2026-12-17",
+    title: "Dock",
+    body: "A row or column of icons that grow as the pointer comes near, like the macOS dock. It has badges, sits on any screen edge, works with the keyboard, and stays still with reduced motion.",
+    href: "/docs/components/dock",
+  },
+  {
     date: "2026-12-16",
     title: "Task tray",
     body: "A list of background tasks, such as uploads, with progress, pause, cancel and retry. It shrinks to a small pill and can be moved between corners.",

@@ -70,7 +70,7 @@ People set up a project once, as described on the Installation page (`docs/insta
 2. Copy `butter-motion.ts` and `utils.ts` from `components/shared/` into their `lib/` folder.
 3. Paste `components/shared/tokens.css` into their global CSS file.
 
-After that, people copy each component from its docs page. A single-file component is saved as `components/butterui/<name>.tsx`. A component with its own hook is saved as a folder, `components/butterui/<name>/`, with the same files it has here. No barrel (`index.ts`) files.
+After that, people copy each component from its docs page. A single-file component is saved as `components/butterui/<name>.tsx`. A component with more than one file (such as its own hook or parts) is saved as a folder, `components/butterui/<name>/`, with the same files it has here. Each file does one job (see "Code standards" in `CONTRIBUTING.md`). No barrel (`index.ts`) files.
 
 A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/components/butterui/hooks/use-*`) and each component page that uses it shows it, folded, under "Shared hooks". Hooks have no pages of their own, so people don't mistake them for general tools. `pnpm check:fresh` fails if a component imports a file its page does not cover.
 

@@ -1,7 +1,15 @@
 "use client";
 
+import {
+  CalendarIcon,
+  FolderIcon,
+  MailIcon,
+  MusicIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { AsyncButton } from "@/components/async-button/async-button";
 import { AutosaveField } from "@/components/autosave-field/autosave-field";
+import { Dock, DockItem, DockSeparator } from "@/components/dock/dock";
 import { type Task, TaskTray } from "@/components/task-tray/task-tray";
 
 /*
@@ -56,5 +64,18 @@ export function TrayPreview() {
         autoCollapse={false}
       />
     </div>
+  );
+}
+
+export function DockPreview() {
+  return (
+    <Dock aria-label="Apps">
+      <DockItem label="Files" icon={<FolderIcon />} active />
+      <DockItem label="Mail" icon={<MailIcon />} active />
+      <DockItem label="Calendar" icon={<CalendarIcon />} />
+      <DockItem label="Music" icon={<MusicIcon />} />
+      <DockSeparator />
+      <DockItem label="Trash" icon={<Trash2Icon />} />
+    </Dock>
   );
 }

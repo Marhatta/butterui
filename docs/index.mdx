@@ -4,7 +4,12 @@ title: Introduction
 description: Complete React components for real product interfaces. Copy them into your project, and they are yours.
 ---
 
-import { ListChecks, MousePointerClick, TextCursorInput } from "lucide-react";
+import {
+  ListChecks,
+  MousePointerClick,
+  PanelBottom,
+  TextCursorInput,
+} from "lucide-react";
 import { Questions } from "@/mdx/questions";
 
 ButterUI is a collection of React components for real product interfaces. **It is not a set of building blocks.** Keep the inputs, checkboxes and dialogs you already use. ButterUI gives you the larger pieces that sit on top of them.
@@ -20,6 +25,9 @@ ButterUI is a collection of React components for real product interfaces. **It i
   </Card>
   <Card icon={<ListChecks />} title="Task tray" href="/docs/components/task-tray">
     Background tasks with progress, retry and cancel.
+  </Card>
+  <Card icon={<PanelBottom />} title="Dock" href="/docs/components/dock">
+    Icons that grow as the pointer comes near.
   </Card>
 </Cards>
 

@@ -97,11 +97,12 @@ Every file people copy from `components/` should pass code review in someone els
 
 | Area | Rule |
 | --- | --- |
-| Files | One job per file, kebab-case names, named exports. A component file should read in one sitting: about 200 lines is the signal to split. |
+| Files | Single responsibility: one job per file. Each component (such as an item or a separator), hook, helper and settings table gets its own file, named for that job. If you need "and" to say what a file does, split it. Kebab-case names, named exports. A file should read in one sitting: about 200 lines is a sign it does too much. The main file, such as `dock.tsx`, re-exports the other parts, so people import everything from one place. |
 | Scope | Components handle UI and UI states only. The app fetches data, submits forms and decides the status. Don't add a status or prop for something the component can't act on by itself, such as being offline. |
-| Readability | A blank line between each step. Group related props and class names. Keep a component to one or two files. |
+| Readability | A blank line between each step. Group related props and class names. Keep each file small, and split by job, not by size alone. |
 | TypeScript | `strict` and `noUncheckedIndexedAccess`. No `any`, no unexplained `as`, no `@ts-ignore`. |
 | Component API | Native element props pass through, plus `className`. Controlled and uncontrolled both work. Same prop names across components. |
+| Parts | When people need to style a piece inside a component, such as a badge, make that piece its own small component (`DockBadge`) with a normal `className`, and let it be passed in a prop (`badge={<DockBadge className="bg-blue-600">New</DockBadge>}`). A plain value still works and is wrapped for you (`badge={3}`). No `<part>ClassName` props and no CSS variables just for overriding styles. To restyle every instance, people edit their copy of the part's file. |
 | React | Derive values instead of syncing them with effects. Support React 18 and 19: pass `ref` with `forwardRef`, and do not require a React 19 API. `pnpm test` runs the component tests on both, and `pnpm typecheck` checks the components against React 18's types. |
 | State | A discriminated union, never several booleans that can contradict each other. |
 | Async | Show the status the app passes in, block presses while busy, and clean up timers on unmount. |
@@ -111,7 +112,7 @@ Every file people copy from `components/` should pass code review in someone els
 | SSR | No `window` or `document` at module scope. `"use client"` only when needed. Hydration-safe. |
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
 | Motion | Shared springs. Never animate layout, prefer transform and opacity (small paint-only animations such as an SVG ring are fine). Interruptible, reduced motion handled. |
-| Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
+| Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. Hard parts, such as maths, a browser quirk or a non-obvious trick, get a short explanation of what is done and why, in plain everyday words, so any developer can follow it. No formula derivations or long examples. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
 | Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/` (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Get the code. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
 | Dependencies | `motion`, `lucide-react` (icons) and `cn()` by default. Anything else needs a written reason and approval. |
 | Types | No deprecated React types or APIs, such as `FormEvent`. |
