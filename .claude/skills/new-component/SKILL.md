@@ -14,6 +14,8 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
 
 - Check that no other component or docs page uses the name. A name cannot change after release.
 - Read how two or three good libraries build the same thing (React Aria, Primer, Base UI) and try to do better, especially when things fail or are slow.
+- Think as the senior engineer who will paste it and as the person who will use it. List five to eight real use cases, what would annoy people on the hundredth use (phones, keyboard, undo, slow networks, long content), and which features are must have, nice to have or left out. "Is it useful enough?" in the `library-review` skill explains how. Put the short result in your proposal, so the choice is made before any code.
+- Plan for every browser and for phones from the start. Say how each action works by touch, and which newer CSS or browser features need a fallback. "Does it work in every browser and on phones?" in the `library-review` skill has the list. The oldest versions we support are in `CONTRIBUTING.md`.
 - List the files you will create and wait for go. This is the only approval step before the review.
 
 ## Steps
@@ -43,6 +45,8 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
    - `<name>.browser.test.tsx`: axe in light and dark, focus ring, 44px tap area, reduced motion, high contrast. Helpers are in `tests/browser/helpers.ts`. Copy the async-button file as the model.
 
 5. **Docs page.** Follow the `docs-voice` skill, and the section order under "Docs page" in `CONTRIBUTING.md`. Copy the layout of `components/async-button/docs.mdx`. In Get the code, the Manual tab links to Installation for the one-time setup, then lists the packages, the Files (the main file open, helper files folded) and the Shared hooks (folded), each saying where to save it under `components/butterui/`. Customization ends with a Text table: which text is a prop. Icons come from `lucide-react`. The frontmatter holds `title`, `description`, `useWhen` and `avoidWhen` (one sentence each; the page shows them in a box under the title).
+
+6. **Browsers and phones.** Before you hand over, open `/lab/<name>` in Chrome, Safari and Firefox, and at phone size with touch on. Go through "Does it work in every browser and on phones?" in the `library-review` skill and fix what fails. List what you couldn't check, such as a real phone, with short steps to try it.
 
 ## After
 

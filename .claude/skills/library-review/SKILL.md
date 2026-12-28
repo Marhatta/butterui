@@ -1,6 +1,6 @@
 ---
 name: library-review
-description: Review ButterUI components as a principal engineer of a copy-paste library. Use when asked to review a component or a branch, or before opening a pull request. Checks API, accessibility, states, motion and copy-paste safety, and reports without editing. For general bug hunting use /code-review.
+description: Review ButterUI components as a principal engineer of a copy-paste library. Use when asked to review a component or a branch, or before opening a pull request. Checks usefulness, browsers and phones, API, accessibility, states, motion and copy-paste safety, and reports without editing. For general bug hunting use /code-review.
 argument-hint: "[component or path]"
 context: fork
 agent: general-purpose
@@ -27,10 +27,43 @@ Otherwise review everything on this branch:
 1. Read `AGENTS.md`, the code standards in `CONTRIBUTING.md` and `DESIGN.md`. For motion, also read the `butter-motion` skill. These are the rules. Do not invent new ones.
 2. Read each changed file in full, not only the diff. For a component, read its whole folder (code, `docs.mdx`, both test files) and the files it imports from `components/shared/`.
 3. Run `pnpm typecheck`, `pnpm lint` and `pnpm test`. Report what fails. Do not report style the tools already pass.
-4. Go through the checks below.
-5. Try to disprove each finding before you keep it. Read the code again, or run something.
+4. Answer "Is it useful enough?" below. Do this every time, without being asked.
+5. Answer "Does it work in every browser and on phones?" below. Do this every time too.
+6. Go through the checks below.
+7. Try to disprove each finding before you keep it. Read the code again, or run something.
 
 Do not edit, format or commit anything. Keep scratch files outside the repo.
+
+## Is it useful enough?
+
+Correct code is not enough. Think as two people: the senior engineer who pastes this into a real app, and the person who then uses that app every day.
+
+1. **Use cases.** List five to eight real ones, from different kinds of apps. Mark each: fits, needs extra code, or doesn't fit. Try the main ones in code or in the browser. Don't guess.
+2. **Daily use.** What would annoy someone on the hundredth use? Think of phones and touch, the keyboard, slow networks, long content, mistakes and undo, and people seeing it for the first time.
+3. **Next to the best.** What do people already expect from the best-known products that do this? What is missing here?
+4. **Missing features.** Sort each into one group, and say who needs it and the smallest API for it:
+   - **Must have:** a main use case fails without it. Three or four at most.
+   - **Nice to have:** better, but people manage without it.
+   - **Leave out:** the app's job, or too rare. Say why, so nobody asks again.
+5. **Answer.** Would you use this in your own app instead of writing it yourself? Say yes, not yet or no, with the reason in one sentence.
+
+A small component is still the goal. Prefer better behavior with no new prop over a new prop. These are suggestions for the maintainer to choose from. Don't build them during the review.
+
+## Does it work in every browser and on phones?
+
+A component that works only in Chrome on a laptop is not finished. The oldest versions we support are in `CONTRIBUTING.md`.
+
+1. **Browsers.** Open `/lab/<name>` in Chrome, Safari and Firefox, and do the main task in each, with the mouse and with the keyboard. If you can't use the real browser, use Playwright's `webkit` and `firefox`, and say so. They are close to Safari and Firefox, not the same.
+2. **Newer features.** List each CSS feature and browser API that an older supported version may not have. Look it up on MDN or caniuse, don't rely on memory. Each one needs a fallback, and the main task must still work without it.
+3. **Phones.** Test at 320px and 390px wide, with touch turned on:
+   - Everything can be done by tapping. Nothing needs hover, a right click or a key that phones don't have, such as Tab or Escape.
+   - Targets are at least 44px, and nothing makes the page scroll sideways.
+   - A drag doesn't stop the page from scrolling.
+   - Text in a field is at least 16px on phones. Below that, Safari on iPhone zooms the page in when people tap the field.
+   - The on-screen keyboard doesn't cover what people need, and it stays open when it should.
+4. **A real phone.** A small browser window can't show the on-screen keyboard, the iPhone zoom or how touch scrolling feels. If you didn't use a real phone, list it under "Not checked", with two or three short steps for the maintainer to try.
+
+Something that doesn't work at all in a supported browser or on a phone is a blocker.
 
 ## Checks
 
@@ -72,6 +105,15 @@ Verdict: Ready | Fix blockers first
 Reviewed: <files>
 Checks run: typecheck <result>, lint <result>, tests <result>
 
+Useful enough? Yes | Not yet | No: <one sentence>
+| Use case | Fits? | What is missing |
+Browsers and phones:
+| Chrome | Safari | Firefox | Phone |
+| works / problem / not checked, and how you checked | ... |
+Must have: <feature, who needs it, smallest API>
+Nice to have: <feature>
+Leave out: <feature, why>
+
 **Should fix** · path/to/file.tsx:58
 <what is wrong>
 Why it matters: <what happens to a user or a developer>
@@ -82,7 +124,7 @@ Not checked: <what needs a browser, a screen reader or a device>
 
 - Every finding has a file and a line.
 - Report only what you can support. Say "not run" when you only read the code.
-- No praise, no summary of what the code does. If there are no findings, say so.
+- No praise, no summary of what the code does. If there are no findings, say so. The usefulness part is always there, even with no findings.
 - A matter of taste is a nit or nothing.
 
 This review judges the code. To prove a component is finished, use `done-check`.
