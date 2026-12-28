@@ -14,6 +14,12 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
+    date: "2026-12-27",
+    title: "Ghost field",
+    body: "A text field that offers the next words in faint text after the caret. Tab adds them, Escape hides them. It works on one line or many.",
+    href: "/docs/components/ghost-field",
+  },
+  {
     date: "2026-12-17",
     title: "Dock",
     body: "A row or column of icons that grow as the pointer comes near, like the macOS dock. It has badges, sits on any screen edge, works with the keyboard, and stays still with reduced motion.",

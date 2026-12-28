@@ -24,7 +24,9 @@ const names = () =>
 test("shows every component, with a count on each filter", () => {
   render(<Gallery />);
   expect(screen.getAllByRole("link")).toHaveLength(catalog.length);
-  expect(screen.getByRole("button", { name: "All 4" })).toBeDefined();
+  expect(
+    screen.getByRole("button", { name: `All ${catalog.length}` }),
+  ).toBeDefined();
   expect(screen.getByRole("button", { name: "Buttons 1" })).toBeDefined();
 });
 

@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import ButtonPreview from "@/components/async-button/examples/preview";
 import AutosavePreview from "@/components/autosave-field/examples/preview";
 import DockPreview from "@/components/dock/examples/preview";
+import GhostPreview from "@/components/ghost-field/examples/preview";
 import TrayPreview from "@/components/task-tray/examples/preview";
 
 /** The groups, in the order the gallery shows them. */
@@ -61,6 +62,22 @@ export const catalog: Entry[] = [
     keywords: ["menu", "toolbar", "macos", "launcher", "icons", "magnify"],
     category: "Navigation",
     Preview: DockPreview,
+    scale: 0.8,
+  },
+  {
+    name: "Ghost field",
+    href: "/docs/components/ghost-field",
+    line: "Suggests the next words as you type.",
+    keywords: [
+      "autocomplete",
+      "completion",
+      "suggestion",
+      "input",
+      "textarea",
+      "ai",
+    ],
+    category: "Forms",
+    Preview: GhostPreview,
     scale: 0.8,
   },
 ];
