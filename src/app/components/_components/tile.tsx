@@ -27,7 +27,9 @@ export function Tile({
   const near = useInView(ref, { margin: "200px" });
 
   return (
-    <li className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-butterui-border bg-butterui-surface transition-colors hover:border-butterui-muted">
+    // `isolate` keeps the preview's `z-10` inside the card. Without it, previews
+    // would scroll over the filter bar.
+    <li className="group relative isolate flex min-w-0 flex-col overflow-hidden rounded-2xl border border-butterui-border bg-butterui-surface transition-colors hover:border-butterui-muted">
       <div>
         {/* The same dotted stage as the docs. */}
         <fieldset

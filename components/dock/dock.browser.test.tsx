@@ -334,6 +334,39 @@ test("sliding to another item and lifting presses that one", async () => {
   expect(pressed).toEqual(["Music"]);
 });
 
+test("a dock that is scaled down still finds the item under the finger", async () => {
+  const pressed: string[] = [];
+  render(
+    <div style={{ transform: "scale(0.5)", transformOrigin: "0 0" }}>
+      <Dock aria-label="Apps">
+        <DockItem label="Mail" badge={3} icon={<MailIcon />} />
+        {["Music", "Photos", "Trash"].map((name) => (
+          <DockItem
+            key={name}
+            label={name}
+            icon={<MusicIcon />}
+            onClick={() => pressed.push(name)}
+          />
+        ))}
+      </Dock>
+    </div>,
+  );
+  const trash = page.getByRole("button", { name: "Trash" }).element();
+  const [x, y] = middleOf(trash);
+
+  finger("down", x, y);
+  finger("up", x, y);
+
+  expect(pressed).toEqual(["Trash"]);
+});
+
+test("a slide can start at any angle, without scrolling the page", async () => {
+  await renderPressable();
+  const dock = page.getByRole("toolbar").element();
+
+  expect(getComputedStyle(dock).touchAction).toBe("pinch-zoom");
+});
+
 test("sliding off the dock before lifting presses nothing", async () => {
   const { pressed } = await renderPressable();
   const normal = width(mail.element());
@@ -347,7 +380,7 @@ test("sliding off the dock before lifting presses nothing", async () => {
   expect(pressed).toEqual([]);
 });
 
-test("when the page starts to scroll, nothing is pressed", async () => {
+test("when the browser takes the finger away, nothing is pressed", async () => {
   const { pressed } = await renderPressable();
   const normal = width(mail.element());
   const [x, y] = middleOf(mail.element());
