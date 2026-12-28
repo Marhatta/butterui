@@ -20,6 +20,12 @@ export const entries: Entry[] = [
     href: "/docs/components/dock",
   },
   {
+    date: "2026-12-28",
+    title: "Follow tail",
+    body: "A scroll area for logs, chats and AI answers. It stays at the newest content, pauses when people scroll up, and shows how much is new. It can mark where people left off, say when there was an error, and let them read a long answer from its start.",
+    href: "/docs/components/follow-tail",
+  },
+  {
     date: "2026-12-27",
     title: "Ghost field",
     body: "A text field that offers the next words in faint text after the caret. Tab adds them, Escape hides them. It works on one line or many.",
