@@ -78,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <RootProvider theme={{ defaultTheme: "light", enableSystem: false }}>
           {children}
         </RootProvider>
+        <div aria-hidden className="butterui-grain" />
         {/* Vercel Analytics: counts page views. No cookies, no personal data. */}
         <Analytics />
       </body>
