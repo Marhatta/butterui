@@ -30,13 +30,15 @@ End with the fails and not-checked items as a short list of what to do next.
 5. **Targets and focus.** Interactive targets at least 44px. Focus ring visible in both themes. The browser test covers both; quote it.
 6. **Reduced motion.** Fast tests and the browser test cover it. Also run through every transition with the OS setting on and screenshot one. Nothing essential lost.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
-8. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
-9. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
-10. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
-11. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
-12. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
-13. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation.
-14. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
+8. **Browsers and phones.** The "Does it work in every browser and on phones?" part of the `library-review` skill was answered for this version. One result each for Chrome, Safari, Firefox and a phone, with how it was checked. Playwright's `webkit` counts as Safari and a phone-sized window counts as a phone only if you say so.
+9. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
+10. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
+11. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
+12. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
+13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
+14. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation.
+15. **Useful enough.** The "Is it useful enough?" part of the `library-review` skill was answered for this version. Quote the answer. Every must-have feature is built, or the maintainer chose to leave it out.
+16. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
 
 ## Rules
 

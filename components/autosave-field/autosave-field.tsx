@@ -224,6 +224,8 @@ function StatusText({
 
 const fieldStyles = cn(
   "block w-full rounded-(--butterui-radius) px-3 text-sm",
+  // Safari on iPhone zooms in on a field whose text is smaller than 16px.
+  "pointer-coarse:text-base",
   "border border-butterui-muted/50 bg-butterui-surface text-butterui-foreground",
   "placeholder:text-butterui-muted",
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",

@@ -4,7 +4,6 @@ import {
   DocsPage,
   DocsTitle,
   MarkdownCopyButton,
-  ViewOptionsPopover,
 } from "fumadocs-ui/layouts/notebook/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
@@ -12,6 +11,9 @@ import { notFound } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { source } from "@/lib/source";
 import { getMDXComponents } from "@/mdx/mdx";
+import { GITHUB_URL } from "@/shell/links-data";
+import { GitHubLink } from "../_open-menu/github-link";
+import { OpenMenu } from "../_open-menu/open-menu";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -43,17 +45,20 @@ export default async function Page({ params }: Props) {
   const { title, description, useWhen, avoidWhen } = page.data;
   // The same page as Markdown, for AI tools. See src/lib/llms.ts.
   const markdownUrl = `${page.url}.md`;
+  // A component page opens its folder, with the code. A guide opens its own file.
+  const isComponent = page.url.startsWith("/docs/components/");
+  const githubUrl = isComponent
+    ? `${GITHUB_URL}/tree/main/components/${page.slugs[1]}`
+    : `${GITHUB_URL}/blob/main/docs/${page.path}`;
 
   // Component pages are long, so "On this page" lists only their main parts.
-  const contents = page.url.startsWith("/docs/components/")
-    ? toc.filter((item) => item.depth <= 2)
-    : toc;
+  const contents = isComponent ? toc.filter((item) => item.depth <= 2) : toc;
 
   return (
     <DocsPage
       toc={contents}
       breadcrumb={{
-        enabled: page.url.startsWith("/docs/components/"),
+        enabled: isComponent,
         includePage: true,
         includeSeparator: true,
       }}
@@ -64,7 +69,8 @@ export default async function Page({ params }: Props) {
         <DocsTitle>{title}</DocsTitle>
         <div className="flex items-center gap-2">
           <MarkdownCopyButton markdownUrl={markdownUrl} />
-          <ViewOptionsPopover markdownUrl={markdownUrl} />
+          <GitHubLink href={githubUrl} />
+          <OpenMenu markdownUrl={markdownUrl} />
         </div>
       </div>
       <DocsDescription className="mb-0">{description}</DocsDescription>
