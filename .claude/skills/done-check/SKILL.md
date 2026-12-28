@@ -31,14 +31,16 @@ End with the fails and not-checked items as a short list of what to do next.
 6. **Reduced motion.** Fast tests and the browser test cover it. Also run through every transition with the OS setting on and screenshot one. Nothing essential lost.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
 8. **Browsers and phones.** The "Does it work in every browser and on phones?" part of the `library-review` skill was answered for this version. One result each for Chrome, Safari, Firefox and a phone, with how it was checked. Playwright's `webkit` counts as Safari and a phone-sized window counts as a phone only if you say so.
-9. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
-10. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
-11. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
-12. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
-13. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
-14. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation.
-15. **Useful enough.** The "Is it useful enough?" part of the `library-review` skill was answered for this version. Quote the answer. Every must-have feature is built, or the maintainer chose to leave it out.
-16. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
+9. **Motion on touch.** With touch turned on, tap, hold and slide on every control. Say what moves for each, and what replaces each hover effect. "Nothing moves" is a fail, unless the docs page says why.
+10. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
+11. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
+12. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
+13. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
+14. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
+15. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation.
+16. **Useful enough.** The "Is it useful enough?" part of the `library-review` skill was answered for this version. Quote the answer. Every must-have feature is built, or the maintainer chose to leave it out.
+17. **Looked at and used.** The "Did you look at it and use it?" part of the `library-review` skill was done for this version, and its must-haves are built.
+18. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
 
 ## Rules
 

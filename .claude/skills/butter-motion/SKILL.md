@@ -32,6 +32,25 @@ Multiply durations or distances by `MOTION_INTENSITY` where it makes sense, so t
 6. **Exit animations need `AnimatePresence`** with stable keys. Never key on array index for lists that reorder.
 7. **Budget:** 60 fps on a 2020 mid-range phone. Test with 4x CPU throttling in DevTools. If drag can't hold it, fall back to snapping.
 
+## Phones and touch
+
+Many people will only ever see a component on a phone. "It doesn't move on touch" is not a design. Before you write code, fill in this table and put it in the proposal:
+
+| With a mouse | On a phone | With a keyboard |
+| --- | --- | --- |
+| What moves, and what starts it | What moves instead, and which touch starts it | The same for focus |
+
+1. **Every press answers the finger.** Anything people can tap reacts the moment they touch it, before they let go. Usually it shrinks a little (`scale: 0.96`). A finger covers a small target, so growing or lifting it can be easier to see.
+2. **Hover needs a partner.** Tailwind's `hover:` does nothing on a touch screen, and neither does code that checks for `pointerType === "mouse"`. For each hover effect, choose what replaces it: press, hold, slide a finger, or always show it. Words that only show on hover, such as an icon's name, are the worst case: phone users never see them.
+3. **Use what touch is good at.** Ask if a slide, a swipe or a drag would feel natural here. The thing follows the finger exactly, and the spring starts when the finger lifts. Every gesture also has a plain tap that does the same.
+4. **Don't fight scrolling.** Set `touch-action` so the page still scrolls in the other direction. If a press turns into a scroll, undo the press effect and don't fire the click. Handle `pointercancel` like letting go.
+5. **Nothing stays stuck.** After the finger lifts, the effect goes back to rest. Tap once and look.
+6. **No motion is a choice you explain.** If something stays still on touch on purpose, say why on the docs page, and still give it rule 1.
+
+The iPhone only shows CSS `:active` when the page listens for touches. React apps normally do, but check press effects on a real iPhone.
+
+Touch in Playwright doesn't turn `:active` on, so a test can't see a CSS press effect that way. Turn the state on in DevTools (Force element state) to check how it looks, then tap it on a real phone. Effects that use pointer events, such as Motion's `whileTap` or the dock's slide, can be tested with touch.
+
 ## Reduced motion
 
 It's a first-class mode, not a fallback to tack on at the end.
@@ -43,4 +62,4 @@ It's a first-class mode, not a fallback to tack on at the end.
 
 ## Review checklist
 
-When reviewing motion code, check in this order: hardcoded spring numbers, animated layout properties, a reversal mid-animation (click, then click again at 50%), input blocked during animation, reduced motion on, 4x throttle.
+When reviewing motion code, check in this order: hardcoded spring numbers, animated layout properties, a reversal mid-animation (click, then click again at 50%), input blocked during animation, what happens on touch (press, hold, slide, let go), reduced motion on, 4x throttle.
