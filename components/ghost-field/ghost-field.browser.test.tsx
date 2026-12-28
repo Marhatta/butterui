@@ -8,18 +8,25 @@ const field = page.getByLabelText("Note");
 const ghost = () =>
   document.querySelector("[data-ghost-text]") as HTMLElement | null;
 
-/** Where the same text really ends, measured with a plain field-like box. */
+/** Where the same text really ends, measured with a plain copy of it. */
 function textEnd(element: HTMLElement, text: string) {
   const style = getComputedStyle(element);
-  const canvas = document.createElement("canvas").getContext("2d");
-  if (!canvas) throw new Error("No canvas");
-  canvas.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  canvas.letterSpacing = style.letterSpacing;
+  // Not a canvas: it spaces some letters differently from text on the page.
+  const copy = document.createElement("span");
+  copy.textContent = text;
+  copy.style.font = style.font;
+  copy.style.letterSpacing = style.letterSpacing;
+  copy.style.position = "absolute";
+  copy.style.whiteSpace = "pre";
+  document.body.append(copy);
+  const { width } = copy.getBoundingClientRect();
+  copy.remove();
+
   return (
     element.getBoundingClientRect().left +
     Number.parseFloat(style.borderLeftWidth) +
     Number.parseFloat(style.paddingLeft) +
-    canvas.measureText(text).width -
+    width -
     element.scrollLeft
   );
 }
