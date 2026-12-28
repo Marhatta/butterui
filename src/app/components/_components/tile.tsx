@@ -9,8 +9,8 @@ import type { Entry } from "./catalog";
 import { highlight } from "./search";
 
 /**
- * One component, live. You can use it right on the tile. Only the name is a
- * link, so the preview never fights with a click on the card.
+ * One component, live. A click anywhere opens its page, except on the controls
+ * in the preview, which work right on the tile.
  */
 export function Tile({
   name,
@@ -27,7 +27,7 @@ export function Tile({
   const near = useInView(ref, { margin: "200px" });
 
   return (
-    <li className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-butterui-border bg-butterui-surface transition-colors hover:border-butterui-muted">
+    <li className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-butterui-border bg-butterui-surface transition-colors hover:border-butterui-muted">
       <div>
         {/* The same dotted stage as the docs. */}
         <fieldset
@@ -35,10 +35,27 @@ export function Tile({
           aria-label={`${name} live preview`}
           className="m-0 h-44 min-w-0 overflow-hidden border-butterui-border border-b bg-[color-mix(in_oklab,var(--butterui-border)_38%,var(--butterui-background))] bg-[radial-gradient(var(--butterui-border)_1px,transparent_1px)] bg-size-[18px_18px] p-0"
         >
-          {/* A fieldset cannot center its content, so a plain box does it. */}
-          <div className="grid h-full place-items-center p-3">
+          {/*
+            A fieldset cannot center its content, so a plain box does it. The
+            single row and column keep a preview that is bigger than the box
+            centered.
+          */}
+          <div
+            className={cn(
+              "grid h-full grid-cols-1 grid-rows-1 place-items-center p-3",
+              // Clicks go through the preview to the link below, but not on
+              // controls. The dock follows the pointer between its icons too.
+              "pointer-events-none relative z-10",
+              "[&_:is(a,button,input,textarea,select,label,[role=toolbar])]:pointer-events-auto",
+            )}
+          >
             {near && (
-              <div style={scale ? { scale } : undefined}>
+              <div
+                // Extra width that the scale takes away again, so the preview
+                // has the room it has in the docs.
+                style={scale ? { scale, width: `${100 / scale}%` } : undefined}
+                className={scale ? "grid justify-items-center" : undefined}
+              >
                 <Preview />
               </div>
             )}
@@ -47,9 +64,10 @@ export function Tile({
       </div>
       <div className="px-4 py-3">
         <h2 className="font-semibold">
+          {/* `after:` stretches the link over the whole card. */}
           <Link
             href={href}
-            className="-m-1 flex items-center gap-2 rounded-md p-1 outline-none focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2"
+            className="-m-1 flex items-center gap-2 rounded-md p-1 outline-none after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2"
           >
             {/* The name gives way to the tag, so they never overlap. */}
             <span className="min-w-0 flex-1 truncate">

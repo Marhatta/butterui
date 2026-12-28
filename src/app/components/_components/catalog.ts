@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import ButtonPreview from "@/components/async-button/examples/preview";
 import AutosavePreview from "@/components/autosave-field/examples/preview";
 import DockPreview from "@/components/dock/examples/preview";
+import FollowTailPreview from "@/components/follow-tail/examples/preview";
 import GhostPreview from "@/components/ghost-field/examples/preview";
 import TrayPreview from "@/components/task-tray/examples/preview";
 
@@ -79,5 +80,14 @@ export const catalog: Entry[] = [
     category: "Forms",
     Preview: GhostPreview,
     scale: 0.8,
+  },
+  {
+    name: "Follow tail",
+    href: "/docs/components/follow-tail",
+    line: "Stays at the newest content.",
+    keywords: ["scroll", "log", "chat", "stream", "ai", "live", "feed"],
+    category: "Feedback",
+    Preview: FollowTailPreview,
+    scale: 0.45,
   },
 ];
