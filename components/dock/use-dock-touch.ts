@@ -5,12 +5,13 @@ import {
   type TouchEvent,
   useRef,
 } from "react";
+import { pointerIn } from "./dock-magnify";
 
 /** How far past an item's edge a finger still counts as on it, in pixels. */
 const GAP = 6;
 
 /** How far a finger can move off the dock before it lets go, in pixels. */
-const AWAY = 48;
+const AWAY = 64;
 
 type Actions = {
   /** Grows the items near `at`, in pixels from the dock's start edge. */
@@ -50,11 +51,10 @@ export function useDockTouch(
 
   function follow(event: PointerEvent<HTMLElement>) {
     if (!dock.current) return;
-    const box = dock.current.getBoundingClientRect();
-    const x = event.clientX - box.left;
-    const y = event.clientY - box.top;
+    const { x, y } = pointerIn(dock.current, event);
+    const { offsetWidth: width, offsetHeight: height } = dock.current;
     const isAway =
-      x < -AWAY || x > box.width + AWAY || y < -AWAY || y > box.height + AWAY;
+      x < -AWAY || x > width + AWAY || y < -AWAY || y > height + AWAY;
     if (isAway) {
       hold(null);
       rest();

@@ -45,6 +45,25 @@ export const AT_REST: DockPositions = {
 };
 
 /**
+ * Where the pointer is, in pixels from the dock's top left corner.
+ *
+ * `clientX` counts from the window's edge, so we subtract where the dock
+ * starts. The icons are measured at their normal size, so if the app scales the
+ * dock down, such as in a small preview, we undo that too.
+ */
+export function pointerIn(
+  dock: HTMLElement,
+  pointer: { clientX: number; clientY: number },
+) {
+  const box = dock.getBoundingClientRect();
+  const scale = box.width / dock.offsetWidth || 1;
+  return {
+    x: (pointer.clientX - box.left) / scale,
+    y: (pointer.clientY - box.top) / scale,
+  };
+}
+
+/**
  * Works out how big each icon is and how far it slides, for one mouse spot.
  *
  * `mousePosition` is where the mouse is, in pixels from the dock's left edge

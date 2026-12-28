@@ -378,7 +378,7 @@ Disabled items are skipped. Items with `aria-disabled` can still get focus.
 - Tap an item to press it, like any button.
 - Touch and hold to see its name. Slide along the dock to see the others, and lift on the one you want.
 - To press nothing, slide away from the dock before you lift.
-- A swipe across the dock still scrolls the page: up or down on a row, sideways on a column.
+- A swipe that starts on the dock doesn't scroll the page, so a slide can start at any angle. Zooming with two fingers still works.
 - Holding a link doesn't open the phone's own link menu, because a hold shows the name here.
 
 ### Screen readers
@@ -463,7 +463,7 @@ Icons grow away from the screen edge, past the side of the dock. If a parent has
 </Accordion>
 <Accordion title="The dock is wider than the screen, and I want to swipe it sideways">
 
-A sideways swipe picks an item, so it doesn't scroll a dock that sits in a scroll area. Pass `className="touch-auto"` to the dock to get scrolling back. Taps and holding still work.
+A finger on the dock picks an item, so it doesn't scroll a dock that sits in a scroll area. Pass `className="touch-auto"` to the dock to get scrolling back. Taps and holding still work.
 
 </Accordion>
 <Accordion title="I use Next.js links">

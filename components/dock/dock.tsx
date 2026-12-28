@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { DockBackground } from "./dock-background";
 import { DockContext } from "./dock-context";
-import { AT_REST, dockPositions } from "./dock-magnify";
+import { AT_REST, dockPositions, pointerIn } from "./dock-magnify";
 import { setRef } from "./dock-ref";
 import { type DockSide, isVertical, SIDES } from "./dock-sides";
 import { useDockQuiet } from "./use-dock-quiet";
@@ -104,11 +104,8 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
     onPointerMove?.(event);
     touch.onPointerMove(event);
     if (event.pointerType !== "mouse") return;
-    // The maths measures icons from the dock's start edge, so the pointer must
-    // be measured from there too. `clientX` counts from the window's edge, so
-    // we subtract where the dock starts.
-    const box = event.currentTarget.getBoundingClientRect();
-    growAt(vertical ? event.clientY - box.top : event.clientX - box.left);
+    const { x, y } = pointerIn(event.currentTarget, event);
+    growAt(vertical ? y : x);
   }
 
   function handleFocus(event: FocusEvent<HTMLDivElement>) {
@@ -151,7 +148,7 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
           onPointerDown?.(event);
           touch.onPointerDown(event);
         }}
-        // The page started to scroll, so the finger isn't choosing an item.
+        // The browser took the finger, such as for a zoom, so it isn't choosing an item.
         onPointerCancel={(event) => {
           onPointerCancel?.(event);
           touch.letGo();
@@ -177,6 +174,9 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
         className={cn(
           // Keep `relative`: the maths measures items from the dock's edge.
           "group/dock relative inline-flex gap-2 p-2",
+          // A slide that starts at a slant would otherwise scroll the page, and
+          // the browser takes the finger away from the dock. Zooming still works.
+          "touch-pinch-zoom",
           // A finger that rests on an item shouldn't select text or open a link
           // preview.
           "select-none [-webkit-touch-callout:none]",
