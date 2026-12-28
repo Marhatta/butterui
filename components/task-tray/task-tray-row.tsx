@@ -130,7 +130,7 @@ export const TaskTrayRow = memo(function TaskTrayRow({
             // The invisible `after` box makes the tap area 44px tall.
             className={cn(
               "relative block max-w-full text-start font-medium text-sm hover:underline after:absolute after:-inset-y-3 after:inset-x-0",
-              focusStyles,
+              buttonStyles,
             )}
           >
             <span className="block truncate">{task.name}</span>
@@ -255,16 +255,25 @@ function IconButton({
   );
 }
 
+/**
+ * Every button shrinks a little while it's pressed. Phones have no hover, so
+ * this is how people feel that a tap worked. With reduced motion it dims.
+ */
+export const pressStyles =
+  "transition-[scale] duration-150 active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:active:opacity-70";
+
 // Tailwind 4 gives buttons the default arrow cursor, so every button here sets the hand.
-const focusStyles =
-  "cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2";
+const buttonStyles = cn(
+  pressStyles,
+  "cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
+);
 
 /** For short word buttons, such as Retry and Clear finished. */
 export const textButtonStyles = cn(
   // The invisible `after` box makes the tap area 44px tall.
   "relative px-2 font-medium text-xs underline underline-offset-2",
   "after:absolute after:-inset-y-3.5 after:inset-x-0",
-  focusStyles,
+  buttonStyles,
 );
 
 const iconButtonStyles = cn(
@@ -273,5 +282,7 @@ const iconButtonStyles = cn(
   "after:absolute after:-inset-2",
   // With a mouse, the buttons appear when the row is hovered or focused. Touch screens always show them.
   "[@media(hover:hover)]:opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
-  focusStyles,
+  buttonStyles,
+  // Small icons need a bigger change to be seen around a finger.
+  "active:scale-90 active:bg-butterui-raised active:text-butterui-foreground",
 );

@@ -148,8 +148,10 @@ const buttonStyles = cn(
   "[--deep:color-mix(in_oklab,var(--butterui-primary),black_45%)]",
   "bg-[linear-gradient(175deg,color-mix(in_oklab,white_16%,transparent),transparent)]",
   "shadow-(--shadow) [--shadow:inset_0_1px_0_color-mix(in_oklab,white_32%,transparent),0_0_0_1px_color-mix(in_oklab,var(--deep)_28%,transparent),0_1px_3px_color-mix(in_oklab,var(--deep)_18%,transparent),0_4px_12px_-4px_color-mix(in_oklab,var(--deep)_30%,transparent)]",
-  // Hover adds light on top, so it works with any fill color.
+  // Hover adds light on top, so it works with any fill color. Phones have no
+  // hover, so a press adds it too.
   "enabled:not-aria-disabled:hover:bg-[linear-gradient(175deg,color-mix(in_oklab,white_28%,transparent),color-mix(in_oklab,white_10%,transparent))]",
+  "enabled:not-aria-disabled:active:bg-[linear-gradient(175deg,color-mix(in_oklab,white_28%,transparent),color-mix(in_oklab,white_10%,transparent))]",
   "enabled:not-aria-disabled:active:[--shadow:inset_0_1px_0_color-mix(in_oklab,white_18%,transparent),0_0_0_1px_color-mix(in_oklab,var(--deep)_32%,transparent),0_1px_2px_color-mix(in_oklab,var(--deep)_20%,transparent)]",
   // Error is flat and quiet, so it reads as a message.
   "data-[status=error]:bg-[color-mix(in_oklab,var(--butterui-danger)_9%,var(--butterui-surface))]",

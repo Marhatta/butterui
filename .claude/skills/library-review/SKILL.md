@@ -29,8 +29,9 @@ Otherwise review everything on this branch:
 3. Run `pnpm typecheck`, `pnpm lint` and `pnpm test`. Report what fails. Do not report style the tools already pass.
 4. Answer "Is it useful enough?" below. Do this every time, without being asked.
 5. Answer "Does it work in every browser and on phones?" below. Do this every time too.
-6. Go through the checks below.
-7. Try to disprove each finding before you keep it. Read the code again, or run something.
+6. Do "Did you look at it and use it?" below. Do this every time too.
+7. Go through the checks below.
+8. Try to disprove each finding before you keep it. Read the code again, or run something.
 
 Do not edit, format or commit anything. Keep scratch files outside the repo.
 
@@ -58,12 +59,35 @@ A component that works only in Chrome on a laptop is not finished. The oldest ve
 3. **Phones.** Test at 320px and 390px wide, with touch turned on:
    - Everything can be done by tapping. Nothing needs hover, a right click or a key that phones don't have, such as Tab or Escape.
    - Targets are at least 44px, and nothing makes the page scroll sideways.
+   - It feels alive. Every control reacts while a finger is on it, and each hover effect has something in its place on touch. Go through "Phones and touch" in the `butter-motion` skill. Put the desktop and phone versions side by side: if the phone one just sits there, that's a finding.
+   - Nothing that only shows on hover is missing on touch, such as an icon's name.
    - A drag doesn't stop the page from scrolling.
    - Text in a field is at least 16px on phones. Below that, Safari on iPhone zooms the page in when people tap the field.
    - The on-screen keyboard doesn't cover what people need, and it stays open when it should.
 4. **A real phone.** A small browser window can't show the on-screen keyboard, the iPhone zoom or how touch scrolling feels. If you didn't use a real phone, list it under "Not checked", with two or three short steps for the maintainer to try.
 
 Something that doesn't work at all in a supported browser or on a phone is a blocker.
+
+## Did you look at it and use it?
+
+Passing tests don't show how it looks or feels. Do this every time, before anyone says "ready".
+
+1. **Open everything.** Every example on the docs page, every state on the lab page, and the tile on `/components`. Take screenshots in light, dark and at phone size, and look at each one.
+2. **Look for:**
+   - The pointer cursor on everything people can press.
+   - ButterUI's own colors in every example, unless the example is about changing them.
+   - Scrollbars that are thin and don't cut into rounded corners.
+   - Hover, press and focus on every control. Tab through it: each stop is a real control with a visible ring.
+   - Text that wraps, overlaps or gets cut off.
+3. **Use it like a real person.** Do the whole task in each example: read, scroll, send, come back later. Write down anything that annoys you.
+4. **Ask what would make it nicer.** Name three or four real people who would use it, such as someone reading a chat on a phone. For each one, answer:
+   - What are they trying to do, and what slows them down or annoys them here?
+   - What would make them say "oh, nice"? Think of feedback, fewer steps and small touches, not only missing options.
+   - What do the best apps they already use do here?
+
+   Give at least three ideas. For each, say who it helps, what they would see, and whether it needs a new prop. Put the best one first. "Nothing to add" needs a reason for each person.
+5. **Build the must-haves.** When building a component, build the must-haves from "Is it useful enough?" before saying it's ready. A new prop or a bigger change still needs the maintainer's go. In a review, list them.
+6. **Report** what you looked at, what you fixed, the ideas from step 4, what you left out and why, and what you couldn't check.
 
 ## Checks
 
@@ -73,7 +97,7 @@ Something that doesn't work at all in a supported browser or on a phone is a blo
 | Customising and control | Can the app drive the state from outside? Do native props, `ref`, `className` and events pass through? Do the component's own props override the user's by accident? Can text and icons be changed? |
 | States and edge cases | Every status on the docs page. Double press, fast status changes, unmount mid-task, long labels, empty children, inside a form, two on one page, right-to-left. |
 | Accessibility | Native element, keyboard, visible focus, focus not lost, accessible name in every state, each change announced once, 44px targets, contrast in light and dark. |
-| Motion | Shared springs, transform and opacity only, can reverse halfway, reduced motion, nothing animating while hidden. |
+| Motion | Shared springs, transform and opacity only, can reverse halfway, reacts to touch and not only to hover, reduced motion, nothing animating while hidden. |
 | Styling and tokens | `--butterui-*` only, works when the user changes just the tokens, `cn()` lets their classes win, no layout shift between states. |
 | Copy-paste safety | Stands alone when pasted. No imports from `src/` or other components. Every dependency and token it needs is listed. No assumption about the user's global CSS. |
 | React and SSR | React 18 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
@@ -113,6 +137,8 @@ Browsers and phones:
 Must have: <feature, who needs it, smallest API>
 Nice to have: <feature>
 Leave out: <feature, why>
+Looked at: <examples and states, in light, dark and phone size>
+Nicer: <idea, who it helps, what they would see, new prop or not>, best first
 
 **Should fix** · path/to/file.tsx:58
 <what is wrong>

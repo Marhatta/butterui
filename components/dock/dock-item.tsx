@@ -20,7 +20,7 @@ import { useDockPart } from "./use-dock-part";
 type MotionNames = "onAnimationStart" | "onDrag" | "onDragStart" | "onDragEnd";
 
 type DockItemOwnProps = {
-  /** The item's name. It shows beside the item on hover and focus, and screen readers read it. */
+  /** The item's name. It shows beside the item on hover, on focus and under a finger, and screen readers read it. */
   label: string;
   /** Any icon, such as one from lucide-react. */
   icon: ReactNode;
@@ -145,6 +145,8 @@ const itemStyles = cn(
   "[&_svg:not([class*='size-'])]:size-5",
   "shadow-[inset_0_1px_0_color-mix(in_oklab,white_12%,transparent),0_0_0_1px_var(--butterui-border)]",
   "hover:bg-[color-mix(in_oklab,var(--butterui-foreground)_8%,var(--butterui-raised))]",
+  // Under a finger. It works with any color, and shows with Reduce Motion too.
+  "group-data-held/item:brightness-90",
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
   "disabled:cursor-not-allowed disabled:opacity-50",
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
@@ -158,9 +160,10 @@ const labelStyles = cn(
   // `before` box bridges the gap between the icon and the label.
   "group-hover/item:pointer-events-auto before:absolute before:-inset-2.5",
   "rounded-(--butterui-radius) bg-butterui-foreground px-2 py-1 font-medium text-butterui-background text-xs",
-  // Shows on hover and on keyboard focus. Escape hides it.
+  // Shows on hover, under a finger and on keyboard focus. Escape hides it.
   "opacity-0 transition-opacity duration-150 motion-reduce:transition-none",
-  "group-hover/item:opacity-100 group-has-[:focus-visible]/item:opacity-100",
+  "group-hover/item:opacity-100 group-data-held/item:opacity-100",
+  "group-has-[:focus-visible]/item:opacity-100",
   "group-data-[quiet]/dock:opacity-0",
   "forced-colors:border",
 );

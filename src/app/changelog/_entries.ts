@@ -14,6 +14,12 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
+    date: "2026-12-29",
+    title: "Better on phones",
+    body: "Slide a finger along the dock: icons grow under it and show their names, and lifting opens the one you're on. Buttons in the task tray, async button, autosave field and ghost field now react the moment you touch them. To update, copy the files again. The dock has a new one, use-dock-touch.ts.",
+    href: "/docs/components/dock",
+  },
+  {
     date: "2026-12-28",
     title: "Follow tail",
     body: "A scroll area for logs, chats and AI answers. It stays at the newest content, pauses when people scroll up, and shows how much is new. It can mark where people left off, say when there was an error, and let them read a long answer from its start.",
