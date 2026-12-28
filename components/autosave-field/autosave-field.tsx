@@ -238,4 +238,6 @@ const retryStyles = cn(
   "relative cursor-pointer font-medium text-butterui-danger underline underline-offset-2",
   "after:absolute after:-inset-x-2 after:-inset-y-3.5",
   "rounded-sm focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2",
+  // Shrinks while it's pressed, so a tap on a phone gets an answer too.
+  "transition-[scale] duration-150 active:scale-96 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:active:opacity-70",
 );

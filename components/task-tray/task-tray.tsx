@@ -19,6 +19,7 @@ import { useControllableState } from "@/components/butterui/hooks/use-controllab
 import { cn } from "@/lib/utils";
 import { TaskTrayList } from "./task-tray-list";
 import { TaskTrayRing } from "./task-tray-ring";
+import { pressStyles } from "./task-tray-row";
 import { summarize } from "./task-tray-summary";
 import { useAutoCollapse } from "./use-auto-collapse";
 import { useAutoDismiss } from "./use-auto-dismiss";
@@ -546,11 +547,16 @@ const floatStyles =
   "fixed z-50 m-4 mb-[max(1rem,env(safe-area-inset-bottom))] w-[min(22rem,calc(100vw-2rem))]";
 
 const headerIconStyles = cn(
+  pressStyles,
+  "active:scale-90 active:text-butterui-foreground",
   "me-2 grid size-11 shrink-0 cursor-pointer place-items-center rounded-md text-butterui-muted hover:text-butterui-foreground",
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:-outline-offset-2",
 );
 
 const headerStyles = cn(
+  pressStyles,
+  // The header is wide, so a small change is enough.
+  "active:scale-98",
   "flex cursor-pointer items-center gap-3 py-2",
   "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:-outline-offset-2",
 );

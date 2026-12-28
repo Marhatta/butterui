@@ -62,9 +62,9 @@ export function GhostText({
           onClick={onTap}
           // Keeps focus in the field, so the on-screen keyboard stays open.
           onMouseDown={(event) => event.preventDefault()}
-          // Taps count on touch screens only.
+          // Taps count on touch screens only. The words dim under the finger.
           className={cn(
-            "pointer-coarse:pointer-events-auto",
+            "active:opacity-50 pointer-coarse:pointer-events-auto",
             !multiline && "flex min-w-0 items-center",
           )}
         >

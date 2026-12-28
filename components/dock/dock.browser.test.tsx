@@ -63,24 +63,6 @@ test("the item under the mouse grows, and shrinks back when it leaves", async ()
   await expect.poll(() => width(mail.element())).toBeCloseTo(normal, 0);
 });
 
-test("a finger doesn't make items grow", async () => {
-  render(apps);
-  const normal = width(mail.element());
-  const box = mail.element().getBoundingClientRect();
-
-  mail.element().dispatchEvent(
-    new PointerEvent("pointermove", {
-      bubbles: true,
-      pointerType: "touch",
-      clientX: box.left + box.width / 2,
-      clientY: box.top + box.height / 2,
-    }),
-  );
-  await new Promise((resolve) => setTimeout(resolve, 300));
-
-  expect(width(mail.element())).toBeCloseTo(normal, 1);
-});
-
 test("Tab still reaches the dock when the first item is hidden with CSS", async () => {
   render(
     <div className="p-24">
@@ -274,3 +256,118 @@ for (const [side, edge] of [
     expect(item.element().getBoundingClientRect()[edge]).toBeCloseTo(before, 0);
   });
 }
+
+/** Sends what the browser sends for one finger. */
+function finger(type: "down" | "move" | "up" | "cancel", x: number, y: number) {
+  const target = mail.element();
+  const point = { clientX: x, clientY: y };
+  const options = { bubbles: true, cancelable: true };
+  target.dispatchEvent(
+    new PointerEvent(`pointer${type}`, {
+      ...options,
+      ...point,
+      pointerType: "touch",
+      isPrimary: true,
+    }),
+  );
+  if (type === "up") target.dispatchEvent(new TouchEvent("touchend", options));
+}
+
+function middleOf(element: Element) {
+  const box = element.getBoundingClientRect();
+  return [box.left + box.width / 2, box.top + box.height / 2] as const;
+}
+
+/** Mail and Music, and which of them were pressed. */
+async function renderPressable() {
+  const pressed: string[] = [];
+  render(
+    <div className="p-24">
+      <Dock aria-label="Apps">
+        <DockItem
+          label="Mail"
+          badge={3}
+          icon={<MailIcon />}
+          onClick={() => pressed.push("Mail")}
+        />
+        <DockItem
+          label="Music"
+          icon={<MusicIcon />}
+          onClick={() => pressed.push("Music")}
+        />
+      </Dock>
+      <p className="mt-24">Elsewhere</p>
+    </div>,
+  );
+  // The mouse may still be where the last test left it, over an item.
+  await userEvent.hover(page.getByText("Elsewhere"));
+  const music = page.getByRole("button", { name: "Music" }).element();
+  return { pressed, music };
+}
+
+test("an item under a finger grows and shows its name, then goes back", async () => {
+  const { pressed } = await renderPressable();
+  const normal = width(mail.element());
+  const [x, y] = middleOf(mail.element());
+
+  finger("down", x, y);
+  await expect.poll(() => width(mail.element())).toBeGreaterThan(normal * 1.2);
+  await expect.poll(() => opacity(label())).toBe("1");
+  expect(pressed).toEqual([]);
+
+  finger("up", x, y);
+  await expect.poll(() => width(mail.element())).toBeCloseTo(normal, 0);
+  await expect.poll(() => opacity(label())).toBe("0");
+  expect(pressed).toEqual(["Mail"]);
+});
+
+test("sliding to another item and lifting presses that one", async () => {
+  const { pressed, music } = await renderPressable();
+  const normal = width(music);
+  const [x, y] = middleOf(music);
+
+  finger("down", ...middleOf(mail.element()));
+  finger("move", x, y);
+  await expect.poll(() => width(music)).toBeGreaterThan(normal * 1.2);
+  finger("up", x, y);
+
+  expect(pressed).toEqual(["Music"]);
+});
+
+test("sliding off the dock before lifting presses nothing", async () => {
+  const { pressed } = await renderPressable();
+  const normal = width(mail.element());
+  const [x, y] = middleOf(mail.element());
+
+  finger("down", x, y);
+  finger("move", x, y - 100);
+  finger("up", x, y - 100);
+
+  await expect.poll(() => width(mail.element())).toBeCloseTo(normal, 0);
+  expect(pressed).toEqual([]);
+});
+
+test("when the page starts to scroll, nothing is pressed", async () => {
+  const { pressed } = await renderPressable();
+  const normal = width(mail.element());
+  const [x, y] = middleOf(mail.element());
+
+  finger("down", x, y);
+  finger("cancel", x, y);
+  finger("up", x, y);
+
+  await expect.poll(() => width(mail.element())).toBeCloseTo(normal, 0);
+  expect(pressed).toEqual([]);
+});
+
+test("with Reduce Motion, a finger still shows the name", async () => {
+  reducedMotion.on = true;
+  await setMedia({ reducedMotion: "reduce" });
+  await renderPressable();
+  const normal = width(mail.element());
+
+  finger("down", ...middleOf(mail.element()));
+
+  await expect.poll(() => opacity(label())).toBe("1");
+  expect(width(mail.element())).toBe(normal);
+});

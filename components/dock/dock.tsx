@@ -15,6 +15,7 @@ import { AT_REST, dockPositions } from "./dock-magnify";
 import { setRef } from "./dock-ref";
 import { type DockSide, isVertical, SIDES } from "./dock-sides";
 import { useDockQuiet } from "./use-dock-quiet";
+import { useDockTouch } from "./use-dock-touch";
 import { useRovingFocus } from "./use-roving-focus";
 
 // Everything the dock offers is imported from this file.
@@ -26,7 +27,7 @@ export type { DockSide } from "./dock-sides";
 export type DockProps = ComponentPropsWithoutRef<"div"> & {
   /** The edge of the screen the dock sits on. Items grow away from it. "left" and "right" make a column. They are screen edges, so they don't flip on right-to-left pages. */
   side?: DockSide;
-  /** The size of the item under the pointer. 1.3 is 30% bigger, 1 turns growing off. */
+  /** The size of the item under the pointer or finger. 1.3 is 30% bigger, 1 turns growing off. */
   magnify?: number;
   /** How far from the pointer, in pixels, items still grow. */
   reach?: number;
@@ -40,7 +41,7 @@ type DockName =
   | { "aria-label": string; "aria-labelledby"?: string }
   | { "aria-label"?: string; "aria-labelledby": string };
 
-/** A row or column of icons that grow as the pointer comes near, like the macOS dock. */
+/** A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock. */
 // `forwardRef` is needed for React 18, where `ref` is not a normal prop.
 export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
   {
@@ -50,8 +51,13 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
     className,
     children,
     onPointerEnter,
+    onPointerDown,
     onPointerMove,
     onPointerLeave,
+    onPointerCancel,
+    onTouchEnd,
+    onContextMenu,
+    onDragStart,
     onFocus,
     onBlur,
     onKeyDown,
@@ -87,9 +93,16 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
     return true;
   }
 
+  /** Back to normal size, unless an item has keyboard focus. */
+  function rest() {
+    if (!growAtFocus()) positions.set(AT_REST);
+  }
+
+  const touch = useDockTouch(dock, vertical, { growAt, rest });
+
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     onPointerMove?.(event);
-    // Touch has no pointer to follow, so items stay at their normal size.
+    touch.onPointerMove(event);
     if (event.pointerType !== "mouse") return;
     // The maths measures icons from the dock's start edge, so the pointer must
     // be measured from there too. `clientX` counts from the window's edge, so
@@ -132,7 +145,28 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
         onPointerMove={handlePointerMove}
         onPointerLeave={(event) => {
           onPointerLeave?.(event);
-          if (!growAtFocus()) positions.set(AT_REST);
+          rest();
+        }}
+        onPointerDown={(event) => {
+          onPointerDown?.(event);
+          touch.onPointerDown(event);
+        }}
+        // The page started to scroll, so the finger isn't choosing an item.
+        onPointerCancel={(event) => {
+          onPointerCancel?.(event);
+          touch.letGo();
+        }}
+        onTouchEnd={(event) => {
+          onTouchEnd?.(event);
+          touch.onTouchEnd(event);
+        }}
+        onContextMenu={(event) => {
+          onContextMenu?.(event);
+          touch.keepHold(event);
+        }}
+        onDragStart={(event) => {
+          onDragStart?.(event);
+          touch.keepHold(event);
         }}
         onFocus={handleFocus}
         onBlur={handleBlur}
@@ -143,6 +177,9 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
         className={cn(
           // Keep `relative`: the maths measures items from the dock's edge.
           "group/dock relative inline-flex gap-2 p-2",
+          // A finger that rests on an item shouldn't select text or open a link
+          // preview.
+          "select-none [-webkit-touch-callout:none]",
           SIDES[side].dock,
           className,
         )}

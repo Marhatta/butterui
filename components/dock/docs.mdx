@@ -1,7 +1,7 @@
 ---
 icon: PanelBottom
 title: Dock
-description: A row or column of icons that grow as the pointer comes near, like the macOS dock.
+description: A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.
 useWhen: You have a few main places or actions, each with a clear icon, such as apps, call controls or a site menu.
 avoidWhen: Items need words to be understood (use a normal menu or tabs), or there are more than about ten of them.
 ---
@@ -22,7 +22,7 @@ import DockAdminSidebar from "./examples/admin-sidebar";
   <DockPreview />
 </ComponentPreview>
 
-Move the pointer along the dock. The icon under it grows, its neighbours grow a little less, and the rest slide aside to make room. Each icon shows its name beside it, and a short bar marks the ones that are open. It can sit on any edge of the screen, and icons can carry a badge, such as a count of unread messages.
+Move the pointer along the dock. The icon under it grows, its neighbours grow a little less, and the rest slide aside to make room. On a phone, slide a finger along it and lift on the one you want. Each icon shows its name beside it, and a short bar marks the ones that are open. It can sit on any edge of the screen, and icons can carry a badge, such as a count of unread messages.
 
 Each item is a button, or a link when you give it `href`. Your app decides what a press does.
 
@@ -71,6 +71,7 @@ If Installation is done, you already have these.
         <File name="dock-ref.ts" />
         <File name="use-dock-part.ts" />
         <File name="use-dock-quiet.ts" />
+        <File name="use-dock-touch.ts" />
         <File name="use-roving-focus.ts" />
       </Folder>
     </Folder>
@@ -154,6 +155,13 @@ Save this next to it, as `components/butterui/dock/use-dock-quiet.ts`. It hides 
 <ComponentSource path="components/dock/use-dock-quiet.ts" />
 
 </Accordion>
+<Accordion title="use-dock-touch.ts">
+
+Save this next to it, as `components/butterui/dock/use-dock-touch.ts`. It lets people slide a finger along the dock.
+
+<ComponentSource path="components/dock/use-dock-touch.ts" />
+
+</Accordion>
 <Accordion title="use-roving-focus.ts">
 
 Save this next to it, as `components/butterui/dock/use-roving-focus.ts`. It adds arrow key support.
@@ -228,7 +236,7 @@ A number or text, like Messages below, gets the default red badge. To style a ba
 
 ### Magnify and reach
 
-`magnify` sets how big the item under the pointer gets, and `reach` sets how far away, in pixels, items still grow. The defaults, 1.3 and 100, give a gentle grow that suits a dock of 44px icons. Use less, such as 1.15, for controls people press often, and `magnify={1}` to turn growing off.
+`magnify` sets how big the item under the pointer or finger gets, and `reach` sets how far away, in pixels, items still grow. The defaults, 1.3 and 100, give a gentle grow that suits a dock of 44px icons. Use less, such as 1.15, for controls people press often, and `magnify={1}` to turn growing off.
 
 <ComponentPreview path="components/dock/examples/magnify.tsx" className="min-h-96">
   <DockMagnify />
@@ -295,7 +303,7 @@ Accepts every `<div>` prop, including `ref` and `className`.
       default: '"bottom"',
     },
     magnify: {
-      description: "The size of the item under the pointer. 1 turns growing off.",
+      description: "The size of the item under the pointer or finger. 1 turns growing off.",
       type: "number",
       default: "1.3",
     },
@@ -314,7 +322,7 @@ Accepts every `<button>` prop, or every `<a>` prop when you pass `href`, includi
 <TypeTable
   type={{
     label: {
-      description: "The item's name. It shows beside the item on hover and focus, and screen readers read it.",
+      description: "The item's name. It shows beside the item on hover, on focus and under a finger, and screen readers read it.",
       type: "string",
       required: true,
     },
@@ -365,6 +373,14 @@ The dock follows the [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/
 
 Disabled items are skipped. Items with `aria-disabled` can still get focus.
 
+### Touch
+
+- Tap an item to press it, like any button.
+- Touch and hold to see its name. Slide along the dock to see the others, and lift on the one you want.
+- To press nothing, slide away from the dock before you lift.
+- A swipe across the dock still scrolls the page: up or down on a row, sideways on a column.
+- Holding a link doesn't open the phone's own link menu, because a hold shows the name here.
+
 ### Screen readers
 
 - The dock is read as a toolbar with your `aria-label`.
@@ -389,13 +405,14 @@ Disabled items are skipped. Items with `aria-disabled` can still get focus.
 | What            | Motion                                                    | Reduced motion |
 | --------------- | --------------------------------------------------------- | -------------- |
 | Pointer nearby  | Items grow with `scale`. The others slide with `translate`, along the dock. | None.          |
+| Finger on it    | Items grow and slide the same way, and follow the finger. The one under it gets a little darker. | It gets darker, with no movement. |
 | Keyboard focus  | The focused item grows the same way.                      | None.          |
 | Name label      | Fades in, and moves out with the far edge of the icon.    | Shows at once. |
 
 </Accordion>
 </Accordions>
 
-Only `transform` and `opacity` animate. The page layout never changes, so the dock stays smooth on slow phones. Every move uses a spring, so it can turn back halfway. On touch screens items don't grow, because there is no pointer to follow.
+Only `transform` and `opacity` animate. The page layout never changes, so the dock stays smooth on slow phones. Every move uses a spring, so it can turn back halfway.
 
 ## Customization
 
@@ -436,12 +453,17 @@ The dock has no fixed words of its own.
 <Accordions type="single">
 <Accordion title="Icons don't grow">
 
-Growing is off on touch screens and when Reduce Motion is on in the system settings. Check that `magnify` is more than 1.
+Growing is off when Reduce Motion is on in the system settings. Check that `magnify` is more than 1.
 
 </Accordion>
 <Accordion title="Grown icons are cut off">
 
 Icons grow away from the screen edge, past the side of the dock. If a parent has `overflow: hidden`, it cuts them off. Leave some room on the side away from the screen edge.
+
+</Accordion>
+<Accordion title="The dock is wider than the screen, and I want to swipe it sideways">
+
+A sideways swipe picks an item, so it doesn't scroll a dock that sits in a scroll area. Pass `className="touch-auto"` to the dock to get scrolling back. Taps and holding still work.
 
 </Accordion>
 <Accordion title="I use Next.js links">
