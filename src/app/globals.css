@@ -96,14 +96,14 @@ html:has(#nd-notebook-layout) body {
   line-height: 1.7;
 }
 
-#nd-page .prose h2:not(.not-prose) {
+#nd-page .prose h2:not(.not-prose, .not-prose *) {
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-top: 3rem;
 }
 
-#nd-page .prose h3:not(.not-prose) {
+#nd-page .prose h3:not(.not-prose, .not-prose *) {
   font-size: 1.125rem;
   font-weight: 600;
 }

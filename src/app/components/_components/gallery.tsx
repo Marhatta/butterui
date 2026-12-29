@@ -18,6 +18,18 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const search = useRef<HTMLInputElement>(null);
 
+  // `/components#forms` opens with that filter on. The docs link to these.
+  useEffect(() => {
+    function readHash() {
+      const hash = window.location.hash.slice(1);
+      const match = categories.find((name) => name.toLowerCase() === hash);
+      setFilter(match ?? "All");
+    }
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+
   // Press "/" anywhere to jump to the search box, unless you are typing.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -34,6 +46,13 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // Keeps the address the same as the filter, so a reload or a shared link fits.
+  function choose(next: Filter) {
+    setFilter(next);
+    const hash = next === "All" ? "" : `#${next.toLowerCase()}`;
+    window.history.replaceState(null, "", window.location.pathname + hash);
+  }
+
   const terms = termsOf(query);
   // The chip narrows by kind. The search then keeps the best matches first.
   const found = rank(
@@ -42,7 +61,7 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
   );
   const clear = () => {
     setQuery("");
-    setFilter("All");
+    choose("All");
   };
   const chips: { label: Filter; count: number }[] = [
     { label: "All", count: entries.length },
@@ -63,7 +82,7 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
               key={label}
               type="button"
               aria-pressed={filter === label}
-              onClick={() => setFilter(label)}
+              onClick={() => choose(label)}
               className={cn(
                 "min-h-9 rounded-full border px-3.5 text-sm transition-colors",
                 focusRing,

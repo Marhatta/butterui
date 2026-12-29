@@ -28,6 +28,7 @@ src                        the website, never copied
 │   ├── components         /components; _components has the cards, catalog.ts lists them
 │   ├── changelog          /changelog and its feed; _entries.ts holds the entries
 │   ├── docs               the docs pages; _mdx has the preview, code and file boxes
+│   ├── preview            examples on a page of their own, for the docs' phone frame
 │   ├── lab                every state of every component, in development only
 │   └── llms               the docs as Markdown for AI tools
 ├── shell                  shared by every page: navigation, footer, headings, links

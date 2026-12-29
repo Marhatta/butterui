@@ -30,8 +30,9 @@ Otherwise review everything on this branch:
 4. Answer "Is it useful enough?" below. Do this every time, without being asked.
 5. Answer "Does it work in every browser and on phones?" below. Do this every time too.
 6. Do "Did you look at it and use it?" below. Do this every time too.
-7. Go through the checks below.
-8. Try to disprove each finding before you keep it. Read the code again, or run something.
+7. Answer "Would a package do this better?" below. Do this every time too.
+8. Go through the checks below.
+9. Try to disprove each finding before you keep it. Read the code again, or run something.
 
 Do not edit, format or commit anything. Keep scratch files outside the repo.
 
@@ -63,6 +64,7 @@ A component that works only in Chrome on a laptop is not finished. The oldest ve
    - Nothing that only shows on hover is missing on touch, such as an icon's name.
    - A drag doesn't stop the page from scrolling.
    - Text in a field is at least 16px on phones. Below that, Safari on iPhone zooms the page in when people tap the field.
+   - If it changes shape on a phone, its docs page has the Desktop / Phone switch, and "Phone" shows the phone version. If it looks the same or is only narrower, there is no switch.
    - The on-screen keyboard doesn't cover what people need, and it stays open when it should.
 4. **A real phone.** A small browser window can't show the on-screen keyboard, the iPhone zoom or how touch scrolling feels. If you didn't use a real phone, list it under "Not checked", with two or three short steps for the maintainer to try.
 
@@ -89,6 +91,28 @@ Passing tests don't show how it looks or feels. Do this every time, before anyon
 5. **Build the must-haves.** When building a component, build the must-haves from "Is it useful enough?" before saying it's ready. A new prop or a bigger change still needs the maintainer's go. In a review, list them.
 6. **Report** what you looked at, what you fixed, the ideas from step 4, what you left out and why, and what you couldn't check.
 
+## Would a package do this better?
+
+We want people to install as little as possible. That doesn't mean we build everything ourselves: a hard part we get wrong is copied into every app.
+
+1. **List the hard parts** we wrote by hand, such as a drag, focus handling, positioning or a date picker.
+2. **For each one, find the first that works:**
+   1. The browser. Look up support on MDN, and compare it with our oldest browsers in `CONTRIBUTING.md`.
+   2. The packages people already install: `motion`, `lucide-react`, `clsx` and `tailwind-merge`.
+   3. Our own code, if it's small and we can test it fully.
+   4. A new package, if the problem is hard and easy to get wrong, or if our own code keeps having bugs.
+3. **If a new package makes sense, tell the maintainer,** even if nobody asked. Say:
+   - what it would replace, and what gets better for users
+   - its size zipped, measured, and what else it installs
+   - when it was last released, and if someone still looks after it
+   - if it works with React 18 and 19 and our oldest browsers
+   - what we lose by adding it, and what we'd do without it
+
+   Name one package, not a list. The maintainer decides. Don't install it in the repo during the review.
+4. **If none makes sense,** say so in one line, with the reason.
+
+Also say when our code, or a package we have, can go because the browser now does the job.
+
 ## Checks
 
 | Area | Ask |
@@ -101,7 +125,7 @@ Passing tests don't show how it looks or feels. Do this every time, before anyon
 | Styling and tokens | `--butterui-*` only, works when the user changes just the tokens, `cn()` lets their classes win, no layout shift between states. |
 | Copy-paste safety | Stands alone when pasted. No imports from `src/` or other components. Every dependency and token it needs is listed. No assumption about the user's global CSS. |
 | React and SSR | React 18 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
-| Dependencies and size | Nothing new without approval. No heavy import for a small job. |
+| Dependencies and size | Nothing new without approval. No heavy import for a small job. No hand-made code for something the browser or an installed package already does well. |
 | Security | No `dangerouslySetInnerHTML`, no unchecked URLs or HTML from props, no secrets, no network calls. |
 | Tests | Do they fail if the behaviour breaks? Which behaviour on the docs page has no test? Is there a `.test.tsx` for behaviour and a `.browser.test.tsx` for what jsdom cannot see (axe, focus, tap area, reduced motion)? Is a shared hook's timing tested once, in the hook's own test? |
 | Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. Every hard part (maths, a browser quirk, a non-obvious trick) has a short, plain explanation another developer can follow; a missing one, or one full of jargon or derivations, is a finding. The docs page matches the code. |
@@ -139,6 +163,8 @@ Nice to have: <feature>
 Leave out: <feature, why>
 Looked at: <examples and states, in light, dark and phone size>
 Nicer: <idea, who it helps, what they would see, new prop or not>, best first
+Packages: <none needed, and why> | <package, what it replaces, size, state, what we lose>
+Can go: <our code the browser or an installed package can replace>
 
 **Should fix** · path/to/file.tsx:58
 <what is wrong>
@@ -150,7 +176,10 @@ Not checked: <what needs a browser, a screen reader or a device>
 
 - Every finding has a file and a line.
 - Report only what you can support. Say "not run" when you only read the code.
-- No praise, no summary of what the code does. If there are no findings, say so. The usefulness part is always there, even with no findings.
+- No praise, no summary of what the code does. If there are no findings, say so.
+- **The message to the maintainer must have the end-user part, not only the bugs.** Always say: would you use it and why, must have, nice to have and nicer ideas (best first), and what to leave out. Say which ones you'd build. A review without this part isn't finished, even with no findings or with many.
+- **It must also have the package answer:** the package you'd add and why, or that none is needed.
+- Press every control in the main example and ask if its job is clear there. If two controls seem to do the same, that's a finding.
 - A matter of taste is a nit or nothing.
 
 This review judges the code. To prove a component is finished, use `done-check`.
