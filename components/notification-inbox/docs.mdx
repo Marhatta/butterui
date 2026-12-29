@@ -1,0 +1,790 @@
+---
+icon: Bell
+title: Notification inbox
+description: A bell with an unread count, and a panel where people read, filter and clear their notifications.
+useWhen: People need to see what happened while they were away, such as comments, orders, failed jobs or invites.
+avoidWhen: The message is about something people just did (use a toast), or they must act on it before going on (use a dialog).
+---
+
+import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentSource } from "@/mdx/component-source";
+import NotificationPreview from "./examples/preview";
+import NotificationActions from "./examples/actions";
+import NotificationBadges from "./examples/badge";
+import NotificationCodeReview from "./examples/code-review";
+import NotificationWithFooter from "./examples/footer";
+import NotificationLoadOlder from "./examples/load-older";
+import NotificationShopOrders from "./examples/shop-orders";
+import NotificationSocial from "./examples/social";
+import NotificationSound from "./examples/sound";
+import NotificationStatuses from "./examples/statuses";
+
+<ComponentPreview path="components/notification-inbox/examples/preview.tsx" phone phoneNote="You can also swipe a row away. Open this page on your phone to try it.">
+  <NotificationPreview />
+</ComponentPreview>
+
+Send one and the bell swings. Press a row to open it, which also marks it as read. "Mark as read" is for the ones people don't need to open. Remove a row or mark them all as read, with Undo if you didn't mean it. On a phone the panel is a sheet, and a swipe removes a row.
+
+The component shows the list. Your app loads it, saves changes and brings in new ones.
+
+## Get the code
+
+Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+
+```txt
+Add the ButterUI notification inbox to my project. Follow https://butterui.dev/docs/components/notification-inbox.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+
+<Callout title="First ButterUI component?">
+  Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+</Callout>
+
+<Steps>
+<Step>
+
+### Packages
+
+```npm
+npm install motion lucide-react clsx tailwind-merge
+```
+
+If Installation is done, you already have these.
+
+</Step>
+<Step>
+
+### Files
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <Folder name="notification-inbox" defaultOpen>
+        <File name="notification-inbox.tsx" />
+        <File name="notification-bell.tsx" />
+        <File name="notification-badge.tsx" />
+        <File name="notification-panel.tsx" />
+        <File name="notification-content.tsx" />
+        <File name="notification-header.tsx" />
+        <File name="notification-filter.tsx" />
+        <File name="notification-list.tsx" />
+        <File name="notification-row.tsx" />
+        <File name="notification-row-controls.tsx" />
+        <File name="notification-swipe.tsx" />
+        <File name="notification-action.tsx" />
+        <File name="notification-arrived.tsx" />
+        <File name="notification-undo.tsx" />
+        <File name="notification-load-more.tsx" />
+        <File name="notification-error.tsx" />
+        <File name="notification-message.tsx" />
+        <File name="notification-skeleton.tsx" />
+        <File name="notification-dates.ts" />
+        <File name="notification-focus.ts" />
+        <File name="notification-styles.ts" />
+        <File name="notification-types.ts" />
+        <File name="use-bell-swing.ts" />
+        <File name="use-arrived-rows.ts" />
+        <File name="use-inbox-undo.ts" />
+        <File name="use-keep-focus.ts" />
+        <File name="use-modal-dialog.ts" />
+        <File name="use-now.ts" />
+        <File name="use-panel-place.ts" />
+        <File name="use-sheet-drag.ts" />
+        <File name="use-sheet-scroll-lock.ts" />
+      </Folder>
+      <Folder name="hooks">
+        <File name="use-controllable-state.ts" />
+      </Folder>
+    </Folder>
+  </Folder>
+</Files>
+
+Save this as `components/butterui/notification-inbox/notification-inbox.tsx`.
+
+<ComponentSource path="components/notification-inbox/notification-inbox.tsx" />
+
+These files sit next to it. Open each one to copy it.
+
+<Accordions type="multiple">
+<Accordion title="notification-bell.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-bell.tsx`. It's the button, with the count on its corner.
+
+<ComponentSource path="components/notification-inbox/notification-bell.tsx" />
+
+</Accordion>
+<Accordion title="notification-badge.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-badge.tsx`. It's the count. Change its look for every bell here.
+
+<ComponentSource path="components/notification-inbox/notification-badge.tsx" />
+
+</Accordion>
+<Accordion title="notification-panel.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-panel.tsx`. It's the window around the list: next to the bell, or a sheet on a phone.
+
+<ComponentSource path="components/notification-inbox/notification-panel.tsx" />
+
+</Accordion>
+<Accordion title="notification-content.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-content.tsx`. It holds what's inside the panel, and remembers the filter.
+
+<ComponentSource path="components/notification-inbox/notification-content.tsx" />
+
+</Accordion>
+<Accordion title="notification-header.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-header.tsx`. It's the title and "Mark all as read".
+
+<ComponentSource path="components/notification-inbox/notification-header.tsx" />
+
+</Accordion>
+<Accordion title="notification-filter.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-filter.tsx`. It's the All and Unread buttons.
+
+<ComponentSource path="components/notification-inbox/notification-filter.tsx" />
+
+</Accordion>
+<Accordion title="notification-list.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-list.tsx`. It shows the rows under Today and Earlier.
+
+<ComponentSource path="components/notification-inbox/notification-list.tsx" />
+
+</Accordion>
+<Accordion title="notification-row.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-row.tsx`. It's one notification.
+
+<ComponentSource path="components/notification-inbox/notification-row.tsx" />
+
+</Accordion>
+<Accordion title="notification-row-controls.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-row-controls.tsx`. It's the "Mark as read" and "Remove" buttons on a row.
+
+<ComponentSource path="components/notification-inbox/notification-row-controls.tsx" />
+
+</Accordion>
+<Accordion title="notification-swipe.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-swipe.tsx`. It lets people swipe a row away on a touch screen.
+
+<ComponentSource path="components/notification-inbox/notification-swipe.tsx" />
+
+</Accordion>
+<Accordion title="notification-action.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-action.tsx`. It's a button inside a row, such as Accept.
+
+<ComponentSource path="components/notification-inbox/notification-action.tsx" />
+
+</Accordion>
+<Accordion title="notification-arrived.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-arrived.tsx`. It's the "2 new" button above the list.
+
+<ComponentSource path="components/notification-inbox/notification-arrived.tsx" />
+
+</Accordion>
+<Accordion title="notification-undo.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-undo.tsx`. It's the bar with Undo.
+
+<ComponentSource path="components/notification-inbox/notification-undo.tsx" />
+
+</Accordion>
+<Accordion title="notification-load-more.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-load-more.tsx`. It's the "Load older" button.
+
+<ComponentSource path="components/notification-inbox/notification-load-more.tsx" />
+
+</Accordion>
+<Accordion title="notification-error.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-error.tsx`. It shows when loading failed. Change its words here.
+
+<ComponentSource path="components/notification-inbox/notification-error.tsx" />
+
+</Accordion>
+<Accordion title="notification-message.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-message.tsx`. It's the icon and text that the empty and error messages share.
+
+<ComponentSource path="components/notification-inbox/notification-message.tsx" />
+
+</Accordion>
+<Accordion title="notification-skeleton.tsx">
+
+Save this as `components/butterui/notification-inbox/notification-skeleton.tsx`. It's the grey rows that show while the list loads.
+
+<ComponentSource path="components/notification-inbox/notification-skeleton.tsx" />
+
+</Accordion>
+<Accordion title="notification-dates.ts">
+
+Save this as `components/butterui/notification-inbox/notification-dates.ts`. It writes the short times and sorts rows into Today and Earlier.
+
+<ComponentSource path="components/notification-inbox/notification-dates.ts" />
+
+</Accordion>
+<Accordion title="notification-focus.ts">
+
+Save this as `components/butterui/notification-inbox/notification-focus.ts`. It moves keyboard focus: between rows with Up and Down, and when a row or button goes away.
+
+<ComponentSource path="components/notification-inbox/notification-focus.ts" />
+
+</Accordion>
+<Accordion title="notification-styles.ts">
+
+Save this as `components/butterui/notification-inbox/notification-styles.ts`. It holds the press and focus styles the buttons share.
+
+<ComponentSource path="components/notification-inbox/notification-styles.ts" />
+
+</Accordion>
+<Accordion title="notification-types.ts">
+
+Save this as `components/butterui/notification-inbox/notification-types.ts`. It holds the types.
+
+<ComponentSource path="components/notification-inbox/notification-types.ts" />
+
+</Accordion>
+<Accordion title="use-bell-swing.ts">
+
+Save this as `components/butterui/notification-inbox/use-bell-swing.ts`. It swings the bell when something new arrives.
+
+<ComponentSource path="components/notification-inbox/use-bell-swing.ts" />
+
+</Accordion>
+<Accordion title="use-arrived-rows.ts">
+
+Save this as `components/butterui/notification-inbox/use-arrived-rows.ts`. It keeps rows in the same spot when new ones arrive above them.
+
+<ComponentSource path="components/notification-inbox/use-arrived-rows.ts" />
+
+</Accordion>
+<Accordion title="use-inbox-undo.ts">
+
+Save this as `components/butterui/notification-inbox/use-inbox-undo.ts`. It remembers the last change for a few seconds. Change how long here.
+
+<ComponentSource path="components/notification-inbox/use-inbox-undo.ts" />
+
+</Accordion>
+<Accordion title="use-keep-focus.ts">
+
+Save this as `components/butterui/notification-inbox/use-keep-focus.ts`. It finds a new place for focus when the button that had it goes away.
+
+<ComponentSource path="components/notification-inbox/use-keep-focus.ts" />
+
+</Accordion>
+<Accordion title="use-modal-dialog.ts">
+
+Save this as `components/butterui/notification-inbox/use-modal-dialog.ts`. It opens the panel above the page, and gives the page back as soon as the panel starts to close.
+
+<ComponentSource path="components/notification-inbox/use-modal-dialog.ts" />
+
+</Accordion>
+<Accordion title="use-now.ts">
+
+Save this as `components/butterui/notification-inbox/use-now.ts`. It keeps the times up to date while the panel is open.
+
+<ComponentSource path="components/notification-inbox/use-now.ts" />
+
+</Accordion>
+<Accordion title="use-panel-place.ts">
+
+Save this as `components/butterui/notification-inbox/use-panel-place.ts`. It works out where the panel goes.
+
+<ComponentSource path="components/notification-inbox/use-panel-place.ts" />
+
+</Accordion>
+<Accordion title="use-sheet-drag.ts">
+
+Save this as `components/butterui/notification-inbox/use-sheet-drag.ts`. It lets people pull the sheet down to close it.
+
+<ComponentSource path="components/notification-inbox/use-sheet-drag.ts" />
+
+</Accordion>
+<Accordion title="use-sheet-scroll-lock.ts">
+
+Save this as `components/butterui/notification-inbox/use-sheet-scroll-lock.ts`. It keeps the page behind the sheet still.
+
+<ComponentSource path="components/notification-inbox/use-sheet-scroll-lock.ts" />
+
+</Accordion>
+</Accordions>
+
+</Step>
+<Step>
+
+### Shared hooks
+
+This file is shared between ButterUI components, such as the task tray. If you already copied it for another component, skip it.
+
+<Accordions type="multiple">
+<Accordion title="use-controllable-state.ts">
+
+Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets `open` work both ways: you can control it, or let the component keep it.
+
+<ComponentSource path="components/shared/hooks/use-controllable-state.ts" />
+
+</Accordion>
+</Accordions>
+
+</Step>
+</Steps>
+
+## Usage
+
+Pass the list, newest first, and save changes in `onReadChange`.
+
+```tsx title="app-header.tsx"
+"use client";
+
+import { useState } from "react";
+import {
+  type InboxNotification,
+  NotificationInbox,
+} from "@/components/butterui/notification-inbox/notification-inbox";
+
+export function AppHeader({ start }: { start: InboxNotification[] }) {
+  const [notifications, setNotifications] = useState(start);
+
+  function setRead(ids: string[], read: boolean) {
+    setNotifications((all) =>
+      all.map((one) => (ids.includes(one.id) ? { ...one, read } : one)),
+    );
+    saveRead(ids, read); // Your own request.
+  }
+
+  return (
+    <NotificationInbox notifications={notifications} onReadChange={setRead} />
+  );
+}
+```
+
+One notification needs an `id`, a `title` and a `date`. The rest is optional.
+
+```tsx
+{
+  id: "42",
+  title: "Maya commented on Homepage",
+  detail: "Love the new hero.",
+  date: "2026-12-28T09:30:00Z",
+  read: false,
+  href: "/pages/homepage#comments",
+  icon: <img src={maya.photo} alt="" />,
+}
+```
+
+`onReadChange` also runs for "Mark all as read", "Mark as unread" and Undo. Change the list right away and save after, so people don't wait. If saving fails, change it back.
+
+## Examples
+
+### Links
+
+Add `href` and the row is a real link, so people can open it in a new tab. Pressing it marks it as read and closes the panel. To use your own router, stop the normal page load in `onNotificationClick`.
+
+```tsx
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  onNotificationClick={({ href }, event) => {
+    if (!href || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    router.push(href);
+  }}
+/>
+```
+
+Without `href` and `onNotificationClick`, a press only marks the row as read.
+
+### Remove
+
+Add `onRemovedChange` and people can remove a row, with its button or with a swipe. Undo calls it again with `removed` set to `false`, so keep removed ones until your server has saved the change. The Undo bar stays for 6 seconds. Rows removed one after the other come back together, so `ids` can hold several.
+
+```tsx
+<NotificationInbox
+  notifications={notifications.filter((one) => !one.removed)}
+  onReadChange={setRead}
+  onRemovedChange={(ids, removed) => setRemoved(ids, removed)}
+/>
+```
+
+### Loading and errors
+
+Set `status` to `pending` while the list first loads, and to `error` when that failed. If there are rows already, they stay: a failed refresh shows as one line above them.
+
+<ComponentPreview path="components/notification-inbox/examples/statuses.tsx">
+  <NotificationStatuses />
+</ComponentPreview>
+
+### Buttons in a row
+
+Pass `actions` to let people answer without leaving the inbox. `NotificationAction` takes every `<button>` prop, such as `disabled` while your request runs. Take the buttons away once there's an answer, and say what it was in `detail`.
+
+<ComponentPreview path="components/notification-inbox/examples/actions.tsx">
+  <NotificationActions />
+</ComponentPreview>
+
+### Load older
+
+Pass `onLoadMore` while there are more, and leave it out when there are none. `loadMoreStatus` shows that it's loading, or that it failed. Here the second try fails.
+
+<ComponentPreview path="components/notification-inbox/examples/load-older.tsx">
+  <NotificationLoadOlder />
+</ComponentPreview>
+
+Load about 20 at a time, so the panel also opens quickly on slower phones. Pass the total as `unreadCount`, so the bell is right. "Mark all as read" then sets `all` in the third value of `onReadChange`. Use it to mark every notification on your server, not only the loaded ones. Undo then brings back only the loaded ones, with `all` as `false`.
+
+```tsx
+<NotificationInbox
+  notifications={notifications}
+  unreadCount={total}
+  onReadChange={(ids, read, { all }) => {
+    save(ids, read, { all });
+  }}
+/>
+```
+
+### Links at the bottom
+
+Pass `footer` for what should always be in reach, such as a page with everything or the notification settings. A press on a link in it closes the panel.
+
+<ComponentPreview path="components/notification-inbox/examples/footer.tsx">
+  <NotificationWithFooter />
+</ComponentPreview>
+
+### Badge
+
+Pass a `NotificationBadge` to style the count or show your own. With nothing inside, it's a dot. It only shows while something is unread.
+
+<ComponentPreview path="components/notification-inbox/examples/badge.tsx">
+  <NotificationBadges />
+</ComponentPreview>
+
+### New notifications
+
+Add a new one to the start of the list, from a WebSocket, polling or anything else. The bell swings if the panel is closed. At the top of the list, the new row slides in. If people are further down, or have the mouse or a finger on the list, the rows stay where they are and a "1 new" button goes up to it. So nobody presses the wrong row.
+
+```tsx
+setNotifications((all) => [incoming, ...all]);
+```
+
+### Play a sound
+
+The inbox is silent, because only your app knows which notifications are worth a sound. Play it where the new one arrives. Turn on the sound here, then send one.
+
+<ComponentPreview path="components/notification-inbox/examples/sound.tsx">
+  <NotificationSound />
+</ComponentPreview>
+
+Put your own short sound file in `public/`, or [download this one](/sounds/ding.mp3). It's free to use, like the code.
+
+- Keep sound off until people turn it on, and remember their choice.
+- Use it for things that can't wait, such as a chat message or a new order.
+- If your app can be open in several tabs, play it in only one of them.
+- Don't rely on it. Browsers can block sound until people click or type on the page, so the bell still swings and shows the count.
+
+### Open it from your app
+
+Control `open` to open the panel from somewhere else, such as a shortcut.
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  open={open}
+  onOpenChange={setOpen}
+/>
+```
+
+## Real-world examples
+
+Each example is a small part of a real app. The team app is at the top of this page.
+
+<Tabs items={["Code review", "Social app", "Shop orders"]}>
+<Tab value="Code review">
+
+Each row is a link that opens with the app's own router. The page under the bell changes.
+
+<ComponentPreview path="components/notification-inbox/examples/code-review.tsx">
+  <NotificationCodeReview />
+</ComponentPreview>
+
+</Tab>
+<Tab value="Social app">
+
+The server joins many likes into one row. A button follows back, and a long comment is cut after two lines.
+
+<ComponentPreview path="components/notification-inbox/examples/social.tsx">
+  <NotificationSocial />
+</ComponentPreview>
+
+</Tab>
+<Tab value="Shop orders">
+
+Only the required props, and no icons.
+
+<ComponentPreview path="components/notification-inbox/examples/shop-orders.tsx">
+  <NotificationShopOrders />
+</ComponentPreview>
+
+</Tab>
+</Tabs>
+
+## API Reference
+
+### NotificationInbox
+
+The bell and its panel. Every other `<button>` prop, including `ref` and `className`, goes to the bell.
+
+<TypeTable
+  type={{
+    notifications: {
+      description: "The notifications, newest first.",
+      type: "InboxNotification[]",
+      required: true,
+    },
+    onReadChange: {
+      description: "Called when people mark notifications as read or unread. \"Mark all as read\" sets all to true.",
+      type: "(ids: string[], read: boolean, details: { all: boolean }) => void",
+      required: true,
+    },
+    status: {
+      description: "Where loading the list stands.",
+      type: "\"pending\" | \"success\" | \"error\"",
+      default: "\"success\"",
+    },
+    onRetry: {
+      description: "Shows a Retry button when status is error.",
+      type: "() => void",
+    },
+    onRemovedChange: {
+      description: "Lets people remove a row. Undo calls it with removed set to false, for one or more rows.",
+      type: "(ids: string[], removed: boolean) => void",
+    },
+    onNotificationClick: {
+      description: "Called when people press a row. Call event.preventDefault() to use your own router.",
+      type: "(notification: InboxNotification, event: MouseEvent) => void",
+    },
+    onLoadMore: {
+      description: "Shows \"Load older\" at the end of the list.",
+      type: "() => void",
+    },
+    loadMoreStatus: {
+      description: "Where loading older notifications stands.",
+      type: "\"idle\" | \"pending\" | \"error\"",
+      default: "\"idle\"",
+    },
+    unreadCount: {
+      description: "The number of unread notifications. Pass it when there are more than you've loaded.",
+      type: "number",
+      default: "Counted from the list",
+    },
+    badge: {
+      description: "Replaces the count on the bell. Use a NotificationBadge.",
+      type: "ReactNode",
+    },
+    footer: {
+      description: "Shown below the list, such as a link to all notifications. A press on a link closes the panel.",
+      type: "ReactNode",
+    },
+    open: {
+      description: "Whether the panel is showing. Pass it to control the panel yourself.",
+      type: "boolean",
+    },
+    defaultOpen: {
+      description: "Whether the panel starts open, when you don't control it.",
+      type: "boolean",
+      default: "false",
+    },
+    onOpenChange: {
+      description: "Called when the panel opens or closes.",
+      type: "(open: boolean) => void",
+    },
+  }}
+/>
+
+### InboxNotification
+
+<TypeTable
+  type={{
+    id: {
+      description: "Unique in the list, and always the same for one notification.",
+      type: "string",
+      required: true,
+    },
+    title: {
+      description: "What happened.",
+      type: "ReactNode",
+      required: true,
+    },
+    date: {
+      description: "When it happened.",
+      type: "Date | string | number",
+      required: true,
+    },
+    detail: {
+      description: "More about it. Cut after two lines.",
+      type: "ReactNode",
+    },
+    read: {
+      description: "Whether people have read it.",
+      type: "boolean",
+      default: "false",
+    },
+    href: {
+      description: "Where a press goes. Makes the row a link.",
+      type: "string",
+    },
+    icon: {
+      description: "Shown in a circle at the start of the row: an icon, a photo or two letters.",
+      type: "ReactNode",
+    },
+    actions: {
+      description: "Buttons below the text. Use NotificationAction.",
+      type: "ReactNode",
+    },
+  }}
+/>
+
+### NotificationAction
+
+A button in a row. It accepts every `<button>` prop. Add `primary` to fill it with your main color.
+
+### NotificationBadge
+
+The count on the bell. It accepts every `<span>` prop.
+
+## Accessibility
+
+The panel is a native `<dialog>`, so focus stays inside while it's open. When it closes, focus goes back to the bell.
+
+### Keyboard Interactions
+
+| Key                | Description                                                |
+| ------------------ | ---------------------------------------------------------- |
+| `Enter` or `Space` | On the bell, opens the panel. On a button, presses it.     |
+| `Enter`            | On a row, marks it as read and opens its link.             |
+| `Down` and `Up`    | Moves to the next or previous row.                         |
+| `Tab`              | Moves through the filter, the rows and the buttons on each row. |
+| `Escape`           | Closes the panel.                                          |
+
+After a row is removed, focus moves to the next one. After Undo or Retry, it moves to the panel. If one of your `actions` goes away while it has focus, focus moves to its row.
+
+### Screen readers
+
+- The bell's name has the count: "Notifications, 3 unread". A new count is read out while the panel is closed.
+- Each group is a list with a heading, and an unread row says "Unread".
+- The buttons on a row say which row they're for, such as "Remove Build failed on main".
+- Undo, new rows and errors are read out. Undo goes away after 6 seconds, but waits while the mouse is on it or people use the keyboard.
+
+### Size and contrast
+
+- Every button has a tap area of at least 44px on touch screens.
+- Unread rows have a bolder title as well as a gold time, so they don't depend on color.
+- In high contrast mode, the count and the filter stay visible.
+
+## Motion
+
+The panel grows out of the bell, and a sheet slides up on a phone. The bell swings once when something new arrives, but not while the panel is open.
+
+| With a mouse                          | On a phone                              |
+| ------------------------------------- | --------------------------------------- |
+| Rows light up, and "Mark as read" and "Remove" show | They always show, and rows darken while pressed |
+| Press outside to close                | The same, or pull the sheet down        |
+| Press "Remove" to remove a row        | The same, or swipe the row to either side |
+
+<Accordions type="single">
+<Accordion title="What moves, and what reduced motion does">
+
+| Moment                       | Motion                                | With reduced motion |
+| ---------------------------- | ------------------------------------- | ------------------- |
+| Something new arrives        | The bell swings, `butterFloat`        | Only the count changes |
+| The count shows or goes      | Fades and grows, `butterSpring`       | Changes at once     |
+| The panel opens              | Fades and grows, or slides up, `butterSpring` | Shows at once |
+| The panel closes             | The same way back, `butterSnappy`     | Goes at once        |
+| A new row joins at the top   | It fades in as the others move down, `butterSpring` | Shows at once |
+| A row is removed             | It closes as the others move up, `butterSpring` | Changes at once |
+| A row is swiped              | Follows the finger, then slides off or back, `butterSnappy` | Follows the finger, then jumps |
+| The sheet is pulled          | Follows the finger, then `butterSpring` | Follows the finger, then jumps |
+| Undo or "1 new" shows        | Fades and slides, `butterSpring`      | Shows at once       |
+| A button is pressed          | Gets a little smaller                 | Fades a little      |
+
+</Accordion>
+</Accordions>
+
+## Customization
+
+It takes its colors from the ButterUI tokens. See [Theming](/docs/theming).
+
+| Token                           | Used for                                  |
+| ------------------------------- | ----------------------------------------- |
+| `--butterui-surface`            | Panel and rows                            |
+| `--butterui-raised`             | Hover, icon circles, Undo bar, grey rows  |
+| `--butterui-foreground`         | Bell, titles                              |
+| `--butterui-muted`              | Read titles, details, times, small buttons             |
+| `--butterui-border`             | Edges                                     |
+| `--butterui-primary`            | Count, "1 new" and primary buttons |
+| `--butterui-primary-foreground` | Text on those                             |
+| `--butterui-accent`             | Time of an unread row, "Mark all as read" |
+| `--butterui-danger`             | Errors, and the color under a swiped row  |
+| `--butterui-background`         | Ring around the count                     |
+| `--butterui-ring`               | Focus outline                             |
+
+The panel's size is at the top of your copy of `use-panel-place.ts`.
+
+### Text
+
+<Accordions type="single">
+<Accordion title="Change the words">
+
+| Text                                  | Set it with                              |
+| ------------------------------------- | ---------------------------------------- |
+| Title, detail and buttons of a row    | `notifications`                          |
+| The bell's name                       | `aria-label`, or your copy of `notification-bell.tsx` |
+| "Notifications", "Mark all as read"   | Your copy of `notification-header.tsx`   |
+| "All", "Unread"                       | Your copy of `notification-filter.tsx`   |
+| "You're all caught up"                | Your copy of `notification-content.tsx`  |
+| "Couldn't load notifications"         | Your copy of `notification-error.tsx`    |
+| "Load older"                          | Your copy of `notification-load-more.tsx` |
+| "3 marked as read", "2 notifications removed" | Your copy of `notification-content.tsx` |
+| "Today", "Earlier", "5m", "Yesterday" | Your copy of `notification-dates.ts`     |
+
+If your app has several languages, call your translation function in these files.
+
+</Accordion>
+</Accordions>
+
+## Troubleshooting
+
+<Accordions type="single">
+<Accordion title="Nothing happens when I mark one as read">
+
+Your app owns the list. Change `read` in your own state inside `onReadChange`, as in [Usage](#usage).
+
+</Accordion>
+<Accordion title="Undo doesn't bring a row back">
+
+`onRemovedChange` runs again with `removed` set to `false`. Your app needs to put the row back in the list, so keep it until your server has saved the change.
+
+</Accordion>
+<Accordion title="The bell shows fewer than there are">
+
+It counts the rows you've loaded. Pass the total from your server as `unreadCount`.
+
+</Accordion>
+<Accordion title="A press on a row reloads the whole page">
+
+A row with `href` is a normal link. Use your router in `onNotificationClick`, as in [Links](#links).
+
+</Accordion>
+</Accordions>

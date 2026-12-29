@@ -69,7 +69,7 @@ export function Tile({
           {/* `after:` stretches the link over the whole card. */}
           <Link
             href={href}
-            className="-m-1 flex items-center gap-2 rounded-md p-1 outline-none after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2"
+            className="-m-1 flex items-center gap-1.5 rounded-md p-1 outline-none after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:outline-offset-2"
           >
             {/* The name gives way to the tag, so they never overlap. */}
             <span className="min-w-0 flex-1 truncate">
@@ -78,7 +78,7 @@ export function Tile({
             {/* Hidden from screen readers, so the link is still just the name. */}
             <span
               aria-hidden="true"
-              className="shrink-0 rounded-full border border-butterui-border px-2 py-0.5 font-normal text-butterui-muted text-xs"
+              className="shrink-0 rounded-full border border-butterui-border px-1.5 py-0.5 font-normal text-butterui-muted text-xs"
             >
               {category}
             </span>

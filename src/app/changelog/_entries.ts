@@ -15,6 +15,12 @@ export type Entry = {
 export const entries: Entry[] = [
   {
     date: "2026-12-29",
+    title: "Notification inbox",
+    body: "A bell with an unread count, and a panel with what people missed. They can filter, mark as read, remove with a swipe and undo. It keeps its place when new ones arrive, and turns into a sheet on phones.",
+    href: "/docs/components/notification-inbox",
+  },
+  {
+    date: "2026-12-29",
     title: "Better on phones",
     body: "Slide a finger along the dock: icons grow under it and show their names, and lifting opens the one you're on. Buttons in the task tray, async button, autosave field and ghost field now react the moment you touch them. To update, copy the files again. The dock has a new one, use-dock-touch.ts.",
     href: "/docs/components/dock",

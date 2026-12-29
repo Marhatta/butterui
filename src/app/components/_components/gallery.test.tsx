@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeAll, expect, test, vi } from "vitest";
+import { beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { catalog } from "./catalog";
 import { Gallery } from "./gallery";
 
@@ -14,6 +14,8 @@ beforeAll(() => {
     },
   );
 });
+
+beforeEach(() => window.history.replaceState(null, "", "/components"));
 
 const names = () =>
   screen
@@ -100,5 +102,23 @@ test("an empty result offers a way back", () => {
     target: { value: "zzz" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Show all components" }));
+  expect(names()).toHaveLength(catalog.length);
+});
+
+test("a link can open it with a filter on", () => {
+  window.location.hash = "#navigation";
+  render(<Gallery />);
+  expect(names()).toEqual(["Dock"]);
+  expect(window.location.hash).toBe("#navigation");
+});
+
+test("the address follows the filter, and the filter follows the address", () => {
+  render(<Gallery />);
+  fireEvent.click(screen.getByRole("button", { name: "Buttons 1" }));
+  expect(window.location.hash).toBe("#buttons");
+
+  // What the browser does when people go back to the plain address.
+  window.history.replaceState(null, "", "/components");
+  fireEvent(window, new HashChangeEvent("hashchange"));
   expect(names()).toHaveLength(catalog.length);
 });

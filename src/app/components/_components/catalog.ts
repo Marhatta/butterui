@@ -5,6 +5,7 @@ import AutosavePreview from "@/components/autosave-field/examples/preview";
 import DockPreview from "@/components/dock/examples/preview";
 import FollowTailPreview from "@/components/follow-tail/examples/preview";
 import GhostPreview from "@/components/ghost-field/examples/preview";
+import NotificationPreview from "@/components/notification-inbox/examples/preview";
 import TrayPreview from "@/components/task-tray/examples/preview";
 
 /** The groups, in the order the gallery shows them. */
@@ -89,5 +90,14 @@ export const catalog: Entry[] = [
     category: "Feedback",
     Preview: FollowTailPreview,
     scale: 0.45,
+  },
+  {
+    name: "Notification inbox",
+    href: "/docs/components/notification-inbox",
+    line: "A bell, and what people missed.",
+    keywords: ["bell", "alerts", "unread", "badge", "popover", "activity"],
+    category: "Feedback",
+    Preview: NotificationPreview,
+    scale: 0.8,
   },
 ];

@@ -155,7 +155,7 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 
 Every component page has the same sections, in this order, so people always know where to look:
 
-1. Preview, then a sentence or two on what it is. "Use it when" and "Avoid it when" come from the frontmatter.
+1. Preview, then a sentence or two on what it is. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). "Use it when" and "Avoid it when" come from the frontmatter.
 2. **Get the code**: the line to paste into an AI tool, then the steps. The main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
 3. **Usage**: the smallest code that works.
 4. **Examples**: one per feature or prop.
