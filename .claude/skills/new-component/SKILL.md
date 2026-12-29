@@ -16,6 +16,13 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
 - Read how two or three good libraries build the same thing (React Aria, Primer, Base UI) and try to do better, especially when things fail or are slow.
 - Think as the senior engineer who will paste it and as the person who will use it. List five to eight real use cases, what would annoy people on the hundredth use (phones, keyboard, undo, slow networks, long content), and which features are must have, nice to have or left out. "Is it useful enough?" in the `library-review` skill explains how. Put the short result in your proposal, so the choice is made before any code.
 - Plan for every browser and for phones from the start. Say how each action works by touch, what moves on a phone in place of each hover effect (fill in the table under "Phones and touch" in the `butter-motion` skill), and which newer CSS or browser features need a fallback. "Does it work in every browser and on phones?" in the `library-review` skill has the list. The oldest versions we support are in `CONTRIBUTING.md`.
+- For each hard part, such as a drag, a dropdown or a date picker, choose how to build it. Go down this list and stop at the first one that works:
+  1. The browser, such as `<dialog>`. Check that our oldest browsers have it.
+  2. The packages people already install: `motion`, `lucide-react`, `clsx` and `tailwind-merge`.
+  3. Our own code, if it's small and we can test it fully.
+  4. A new package, if the problem is hard and easy to get wrong.
+
+  When you think a new package makes sense, say so in the proposal, even if nobody asked. "Would a package do this better?" in the `library-review` skill lists what to say. If none does, say that in one line. Never add one without a yes.
 - List the files you will create and wait for go. This is the only approval step before the review.
 
 ## Steps
@@ -45,6 +52,13 @@ Takes the component name as the argument, in kebab-case: `/new-component async-b
    - `<name>.browser.test.tsx`: axe in light and dark, focus ring, 44px tap area, reduced motion, high contrast. Helpers are in `tests/browser/helpers.ts`. Copy the async-button file as the model.
 
 5. **Docs page.** Follow the `docs-voice` skill, and the section order under "Docs page" in `CONTRIBUTING.md`. Copy the layout of `components/async-button/docs.mdx`. In Get the code, the Manual tab links to Installation for the one-time setup, then lists the packages, the Files (the main file open, helper files folded) and the Shared hooks (folded), each saying where to save it under `components/butterui/`. Customization ends with a Text table: which text is a prop. Icons come from `lucide-react`. The frontmatter holds `title`, `description`, `useWhen` and `avoidWhen` (one sentence each; the page shows them in a box under the title).
+
+   **Phone preview.** Look at the component at 1000px and at 390px wide. If it changes shape, such as a panel that becomes a sheet, people on a laptop would never know, so show them:
+   - Add `src/app/preview/<name>/page.tsx`: the component in a small app that fills a phone's screen. Copy `notification-inbox` there as the model.
+   - Pass `phone` to the first `ComponentPreview` in `docs.mdx`. It adds a Desktop / Phone switch.
+   - If something needs a finger, such as a swipe, say it in `phoneNote`. The frame runs on a laptop, so touch doesn't work in it.
+
+   If it looks the same, or is only narrower, leave the switch out.
 
 6. **Browsers and phones.** Before you hand over, open `/lab/<name>` in Chrome, Safari and Firefox, and at phone size with touch on. Tap, hold and slide on everything, and watch what moves. Go through "Does it work in every browser and on phones?" in the `library-review` skill and fix what fails. List what you couldn't check, such as a real phone, with short steps to try it.
 
