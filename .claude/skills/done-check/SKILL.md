@@ -37,7 +37,7 @@ End with the fails and not-checked items as a short list of what to do next.
 12. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
 13. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
 14. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
-15. **Docs and index.** Docs page exists, with `useWhen` and `avoidWhen`, and the component is listed in the docs navigation. If it changes shape on a phone, the docs preview has the Desktop / Phone switch: open "Phone", use it, and take a screenshot.
+15. **Docs and index.** Docs page exists, with `<UseWhen>` after the preview, and the component is listed in the docs navigation. If it changes shape on a phone, the docs preview has the Desktop / Phone switch: open "Phone", use it, and take a screenshot.
 16. **Useful enough.** The "Is it useful enough?" part of the `library-review` skill was answered for this version. Quote the answer. Every must-have feature is built, or the maintainer chose to leave it out.
 17. **Looked at and used.** The "Did you look at it and use it?" part of the `library-review` skill was done for this version, and its must-haves are built.
 18. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.
