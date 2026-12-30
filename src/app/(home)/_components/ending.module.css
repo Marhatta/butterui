@@ -1,0 +1,118 @@
+/* The butter grows from a rounded card to the full width as it scrolls in. */
+.ending {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: min(64svh, 580px);
+  padding-block: 120px 72px;
+  overflow: hidden;
+  background: var(--butter-fallback);
+}
+
+/* Only the links take the pointer, so people can still touch the butter. */
+.content {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* The same voice as the headline, where the page is back on the butter. */
+.title {
+  font-size: clamp(36px, 4.2vw, 58px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 28px;
+  pointer-events: auto;
+}
+
+.links a {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: 26px 28px;
+  border-radius: 20px;
+  background: rgb(255 253 246 / 0.82);
+  font-size: 16px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.5),
+    0 24px 40px -24px rgb(60 40 0 / 0.45);
+  backdrop-filter: blur(20px) saturate(1.5);
+  transition:
+    background-color 0.2s,
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.links a:hover {
+  background: rgb(255 253 246 / 0.95);
+  transform: translateY(-3px);
+}
+
+.links strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.links svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.links a:hover svg {
+  transform: translateX(4px);
+}
+
+.links span {
+  color: var(--cocoa);
+}
+
+@media (max-width: 860px) {
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links a {
+    padding: 18px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ending {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    clip-path: inset(0 5% round 40px);
+  }
+
+  to {
+    clip-path: inset(0 0% round 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a,
+  .links svg {
+    transition: none;
+  }
+
+  .links a:hover,
+  .links a:hover svg {
+    transform: none;
+  }
+}

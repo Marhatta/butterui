@@ -1,0 +1,34 @@
+/* A quiet row, lined up with the panel above it. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  max-width: 30ch;
+  margin-top: 4px;
+  color: var(--butterui-muted);
+}
+
+@media (max-width: 960px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-top: 36px;
+  }
+}

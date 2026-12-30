@@ -1,0 +1,227 @@
+/* How much of a layer shows. Not passed down, so the app inside isn't worked
+   out again on each frame of the scroll. */
+@property --wipe {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.track {
+  position: relative;
+  z-index: 1;
+  height: calc(max(100svh, 640px) + 1500px);
+}
+
+.pin {
+  position: sticky;
+  top: 0;
+  height: max(100svh, 640px);
+  overflow: hidden;
+}
+
+/* The edge of a layer is a slanted line that crosses the screen from the right
+   (`--wipe` 0) to the left (1). */
+.layer {
+  --edge: calc((1 - var(--wipe)) * 120%);
+
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: var(--world);
+  color: var(--world-text);
+  clip-path: polygon(
+    var(--edge) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--edge) - 20%) 100%
+  );
+}
+
+.layer:first-child {
+  clip-path: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 4.5vh, 48px);
+  height: 100%;
+  padding-top: 40px;
+}
+
+.head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.head h2 {
+  font-family: var(--brand-font);
+  font-weight: var(--brand-weight);
+}
+
+.head p {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.head a {
+  border-color: color-mix(in srgb, currentcolor 40%, transparent);
+  font-size: inherit;
+}
+
+.head a:hover {
+  border-color: currentcolor;
+}
+
+.tokens {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* The brands. An app would set the --butterui-* lines once, on :root. */
+.butter {
+  --world: #f7e4ae;
+  --world-text: #1c1a16;
+  --brand-font: inherit;
+  --brand-weight: 600;
+  --shop-wall: #fbf1d3;
+  --shop-circle: #f5e0a3;
+  --shop-table: #efcf83;
+}
+
+.harbor {
+  --butterui-background: #eef2fb;
+  --butterui-surface: #ffffff;
+  --butterui-raised: #e9eefb;
+  --butterui-foreground: #111a33;
+  --butterui-muted: #55607c;
+  --butterui-border: rgb(17 26 51 / 0.12);
+  --butterui-primary: #2f5bea;
+  --butterui-primary-foreground: #ffffff;
+  --butterui-accent: #2f5bea;
+  --butterui-accent-fill: #2f5bea;
+  --butterui-ring: #2f5bea;
+  --butterui-radius: 0.25rem;
+
+  --world: #2f5bea;
+  --world-text: #ffffff;
+  --brand-font: inherit;
+  --brand-weight: 700;
+  --shop-wall: #e6edfd;
+  --shop-circle: #c8d6fc;
+  --shop-table: #b5c8fb;
+}
+
+.forest {
+  --butterui-background: #0a1f16;
+  --butterui-surface: #0f2a1e;
+  --butterui-raised: #1a3a2b;
+  --butterui-foreground: #eef7ea;
+  --butterui-muted: #9db8a8;
+  --butterui-border: rgb(220 255 230 / 0.12);
+  --butterui-primary: #c6f24e;
+  --butterui-primary-foreground: #0f2a1e;
+  --butterui-accent: #c6f24e;
+  --butterui-accent-fill: #c6f24e;
+  --butterui-ring: #c6f24e;
+  --butterui-radius: 0.875rem;
+
+  --world: #0f5138;
+  --world-text: #eef7ea;
+  --brand-font: inherit;
+  --brand-weight: 500;
+  --shop-wall: #163b2a;
+  --shop-circle: #22573d;
+  --shop-table: #0b2218;
+}
+
+.coral {
+  --butterui-background: #ffeee6;
+  --butterui-surface: #fff8f4;
+  --butterui-raised: #ffe6db;
+  --butterui-foreground: #3a0d17;
+  --butterui-muted: #80505a;
+  --butterui-border: rgb(58 13 23 / 0.12);
+  --butterui-primary: #b3123f;
+  --butterui-primary-foreground: #ffffff;
+  --butterui-accent: #b3123f;
+  --butterui-accent-fill: #b3123f;
+  --butterui-ring: #b3123f;
+  --butterui-radius: 1.25rem;
+
+  --world: #ff9a7f;
+  --world-text: #3a0d17;
+  --brand-font: var(--font-fraunces), serif;
+  --brand-weight: 500;
+  --shop-wall: #ffe4d8;
+  --shop-circle: #ffcbb7;
+  --shop-table: #ffb39d;
+}
+
+@media (max-width: 860px) {
+  .tokens {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .track {
+    height: calc(max(100svh, 640px) + 1200px);
+  }
+}
+
+/* Slides over the opening, which stays where it is for one more screen (see
+   stage.module.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    margin-top: -100svh;
+  }
+
+  @supports (animation-timeline: view()) {
+    .track {
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Round corners that open up. They also keep Chrome from drawing the butter
+   behind it in the wrong place, which it does when a plain box covers a canvas. */
+@keyframes open {
+  from {
+    clip-path: inset(0 round 40px 40px 0 0);
+  }
+
+  to {
+    clip-path: inset(0 round 0 0 0 0);
+  }
+}
+
+/* One still picture: the app cut in four, a piece for each brand. */
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .pin {
+    height: 860px;
+  }
+
+  .pin {
+    position: relative;
+  }
+
+  .harbor {
+    --edge: 66%;
+  }
+
+  .forest {
+    --edge: 82%;
+  }
+
+  .coral {
+    --edge: 98%;
+  }
+}

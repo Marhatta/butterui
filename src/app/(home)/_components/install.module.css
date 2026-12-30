@@ -1,0 +1,199 @@
+/* One golden panel: the words and the command, and the project next to them. */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 48px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #fbe9b9, #f3cf73);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+  padding: 64px 0 64px 56px;
+}
+
+.words p {
+  max-width: 40ch;
+  margin-top: -12px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.command {
+  width: 100%;
+  border-radius: 16px;
+  background: #1c1a16;
+  color: #f3f1ec;
+  box-shadow: 0 24px 48px -24px rgb(60 40 0 / 0.6);
+}
+
+/* The box is dark in both themes. */
+.line button {
+  color: #aca79c;
+}
+
+.ways {
+  display: flex;
+  gap: 4px;
+  padding: 10px 10px 0;
+}
+
+.ways button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #aca79c;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.line button:hover {
+  background: rgb(255 255 255 / 0.12);
+  color: #f3f1ec;
+}
+
+.ways button:hover {
+  color: #f3f1ec;
+}
+
+.ways button[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.12);
+  color: #f3f1ec;
+}
+
+.ways button:focus-visible {
+  outline: 2px solid #efcb68;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 72px;
+  padding: 8px 10px 10px 22px;
+}
+
+.line code {
+  min-width: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* The project runs off the bottom edge, like a window behind the panel. */
+.folder {
+  align-self: end;
+  margin-top: 56px;
+  padding: 0 14px 28px;
+  border-start-start-radius: 16px;
+  background: var(--butterui-surface);
+  color: var(--butterui-foreground);
+  font-size: 14px;
+  box-shadow: 0 40px 80px -20px rgb(90 60 0 / 0.5);
+}
+
+.folder p {
+  padding: 18px 10px 12px;
+  font-weight: 600;
+}
+
+.folder li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding-inline: calc(10px + var(--depth) * 20px) 10px;
+  border-radius: 8px;
+  color: var(--butterui-muted);
+}
+
+.folder svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* Files line up with the folders, which have an arrow in front. */
+.folder svg:only-of-type {
+  margin-inline-start: 24px;
+}
+
+.folder [data-new] {
+  color: var(--butterui-foreground);
+  font-weight: 500;
+}
+
+.folder [data-new] svg {
+  color: var(--butterui-accent);
+}
+
+.folder span {
+  margin-inline-start: auto;
+  color: var(--butterui-accent);
+  font-size: 12px;
+}
+
+/* The new files come in once, one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .folder[data-show] [data-new] {
+    animation: arrive 0.5s cubic-bezier(0.2, 1.1, 0.4, 1)
+      calc(0.3s + var(--row) * 0.09s) backwards;
+  }
+
+  .folder[data-show="wait"] [data-new] {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+@media (max-width: 960px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .words {
+    padding: 48px 32px 0;
+  }
+
+  .folder {
+    margin: 48px 0 0 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    border-radius: 20px;
+  }
+
+  .words {
+    padding: 36px 20px 0;
+  }
+
+  .ways {
+    gap: 0;
+  }
+
+  .ways button {
+    padding: 0 9px;
+  }
+
+  .folder {
+    margin: 36px 0 0 20px;
+  }
+}

@@ -1,0 +1,242 @@
+/*
+ * `--apart` isn't passed down to every element inside. Otherwise every line of
+ * text in the app would be worked out again on each frame of the scroll. The
+ * few places that need it ask for it with `--apart: inherit`.
+ */
+@property --apart {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* The app window. `--apart` (0 to 1) comes from apart.ts. At 1 the window and
+   everything plain in it are gone, and only the ButterUI parts are left, each
+   in the same place on its own card. */
+.window {
+  --line: rgb(255 248 230 / calc(0.08 * (1 - var(--apart))));
+
+  position: relative;
+  height: 660px;
+  color: var(--butterui-foreground);
+  font-size: 13px;
+  line-height: 1.5;
+  transform: translateY(calc(var(--apart) * var(--move-y)))
+    scale(calc(var(--fit) - var(--apart) * var(--shrink)));
+}
+
+.window::before {
+  --apart: inherit;
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: var(--butterui-surface);
+  opacity: calc(1 - var(--apart));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    inset 0 0 0 1px var(--butterui-border),
+    0 2px 6px rgb(50 32 0 / 0.2),
+    0 40px 80px -24px rgb(50 32 0 / 0.5);
+}
+
+/* The way down to the plain things and the lines between them. */
+.app,
+.main,
+.bar,
+.body,
+.details,
+.plain {
+  --apart: inherit;
+}
+
+.plain {
+  opacity: calc(1 - var(--apart) * 1.6);
+}
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px 240px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+.rail {
+  justify-self: center;
+  align-self: start;
+  margin-top: 20px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 8px;
+  border-inline: 1px solid var(--line);
+}
+
+.main {
+  display: grid;
+  grid-template-rows: 56px minmax(0, 1fr);
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  min-height: 0;
+  padding: 20px;
+  border-inline-start: 1px solid var(--line);
+}
+
+/* A ButterUI component. It never moves. When the window is gone it has its own
+   card with its name on the top edge. The card is `--card` bigger than the part,
+   and `--over` at the top, to make room for the name. */
+.part {
+  position: relative;
+}
+
+.part::before,
+.tag {
+  --apart: inherit;
+
+  opacity: var(--apart);
+}
+
+.part::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--card, 12px) * -1);
+  top: calc(var(--over, 22px) * -1);
+  border-radius: 16px;
+  background: var(--butterui-surface);
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 24px 48px -12px rgb(50 32 0 / 0.55);
+  pointer-events: none;
+}
+
+.part > :first-child {
+  position: relative;
+}
+
+.tag {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--over, 22px) * -1 - 14px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 10px;
+  border-radius: 14px;
+  background: var(--butterui-foreground);
+  color: var(--butterui-background);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  /* Not there for the pointer or the keyboard until it can be seen. */
+  visibility: hidden;
+}
+
+.tag svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease-out;
+}
+
+.tag:hover svg {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag svg {
+    transition: none;
+  }
+}
+
+/* Next to a small part, or in the middle of a narrow one. */
+.tag[data-align="beside"] {
+  top: calc(50% - 14px);
+  right: calc(100% + 14px);
+  left: auto;
+}
+
+.tag[data-align="center"] {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+[data-apart] .tag {
+  visibility: visible;
+}
+
+/* Smaller screens leave out the sides and keep the middle. */
+@media (max-width: 1180px) {
+  .app {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .tasks {
+    display: none;
+  }
+
+  .main {
+    border-inline-start: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 860px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .details {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .window {
+    height: 560px;
+  }
+
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .main {
+    border: 0;
+  }
+}
