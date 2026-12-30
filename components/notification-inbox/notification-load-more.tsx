@@ -30,7 +30,7 @@ export function NotificationLoadMore({
           if (!busy) onLoadMore();
         }}
         className={cn(
-          "flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-4 font-medium text-sm",
+          "flex min-h-11 cursor-pointer items-center gap-2 rounded-(--butterui-radius) px-4 font-medium text-sm",
           "text-butterui-muted hover:text-butterui-foreground aria-disabled:cursor-default",
           status === "error" && "text-butterui-danger",
           !busy && pressStyles,

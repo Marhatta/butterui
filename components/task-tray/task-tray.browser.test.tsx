@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react";
+import type { CSSProperties } from "react";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { expectNoViolations } from "@/tests/browser/helpers";
@@ -165,4 +166,25 @@ test("in a real browser, a removed button hands focus to its row", async () => {
   );
 
   await expect.element(page.getByRole("listitem")).toHaveFocus();
+});
+
+test("the open tray follows the corner radius of the brand", () => {
+  // The frame around the header and the list.
+  const corner = (radius?: string) => {
+    const { container, unmount } = render(
+      <div style={{ "--butterui-radius": radius } as CSSProperties}>
+        {tray}
+      </div>,
+    );
+    const surface = container.querySelector("section > div");
+    const { borderTopLeftRadius } = getComputedStyle(surface as Element);
+    unmount();
+    return borderTopLeftRadius;
+  };
+
+  expect(corner()).toBe("16px");
+  expect(corner("0")).toBe("0px");
+  expect(corner("0.25rem")).toBe("8px");
+  // Bigger corners would cut into the text.
+  expect(corner("2rem")).toBe("24px");
 });

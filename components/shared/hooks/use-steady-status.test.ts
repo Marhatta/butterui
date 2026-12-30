@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { fakeClock, passTime } from "@/tests/helpers";
 import { useSteadyStatus } from "./use-steady-status";
 
@@ -69,4 +69,17 @@ test("a status that changes before the delay ends never shows a stale one", () =
   passTime(1000);
 
   expect(shown()).toBe("error");
+});
+
+test("a task that was running from the start finishes at once", () => {
+  const { change, shown } = setup("pending");
+  const timer = vi.spyOn(globalThis, "setTimeout");
+
+  change("success");
+  // Browsers turn a large negative wait into a long one. Tests don't, so this
+  // checks the wait itself.
+  expect(timer).toHaveBeenLastCalledWith(expect.any(Function), 0);
+
+  passTime(0);
+  expect(shown()).toBe("success");
 });

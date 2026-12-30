@@ -24,6 +24,7 @@ import { summarize } from "./task-tray-summary";
 import { useAutoCollapse } from "./use-auto-collapse";
 import { useAutoDismiss } from "./use-auto-dismiss";
 import { type TrayCorner, useCornerDrag } from "./use-corner-drag";
+import { useCornerRadius } from "./use-corner-radius";
 
 export type TaskStatus =
   | "queued"
@@ -217,6 +218,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
     }
 
     const transition = reducedMotion ? reducedMotionFallback : butterSpring;
+    const radius = useCornerRadius(section, isOpen);
     const percent = Math.round(overall?.value ?? 0);
     // The shape only animates when one of these changes. Moving a draggable
     // tray to another corner changes none, so the surface moves with the tray
@@ -261,6 +263,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
         data-corner={draggable ? where : undefined}
         className={cn(
           "group/tray flex flex-col outline-none",
+          cornerStyles,
           side === "end" ? "items-end" : "items-start",
           draggable && floatStyles,
           draggable && (where.startsWith("top") ? "top-0" : "bottom-0"),
@@ -281,7 +284,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
               layoutDependency={shapeKey}
               exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.95 }}
               transition={transition}
-              style={{ borderRadius: isOpen ? 16 : 22 }}
+              style={{ borderRadius: isOpen ? radius : 22 }}
               className={cn(
                 surfaceStyles,
                 isOpen ? "w-full" : "w-fit max-w-full",
@@ -308,7 +311,10 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
                     }}
                     className={cn(
                       headerStyles,
-                      isOpen ? "min-h-14 w-full px-4" : "min-h-11 ps-3 pe-4",
+                      // The same corners as the surface, so they don't cut off the focus ring.
+                      isOpen
+                        ? "min-h-14 w-full rounded-t-(--corner) rounded-b-md px-4"
+                        : "min-h-11 rounded-full ps-3 pe-4",
                       // Stops the page from scrolling while people drag on touch screens.
                       draggable && "touch-none active:cursor-grabbing",
                     )}
@@ -519,6 +525,10 @@ const surfaceStyles = cn(
   // The tray itself takes focus after Dismiss. Its ring shows on the surface.
   "group-focus-visible/tray:outline-2 group-focus-visible/tray:outline-butterui-ring group-focus-visible/tray:outline-offset-2",
 );
+
+// Follows your radius, and stops before the corners get too big for the text.
+const cornerStyles =
+  "rounded-(--corner) [--corner:min(calc(var(--butterui-radius)*2),1.5rem)]";
 
 /** The corners as people see them on a left-to-right page. */
 const CORNER_NAME: Record<TrayCorner, string> = {

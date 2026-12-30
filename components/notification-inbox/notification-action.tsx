@@ -18,7 +18,7 @@ export const NotificationAction = forwardRef<
       {...props}
       ref={ref}
       className={cn(
-        "relative h-8 cursor-pointer rounded-lg border px-3 font-medium text-sm",
+        "relative h-8 cursor-pointer rounded-(--butterui-radius) border px-3 font-medium text-sm",
         "disabled:cursor-default disabled:opacity-60",
         primary
           ? "border-transparent bg-butterui-primary text-butterui-primary-foreground hover:bg-[color-mix(in_oklab,var(--butterui-primary),white_12%)]"
