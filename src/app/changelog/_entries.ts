@@ -14,6 +14,12 @@ export type Entry = {
 
 export const entries: Entry[] = [
   {
+    date: "2026-12-30",
+    title: "Add components with one command",
+    body: "Run npx shadcn@latest add marhatta/butterui/dock, or any other component, and its files and packages are added for you. Copying by hand still works.",
+    href: "/docs/installation",
+  },
+  {
     date: "2026-12-29",
     title: "Notification inbox",
     body: "A bell with an unread count, and a panel with what people missed. They can filter, mark as read, remove with a swipe and undo. It keeps its place when new ones arrive, and turns into a sheet on phones.",

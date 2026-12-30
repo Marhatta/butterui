@@ -1,57 +1,29 @@
-// Copies the components into a brand new Next.js app, the way a user would, and
-// builds it. Run with `pnpm check:fresh`. Needs the internet.
+// Adds every component to a brand new Next.js app, the way the install command
+// does, and builds it. Run with `pnpm check:fresh`. Needs the internet.
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
-  existsSync,
-  mkdirSync,
   mkdtempSync,
-  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 
-const components = resolve("components");
-const shared = join(components, "shared");
+// The main registry.json points at one for each component. The paths in those
+// start from their own folder.
+const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
+const items = readJson("registry.json").include.flatMap((list) =>
+  readJson(list).items.map((item) => ({
+    ...item,
+    files: item.files.map((file) => ({
+      ...file,
+      path: join(dirname(list), file.path),
+    })),
+  })),
+);
 
-// Every file a component imports from its own folder or from shared hooks must
-// be listed on its docs page. Otherwise people copy the component and it breaks.
-function checkDocsListFiles() {
-  const missing = [];
-  for (const name of readdirSync(components)) {
-    if (name === "shared") continue;
-    const folder = join(components, name);
-    const docs = readFileSync(join(folder, "docs.mdx"), "utf8");
-    for (const file of readdirSync(folder)) {
-      if (!/\.tsx?$/.test(file) || /\.(test|d)\./.test(file)) continue;
-      const code = readFileSync(join(folder, file), "utf8");
-      for (const [, path] of code.matchAll(
-        /from "((?:\.\/|@\/components\/butterui\/hooks\/)[^"]+)"/g,
-      )) {
-        const source = path.startsWith("./")
-          ? `components/${name}/${path.slice(2)}`
-          : `components/shared/hooks/${path.slice("@/components/butterui/hooks/".length)}`;
-        if (
-          !docs.includes(`path="${source}.ts"`) &&
-          !docs.includes(`path="${source}.tsx"`)
-        )
-          missing.push(
-            `${name}/${file} imports ${path}, but docs.mdx does not list ${source}`,
-          );
-      }
-    }
-  }
-  if (missing.length) {
-    console.error(
-      `FAIL: files missing from docs pages:\n${missing.join("\n")}`,
-    );
-    process.exit(1);
-  }
-}
-checkDocsListFiles();
 const workspace = mkdtempSync(join(tmpdir(), "butterui-fresh-"));
 const app = join(workspace, "app");
 
@@ -64,6 +36,9 @@ function run(cwd, args) {
     process.exit(1);
   }
 }
+
+console.log("Checking registry.json...");
+run(process.cwd(), ["dlx", "shadcn@latest", "registry", "validate"]);
 
 console.log("Creating a new Next.js app...");
 run(workspace, [
@@ -84,54 +59,40 @@ run(workspace, [
   "--yes",
 ]);
 
-// The same steps as the Installation page in docs/.
-console.log("Copying the components...");
-run(app, ["add", "motion", "lucide-react", "clsx", "tailwind-merge"]);
-const target = join(app, "src/components/butterui");
-mkdirSync(join(app, "src/lib"), { recursive: true });
-mkdirSync(target, { recursive: true });
-cpSync(join(shared, "utils.ts"), join(app, "src/lib/utils.ts"));
-cpSync(join(shared, "butter-motion.ts"), join(target, "butter-motion.ts"));
-// Users copy the hooks, not their tests.
-cpSync(join(shared, "hooks"), join(target, "hooks"), {
-  recursive: true,
-  filter: (path) => !/\.test\./.test(path),
-});
+// The install command reads these lists from GitHub. This does the same with
+// the files you have now, so it can fail before a change is merged.
+console.log("Adding the components...");
+run(app, ["add", ...new Set(items.flatMap((item) => item.dependencies ?? []))]);
+for (const { path, target } of items.flatMap((item) => item.files))
+  cpSync(path, join(app, "src", target));
 
 const globals = join(app, "src/app/globals.css");
-const tokens = readFileSync(join(shared, "tokens.css"), "utf8");
 writeFileSync(
   globals,
   readFileSync(globals, "utf8").replace(
     '@import "tailwindcss";',
-    `@import "tailwindcss";\n${tokens}`,
+    '@import "tailwindcss";\n@import "../components/butterui/tokens.css";',
   ),
 );
 
-const demos = [];
-for (const name of readdirSync(components)) {
-  if (name === "shared") continue;
-  const folder = join(components, name);
-  for (const file of readdirSync(folder)) {
-    if (!/\.tsx?$/.test(file) || /\.(test|d)\./.test(file)) continue;
-    cpSync(join(folder, file), join(target, file));
-  }
-  // The demo goes on the page, so every component is really used. In this
-  // repo it imports from @/components/<name>/, so point that at the copied files.
-  const demo = join(folder, "examples", "demo.tsx");
-  if (existsSync(demo)) {
-    const code = readFileSync(demo, "utf8").replaceAll(
-      `@/components/${name}/`,
-      "./",
-    );
-    writeFileSync(join(target, `${name}-demo.tsx`), code);
-    demos.push(name);
-  }
+// Every component's demo goes on the page, so each one is really used. In this
+// repo it imports from @/components/<name>/, so point that at the added files.
+const mainFiles = items
+  .flatMap((item) => item.files)
+  .filter(({ path }) => /^components\/([^/]+)\/\1\.tsx$/.test(path));
+const demos = mainFiles.map(({ path }) => path.split("/")[1]);
+for (const [index, name] of demos.entries()) {
+  const folder = mainFiles[index].target.replace(`/${name}.tsx`, "/");
+  const code = readFileSync(`components/${name}/examples/demo.tsx`, "utf8");
+  writeFileSync(
+    join(app, `src/app/${name}-demo.tsx`),
+    code.replaceAll(`@/components/${name}/`, `@/${folder}`),
+  );
 }
 
 writeFileSync(
   join(app, "src/app/page.tsx"),
-  `${demos.map((name, i) => `import Demo${i} from "@/components/butterui/${name}-demo";`).join("\n")}
+  `${demos.map((name, i) => `import Demo${i} from "./${name}-demo";`).join("\n")}
 
 export default function Page() {
   return (

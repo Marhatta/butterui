@@ -2,12 +2,11 @@
 icon: MousePointerClick
 title: Async button
 description: A button that shows people their action is working, done or failed.
-useWhen: A press starts a task that takes time and can fail, such as saving or uploading.
-avoidWhen: The action is instant (use a normal button), or it opens another page (use a link).
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import AsyncButtonCheckout from "./examples/checkout";
 import AsyncButtonFollow from "./examples/follow";
 import AsyncButtonCopyLink from "./examples/copy-link";
@@ -22,19 +21,30 @@ import AsyncButtonStatuses from "./examples/statuses";
   <AsyncButtonPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="A press starts a task that takes time and can fail, such as saving or uploading."
+  avoid="The action is instant (use a normal button), or it opens another page (use a link)."
+/>
+
 Use it for any action that takes a moment, such as saving a form or uploading a file. While the task runs, the button shows a spinner. When it's done, it shows a tick. If it fails, it turns red and offers a retry.
 
 The button doesn't run the task itself. Your app does the work and tells the button what to show, using the `status` prop. That keeps the button simple, and it works with any way you fetch data.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI async button to my project. Follow https://butterui.dev/docs/components/async-button.md
+```npm
+npx shadcn@latest add marhatta/butterui/async-button
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -90,6 +100,18 @@ Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinne
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI async button to my project.
+Follow https://butterui.dev/docs/components/async-button.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 

@@ -1,7 +1,7 @@
 ---
 icon: Download
 title: Installation
-description: Set up your project once. After that, adding a component is a copy and paste.
+description: Set up your project once. Then add any component.
 ---
 
 import { ComponentSource } from "@/mdx/component-source";
@@ -9,21 +9,63 @@ import { ComponentSource } from "@/mdx/component-source";
 In a hurry? Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot. Or follow the steps below.
 
 ```txt
-Set up ButterUI in my project. Follow https://butterui.dev/docs/installation.md
+Set up ButterUI in my project.
+Follow https://butterui.dev/docs/installation.md
 ```
 
-Every ButterUI component uses the same few packages, helpers and colors. You add those once, here. After that, you copy each component from its page. The page lists the files it needs.
-
-This guide assumes you already have a React project with Tailwind CSS 4.
+You need a React project with Tailwind CSS 4.
 
 <Callout type="warn" title="Tailwind CSS 3 is not supported">
   ButterUI uses Tailwind CSS 4 features. Upgrade first, then come back here.
 </Callout>
 
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
+
 <Steps>
 <Step>
 
-### Install the packages
+### Set up ButterUI
+
+```npm
+npx shadcn@latest add marhatta/butterui/setup
+```
+
+This adds the three files every component shares: the springs and colors in `components/butterui/`, and the `cn` helper in `lib/utils.ts`.
+
+The command uses the shadcn tool to copy the files from our GitHub repo. The tool isn't added to your project, and you don't need to use shadcn/ui.
+
+</Step>
+<Step>
+
+### Import the colors
+
+Add this to your global CSS file, below `@import "tailwindcss"`. You do this once. The path starts from your CSS file, so change it if yours is in another place.
+
+```css
+@import "../components/butterui/tokens.css";
+```
+
+To match your brand, see [Theming](/docs/theming).
+
+</Step>
+</Steps>
+
+That's the setup. Now pick a [component](/components). Its page has the command to add it.
+
+### If a file already exists
+
+The tool skips a file that is the same as ours, and asks before it replaces one that is different. If it asks about `lib/utils.ts` and yours already has a `cn` helper, press Enter to keep yours.
+
+</Tab>
+<Tab value="Manual">
+
+Every component uses the same few packages, helpers and colors. You add those once, here.
+
+<Steps>
+<Step>
+
+### Install the packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -34,7 +76,7 @@ npm install motion lucide-react clsx tailwind-merge
 </Step>
 <Step>
 
-### Add the helpers
+### Add the helpers [!toc]
 
 Everything that belongs to ButterUI goes in one folder, `components/butterui/`. Create the springs file there, as `components/butterui/butter-motion.ts`. It holds the shared springs, so every component moves the same way.
 
@@ -49,7 +91,7 @@ Components import these files as `@/components/butterui/butter-motion` and `@/li
 </Step>
 <Step>
 
-### Add the colors
+### Add the colors [!toc]
 
 Paste this into your global CSS file, below `@import "tailwindcss"`.
 
@@ -58,19 +100,13 @@ Paste this into your global CSS file, below `@import "tailwindcss"`.
 These variables set every color in ButterUI. Change them to match your brand, so you never edit component files to restyle them. See [Theming](/docs/theming).
 
 </Step>
-<Step>
+</Steps>
 
-### Add a component
-
-You're ready. Open a component page, such as [Async button](/docs/components/async-button), and copy the files under Get the code. Some components share a hook. The page shows it under Shared hooks.
+Your project now has these files:
 
 <Files>
   <Folder name="components" defaultOpen>
     <Folder name="butterui" defaultOpen>
-      <Folder name="hooks" defaultOpen>
-        <File name="use-steady-status.ts" />
-      </Folder>
-      <File name="async-button.tsx" />
       <File name="butter-motion.ts" />
     </Folder>
   </Folder>
@@ -79,5 +115,7 @@ You're ready. Open a component page, such as [Async button](/docs/components/asy
   </Folder>
 </Files>
 
-</Step>
-</Steps>
+That's the setup. Now pick a [component](/components). Its page lists the files to copy under Get the code.
+
+</Tab>
+</Tabs>

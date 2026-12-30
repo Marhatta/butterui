@@ -1,0 +1,60 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "ghost-field",
+      "type": "registry:item",
+      "title": "Ghost field",
+      "description": "A text field that offers the next words in faint text after the caret. Tab adds them.",
+      "registryDependencies": ["marhatta/butterui/setup"],
+      "files": [
+        {
+          "path": "ghost-field.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-field.tsx"
+        },
+        {
+          "path": "ghost-hint.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-hint.tsx"
+        },
+        {
+          "path": "ghost-insert.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-insert.ts"
+        },
+        {
+          "path": "ghost-text.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-text.tsx"
+        },
+        {
+          "path": "ghost-word.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-word.ts"
+        },
+        {
+          "path": "use-ghost-offer.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/use-ghost-offer.ts"
+        },
+        {
+          "path": "use-ghost-room.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/use-ghost-room.ts"
+        },
+        {
+          "path": "use-ghost-suggestion.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/use-ghost-suggestion.ts"
+        },
+        {
+          "path": "use-match-field.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/use-match-field.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/ghost-field"
+    }
+  ]
+}

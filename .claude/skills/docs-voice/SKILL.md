@@ -9,7 +9,7 @@ Public docs follow the conventions of shadcn/ui, Radix Primitives and Motion. Wh
 
 ## Reference patterns
 
-- **README:** name, a one or two sentence description, then short `Documentation`, `Contributing` and `License` sections that link out. Nothing else. (shadcn/ui, Radix)
+- **README:** the logo, a one or two sentence description, links, one still image of real components, About, Getting started, then `Documentation`, `Contributing` and `License`. Facts only. No moving images, badges or taglines. The image is in `public/readme/`, in light and dark. (shadcn/ui, Motion)
 - **CONTRIBUTING.md:** a short thank-you, "About this repository" (tooling bullets), "Structure" (tree plus a Path / Description table), "Development" (fork, clone, branch, install, run as `###` steps with commands), how to add components, commit convention, how to request components, testing. (shadcn/ui, Motion)
 - **Principles or guide docs:** a short vision paragraph, then principles as headed bullet lists. Neutral and declarative. (Radix philosophy.md)
 
@@ -52,7 +52,7 @@ Cut these on sight:
 | --- | --- | --- |
 | Component docs page | developer evaluating or copying | Demo first, then the code, then the details they'll hit, in the order under "Docs page" in `CONTRIBUTING.md`. Keyboard map and reduced-motion note are not optional. |
 | Internal notes (plans, decision records) | maintainers only | Kept out of the public repo. Context, decision, why, cost, and options considered when an alternative really lost. Under a page. Dated. |
-| README | someone who's never heard of us | shadcn/Radix shape: one-line description, then links to docs, contributing and license. |
+| README | someone who's never heard of us | Calm and professional. Show the components, say what ButterUI is, then how to start. Link out for the details. |
 | Landing copy | someone who's never heard of us | Concrete claims they can check in ten seconds. Show, then tell. |
 | Changelog | someone who copied an older version | What changed, why, and what they need to edit in their copy. |
 | Commits and PRs | reviewer | Conventional commit subject. Body says why, not what the diff already shows. |

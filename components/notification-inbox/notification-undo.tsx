@@ -40,7 +40,7 @@ export function NotificationUndo({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reducedMotion ? 0 : 16 }}
             transition={reducedMotion ? reducedMotionFallback : butterSpring}
-            className="pointer-events-auto flex min-h-12 items-center justify-between gap-3 rounded-xl border border-butterui-border bg-butterui-raised py-2 ps-4 pe-2 text-sm shadow-lg"
+            className="pointer-events-auto flex min-h-12 items-center justify-between gap-3 rounded-[calc(var(--corner)*0.75)] border border-butterui-border bg-butterui-raised py-2 ps-4 pe-2 text-sm shadow-lg"
           >
             {undo.text}
             <NotificationAction onClick={onUndo}>Undo</NotificationAction>

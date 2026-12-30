@@ -38,7 +38,7 @@ export function SiteNav({
       className={cn(
         "flex items-center gap-2 text-butterui-foreground transition-colors duration-300 sm:gap-5",
         floating
-          ? "fixed inset-x-3 top-4 z-40 mx-auto h-12 max-w-150 justify-between rounded-full border border-white/40 bg-butterui-surface/70 pr-1.5 pl-5 max-sm:w-fit max-sm:gap-6 shadow-[0_10px_30px_-14px_rgb(60_40_0/0.45)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-butterui-background/55"
+          ? "fixed inset-x-3 top-4 z-40 mx-auto h-12 max-w-150 justify-between rounded-full border border-white/40 bg-butterui-surface/85 pr-1.5 pl-5 max-sm:w-fit max-sm:gap-6 shadow-[0_10px_30px_-14px_rgb(60_40_0/0.45)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-butterui-background/75"
           : "h-14 border-butterui-border border-b bg-butterui-background px-4 md:px-6",
         className,
       )}

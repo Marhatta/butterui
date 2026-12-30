@@ -27,13 +27,15 @@ Gold is our main color. It fills the primary button and marks progress, focus ri
 
 | Role | Font | Notes |
 | --- | --- | --- |
-| Headlines | Fraunces | hero and page or section titles, upright, weight 400, `font-heading`. The one italic is the gold word in the hero. Section and page titles end with the gold dot |
-| UI and body | Instrument Sans | website only: text, labels, navigation, buttons |
+| Headlines | Fraunces | the hero and page titles outside the docs, upright, weight 400, `font-heading`. The one italic is in the hero. Page titles end with the gold dot. Section titles on the home page use Geist, weight 600, except the last one, which is on the butter again |
+| UI and body | Geist | website only: text, labels, navigation, buttons, and every heading in the docs |
 | Code | Geist Mono | code blocks and inline code only |
 | Wordmark | Instrument Sans Semibold, converted to outlines | gold dot on the `i`, in the accent fill. Use the SVG, never live text |
 | Icon | b and a dot | dark on butter gold at favicon sizes, on a still picture of the butter at 180px and up. The dot is dark here, because gold vanishes on gold |
 
 Sizes: 14, 16, 18, 20, `text-title` and the hero headline. Weights: 400, 500, 600.
+
+The docs use fewer sizes, so a page stays calm to read: 30 for the title, 20 for sections, 16 for text and smaller headings, 14 for code, tables and navigation, and 12 for sidebar group names and tags. Titles and headings are 600, navigation and labels are 500, text is 400.
 
 Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
 

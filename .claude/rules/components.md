@@ -16,5 +16,5 @@ paths:
 - Announce with standard patterns only: `role="alert"` for errors, `role="status"`, `aria-describedby`. No custom announcement state.
 - Tokens only (`bg-butterui-*`). Never `bg-background`, never hex.
 - Real `<button>` and form elements, keyboard support, visible focus, 44px targets.
-- Add or update the docs page, with category, useWhen and avoidWhen in its frontmatter.
+- Add or update the docs page, with `<UseWhen>` right after the preview, and list it in `docs/meta.json`.
 - Done means the definition of done in CONTRIBUTING.md, with evidence.

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "follow-tail",
+      "type": "registry:item",
+      "title": "Follow tail",
+      "description": "A scroll area that stays at the newest content, and leaves people alone when they scroll up.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-controllable-state"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "follow-tail-content.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-content.tsx"
+        },
+        {
+          "path": "follow-tail-context.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-context.ts"
+        },
+        {
+          "path": "follow-tail-divider.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-divider.tsx"
+        },
+        {
+          "path": "follow-tail-fade.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-fade.tsx"
+        },
+        {
+          "path": "follow-tail-pill.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-pill.tsx"
+        },
+        {
+          "path": "follow-tail-position.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-position.ts"
+        },
+        {
+          "path": "follow-tail-rows.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-rows.ts"
+        },
+        {
+          "path": "follow-tail-selection.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail-selection.ts"
+        },
+        {
+          "path": "follow-tail.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/follow-tail.tsx"
+        },
+        {
+          "path": "use-content-changes.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-content-changes.ts"
+        },
+        {
+          "path": "use-divider.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-divider.ts"
+        },
+        {
+          "path": "use-follow-tail.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-follow-tail.ts"
+        },
+        {
+          "path": "use-keep-place.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-keep-place.ts"
+        },
+        {
+          "path": "use-long-rows.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-long-rows.ts"
+        },
+        {
+          "path": "use-new-rows.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-new-rows.ts"
+        },
+        {
+          "path": "use-row-entrance.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-row-entrance.ts"
+        },
+        {
+          "path": "use-scroll-intent.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-scroll-intent.ts"
+        },
+        {
+          "path": "use-tail-glide.ts",
+          "type": "registry:file",
+          "target": "components/butterui/follow-tail/use-tail-glide.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/follow-tail"
+    }
+  ]
+}

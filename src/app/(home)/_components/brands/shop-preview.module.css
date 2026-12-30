@@ -1,0 +1,162 @@
+.page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-end-end-radius: var(--corner);
+  /* A wall, and the table the bag stands on. */
+  background: linear-gradient(var(--shop-wall) 0 80%, var(--shop-table) 80%);
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 28px;
+  font-size: 13px;
+}
+
+.bar svg {
+  width: 30px;
+  margin-inline-end: -12px;
+}
+
+.bar b {
+  margin-inline-end: auto;
+  font-family: var(--brand-font);
+  font-size: 16px;
+  font-weight: var(--brand-weight);
+}
+
+.stage {
+  position: absolute;
+  inset-inline-start: 11%;
+  bottom: 17%;
+  width: 232px;
+}
+
+/* The round shape behind the bag. */
+.stage::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--shop-circle);
+  content: "";
+  translate: -50% -54%;
+}
+
+.words {
+  position: absolute;
+  top: 76px;
+  inset-inline: 56% 32px;
+}
+
+.name {
+  font-family: var(--brand-font);
+  font-size: 36px;
+  font-weight: var(--brand-weight);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.price {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price span {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.description {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1080px) {
+  .stage {
+    inset-inline-start: 8%;
+    width: 180px;
+  }
+
+  .name {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    border-radius: 0;
+  }
+
+  .bar {
+    display: none;
+  }
+
+  .stage {
+    bottom: 9%;
+    width: 118px;
+  }
+
+  .stage::before {
+    width: 220px;
+    height: 220px;
+  }
+
+  .words {
+    top: 44px;
+    inset-inline: 44% 16px;
+  }
+
+  .description {
+    display: none;
+  }
+}
+
+/* The photos take the lower half here, so the description makes room. */
+@media (max-height: 800px) {
+  .stage {
+    bottom: 21%;
+    width: 164px;
+  }
+
+  .stage::before {
+    width: 300px;
+    height: 300px;
+  }
+
+  .words {
+    top: 64px;
+  }
+
+  .name {
+    font-size: 30px;
+  }
+
+  .description {
+    display: none;
+  }
+}
+
+@media (max-height: 800px) and (max-width: 700px) {
+  .stage {
+    bottom: 9%;
+    width: 80px;
+  }
+
+  .words {
+    top: 24px;
+  }
+
+  .name {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "autosave-field",
+      "type": "registry:item",
+      "title": "Autosave field",
+      "description": "A text field that saves as people type, and shows when it's saving, saved or failed.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-steady-status"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "autosave-field.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/autosave-field/autosave-field.tsx"
+        },
+        {
+          "path": "use-debounced-callback.ts",
+          "type": "registry:file",
+          "target": "components/butterui/autosave-field/use-debounced-callback.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/autosave-field"
+    }
+  ]
+}

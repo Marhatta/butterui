@@ -2,12 +2,11 @@
 icon: TextCursorInput
 title: Autosave field
 description: A text field that saves as people type, and shows when it's saving, saved or failed.
-useWhen: People edit a value that should save on its own, such as a title, a name or notes.
-avoidWhen: Changes need a review step before they count (use a form with a submit button), or the field is a search or filter (use a normal input).
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import AutosaveFieldProfile from "./examples/profile-settings";
 import AutosaveFieldDocumentTitle from "./examples/document-title";
 import AutosaveFieldFlaky from "./examples/flaky-network";
@@ -21,19 +20,30 @@ import AutosaveFieldTextarea from "./examples/textarea";
   <AutosaveFieldPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="People edit a value that should save on its own, such as a title, a name or notes."
+  avoid="Changes need a review step before they count (use a form with a submit button), or the field is a search or filter (use a normal input)."
+/>
+
 Use it where people expect their changes to stick without pressing Save, like a document title or a profile name. When they pause typing, the field asks your app to save. A small line under the field shows that it's saving, that it's saved, or that something went wrong.
 
 The field decides when to save. Your app does the saving and tells the field how it went, using the `status` prop. That keeps the field simple, and it works with any way you fetch data.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI autosave field to my project. Follow https://butterui.dev/docs/components/autosave-field.md
+```npm
+npx shadcn@latest add marhatta/butterui/autosave-field
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -104,6 +114,18 @@ Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinne
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI autosave field to my project.
+Follow https://butterui.dev/docs/components/autosave-field.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 

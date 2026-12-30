@@ -74,8 +74,15 @@ export type Butter = {
 /**
  * Draws butter on a canvas. Returns nothing without WebGL, and the CSS
  * gradient behind the canvas shows instead.
+ *
+ * `pinned` is for butter that stays in place while the page slides over it. It
+ * starts to leave the screen once it's fully covered, so it stops there. The
+ * browser can't tell that something is covered.
  */
-export function createButter(canvas: HTMLCanvasElement): Butter | undefined {
+export function createButter(
+  canvas: HTMLCanvasElement,
+  pinned = false,
+): Butter | undefined {
   const gl = canvas.getContext("webgl", { antialias: false });
   if (!gl) return;
 
@@ -185,10 +192,16 @@ export function createButter(canvas: HTMLCanvasElement): Butter | undefined {
   area.addEventListener("pointerdown", onPointerDown);
   const sizes = new ResizeObserver(resize);
   sizes.observe(canvas);
-  const sight = new IntersectionObserver((entries) => {
-    visible = entries.some((entry) => entry.isIntersecting);
-    update();
-  });
+  const sight = new IntersectionObserver(
+    (entries) => {
+      const entry = entries.at(-1);
+      visible = pinned
+        ? (entry?.intersectionRatio ?? 0) > 0.99
+        : Boolean(entry?.isIntersecting);
+      update();
+    },
+    { threshold: [0, 0.99] },
+  );
   sight.observe(canvas);
 
   return {

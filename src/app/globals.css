@@ -28,18 +28,18 @@
   --color-fd-accent: var(--butterui-raised);
   --color-fd-accent-foreground: var(--butterui-foreground);
   --color-fd-ring: var(--butterui-ring);
+  --color-fd-info: var(--butterui-accent-fill);
 }
 
 /* Makes dark: follow the .dark class. Tailwind follows the OS setting by default. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Website fonts only. The --font-instrument-sans, --font-fraunces and
+ * Website fonts only. The --font-geist, --font-fraunces and
  * --font-geist-mono variables are set by next/font in layout.tsx.
  */
 @theme inline {
-  --font-sans:
-    var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -60,52 +60,53 @@
 }
 
 /*
- * Docs: 16px text, about 70 characters a line, Fraunces for the two top heading
- * levels. The page is the lighter paper, so previews and the sidebar stand out.
- */
-html:has(#nd-notebook-layout) body {
-  background-color: var(--butterui-surface);
-}
-
-#nd-sidebar {
-  background-color: var(--butterui-background);
-}
-/*
- * The sidebar sits at the left edge and the contents list at the right. The
- * page is centred between them, up to 900px wide. Text keeps a comfortable line
- * length, while previews, code and tables use the whole column.
+ * Docs. The sidebar sits at the left edge and the contents list at the right.
+ * The page is centred between them, 768px wide, so text, previews, code and
+ * tables share the same two edges.
  */
 #nd-notebook-layout {
   --fd-layout-width: 100%;
 }
 
-/* Only the page title is Fraunces. Other headings use the text font. */
+#nd-page > * {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* Sizes step down evenly: title 30, section 20, then 16 for text and 14 for code. */
 #nd-page h1 {
-  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
-  font-size: 2.375rem;
-  font-weight: 400;
-  font-variation-settings:
-    "SOFT" 100,
-    "opsz" 144;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-size: 1.875rem;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+#nd-page > p {
+  font-size: 1rem;
 }
 
 #nd-page .prose {
+  color: var(--butterui-foreground);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+#nd-page .prose > :first-child {
+  margin-top: 0.75rem;
 }
 
 #nd-page .prose h2:not(.not-prose, .not-prose *) {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.015em;
-  margin-top: 3rem;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
 }
 
 #nd-page .prose h3:not(.not-prose, .not-prose *) {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 600;
+  margin-top: 2rem;
 }
 
 #nd-page .prose [role="tabpanel"] {
@@ -117,7 +118,29 @@ html:has(#nd-notebook-layout) body {
 }
 
 /*
- * One top line: the first sidebar link, the breadcrumb or title, and "On this
+ * On phones, short blocks wrap, so people see a whole command and the copy
+ * button covers none of it. Longer code still scrolls, to keep its shape.
+ */
+@media (max-width: 40rem) {
+  #nd-page figure pre:not(:has(.line:nth-child(3))) {
+    width: auto;
+    padding-inline-end: 2.5rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+}
+
+#nd-page .prose :not(pre) > code {
+  border: 0;
+}
+
+/* Contents list: rows a little closer together than the default. */
+#nd-toc a {
+  padding-block: 0.25rem;
+}
+
+/*
+ * One top line: the first sidebar link, the title, and "On this
  * page" all start at the same height, about 34px under the top bar.
  */
 #nd-sidebar {
@@ -141,15 +164,6 @@ html:has(#nd-notebook-layout) body {
 
 #nd-page > :last-child {
   margin-top: 32px;
-}
-
-#nd-page > * {
-  width: 100%;
-  margin-inline: auto;
-}
-
-#nd-page .prose > :is(p, ul, ol) {
-  max-width: 72ch;
 }
 
 /* Some colors of the code theme are too faint to read; these pass AA. */
@@ -213,9 +227,17 @@ html:has(#nd-notebook-layout) body {
   --fd-header-height: 3.5rem;
 }
 
-/* The page you're on, in the sidebar: gold behind it, text dark enough to read. */
-#nd-sidebar a[data-active="true"] {
-  color: var(--butterui-foreground);
+/* The "new" tag on a page. Set by `status: new` at the top of its .mdx file. */
+[data-status="new"] {
+  display: inline-block;
+  margin-inline-start: 0.375rem;
+  border: 1px solid var(--butterui-border);
+  border-radius: 999px;
+  padding: 0.125rem 0.375rem;
+  color: var(--butterui-accent);
+  font-size: 0.75rem;
+  line-height: 1;
+  text-transform: capitalize;
 }
 
 /*
@@ -224,7 +246,7 @@ html:has(#nd-notebook-layout) body {
  * 400, 500 and 600. Geist Mono is for code only.
  */
 @theme static {
-  --text-title: clamp(2rem, 3.2vw, 2.75rem);
+  --text-title: clamp(1.75rem, 2.4vw, 2.25rem);
   --text-title--line-height: 1.1;
 }
 
@@ -292,6 +314,32 @@ html:has(#nd-notebook-layout) body {
 /* Keeps a focused element clear of the website's top bar. */
 html:has([data-site]) {
   scroll-padding-top: 4.5rem;
+}
+
+/*
+ * One plain page color to read on. Code, previews and cards sit on it in the
+ * other paper color, so they need no strong border. The paper grain is off
+ * here, because it also draws over the letters.
+ */
+html:has(#nd-notebook-layout) {
+  --docs-page: var(--butterui-surface);
+  --docs-well: var(--butterui-background);
+  --color-fd-background: var(--docs-page);
+  --color-fd-card: var(--docs-well);
+  --color-fd-secondary: var(--docs-well);
+}
+
+html.dark:has(#nd-notebook-layout) {
+  --docs-page: var(--butterui-background);
+  --docs-well: var(--butterui-surface);
+}
+
+html:has(#nd-notebook-layout) :is(body, #nd-subnav) {
+  background-color: var(--docs-page);
+}
+
+html:has(#nd-notebook-layout) .butterui-grain {
+  display: none;
 }
 
 /*
@@ -376,6 +424,44 @@ html:has([data-site]) {
 .quiet-accordion [role="region"] > div {
   padding-inline: 0;
   padding-bottom: 1rem;
+}
+
+/*
+ * Sidebar: small quiet group names, and page names in the text color. The
+ * second id is the same list on a phone, where rows stay taller for fingers.
+ */
+:is(#nd-sidebar, #nd-sidebar-mobile) p {
+  color: var(--butterui-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a {
+  color: var(--butterui-foreground);
+  font-weight: 500;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a svg {
+  color: var(--butterui-muted);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  background-color: var(--butterui-raised);
+}
+
+#nd-sidebar a {
+  padding-block: 0.375rem;
+}
+
+/* Gold marks where you are with a line. The words stay in the text color. */
+#nd-page [role="tab"][data-state="active"],
+#nd-toc a[data-active="true"] {
+  color: var(--butterui-foreground);
+}
+
+/* The icons on cards lie flat, like everything else on the page. */
+#nd-page [data-card] > :first-child {
+  box-shadow: none;
 }
 
 /* Even line breaks in headings, and no single word left alone in a paragraph. */

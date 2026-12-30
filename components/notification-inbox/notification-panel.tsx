@@ -107,10 +107,12 @@ export function NotificationPanel({
           className={cn(
             "absolute flex flex-col text-start font-sans text-butterui-foreground outline-none",
             "border border-butterui-border bg-butterui-surface shadow-xl",
+            // Follows your radius, and stops before the corners get too big for the text.
+            "[--corner:min(calc(var(--butterui-radius)*2),1.5rem)]",
             isSheet
               ? // The part below the screen (`after`) shows when the spring overshoots.
-                "inset-x-0 bottom-0 h-[85dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)] after:absolute after:inset-x-0 after:top-full after:h-20 after:bg-butterui-surface"
-              : "overflow-hidden rounded-2xl",
+                "inset-x-0 bottom-0 h-[85dvh] rounded-t-(--corner) pb-[env(safe-area-inset-bottom)] after:absolute after:inset-x-0 after:top-full after:h-20 after:bg-butterui-surface"
+              : "overflow-hidden rounded-(--corner)",
           )}
         >
           {children({ isSheet, startDrag })}

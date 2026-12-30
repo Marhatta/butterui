@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Instrument_Sans } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import {
   SITE_DESCRIPTION,
@@ -9,11 +9,13 @@ import {
   SITE_TAGLINE,
   SITE_URL,
 } from "@/lib/site";
+import { source } from "@/lib/source";
 import "./globals.css";
 
-const instrumentSans = Instrument_Sans({
+// Everything you read. Drawn for screens, with open letters and clear word gaps.
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-geist",
 });
 
 // Headings. SOFT rounds the letters, opsz draws large sizes with finer detail.
@@ -65,17 +67,33 @@ export const metadata: Metadata = {
   },
 };
 
+// Our own words for Fumadocs' copy button on docs pages. Screen readers read the
+// second one out after a copy.
+const WORDS = {
+  "Copy Markdown(page actions)": "Copy page",
+  "Copied Markdown(page actions)": "Page copied",
+};
+
+/** Every docs page. The search shows these before you type. */
+const searchLinks = source
+  .getPages()
+  .map((page): [string, string] => [page.data.title, page.url]);
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${fraunces.variable} ${frauncesItalic.variable} ${geistMono.variable}`}
+      className={`${geist.variable} ${fraunces.variable} ${frauncesItalic.variable} ${geistMono.variable}`}
     >
       {/* Browser extensions add attributes to <body> before React loads. */}
       <body suppressHydrationWarning>
         {/* Light by default. People can switch, and the choice is remembered. */}
-        <RootProvider theme={{ defaultTheme: "light", enableSystem: false }}>
+        <RootProvider
+          theme={{ defaultTheme: "light", enableSystem: false }}
+          i18n={{ translations: WORDS }}
+          search={{ options: { links: searchLinks } }}
+        >
           {children}
         </RootProvider>
         <div aria-hidden className="butterui-grain" />

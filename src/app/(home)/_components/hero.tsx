@@ -2,8 +2,6 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { PillLink } from "@/shell/links";
 import { COMPONENTS_URL, START_URL } from "@/shell/links-data";
-import site from "@/shell/site.module.css";
-import { ButterCanvas } from "./butter-canvas";
 import styles from "./hero.module.css";
 
 /** One word of the headline. Rises into place after `delay` seconds. */
@@ -17,9 +15,8 @@ function Word({ delay, children }: { delay: number; children: ReactNode }) {
 
 export function Hero() {
   return (
-    <section className={cn("light", site.gold, styles.hero)}>
-      <ButterCanvas />
-      <div className={styles.heroCopy}>
+    <section className={styles.hero}>
+      <div>
         <h1 className={cn("font-heading", styles.heroTitle)}>
           <Word delay={0}>Small</Word> <Word delay={0.08}>parts,</Word>
           <br />{" "}
@@ -32,8 +29,7 @@ export function Hero() {
           className={cn(styles.fadeIn, styles.sub)}
           style={{ animationDelay: "0.8s" }}
         >
-          Complete React components for real product interfaces. Copy them into
-          your project, and they are yours.
+          Make your React app feel finished.
         </p>
         <div
           className={cn(styles.fadeIn, "mt-8")}

@@ -20,7 +20,10 @@ export function useSteadyStatus<Status extends string>(status: Status) {
     let wait = 0;
     if (status === "pending") wait = steady === "error" ? 0 : SPINNER_DELAY;
     else if (steady === "pending") {
-      wait = spinnerShownAt.current + SPINNER_MINIMUM - Date.now();
+      // Never below 0: browsers can turn a very large negative wait, such as for
+      // a task that was running from the start, into days.
+      const left = spinnerShownAt.current + SPINNER_MINIMUM - Date.now();
+      wait = Math.max(0, left);
     }
 
     const timer = setTimeout(() => {

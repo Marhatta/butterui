@@ -1,23 +1,24 @@
-import { Details } from "@/app/(home)/_components/details";
+import { Brands } from "@/app/(home)/_components/brands/brands";
+import { Ending } from "@/app/(home)/_components/ending";
 import { Faq } from "@/app/(home)/_components/faq";
-import { GetStarted } from "@/app/(home)/_components/get-started";
-import { Hero } from "@/app/(home)/_components/hero";
+import { Install } from "@/app/(home)/_components/install";
 import { JsonLd } from "@/app/(home)/_components/json-ld";
-import { Offer } from "@/app/(home)/_components/offer";
-import { WorksWithAi } from "@/app/(home)/_components/works-with-ai";
+import { Opening } from "@/app/(home)/_components/opening";
 import { PageShell } from "@/shell/page-shell";
+import site from "@/shell/site.module.css";
 
 /** The home page. Each section lives in its own file in ./_components. */
 export default function HomePage() {
   return (
     <PageShell overHero>
       <JsonLd />
-      <Hero />
-      <Offer />
-      <Details />
-      <WorksWithAi />
-      <Faq />
-      <GetStarted />
+      <Opening />
+      <Brands />
+      <div className={site.wrap}>
+        <Install />
+        <Faq />
+      </div>
+      <Ending />
     </PageShell>
   );
 }

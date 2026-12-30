@@ -44,7 +44,7 @@ export const NotificationRow = forwardRef<HTMLLIElement, NotificationRowProps>(
         "cursor-pointer wrap-break-word text-start text-sm leading-5 outline-none",
         read ? "text-butterui-muted" : "font-semibold",
         // Stretches over the whole row, so a press anywhere counts.
-        "after:absolute after:inset-0 after:rounded-xl active:after:bg-butterui-foreground/5",
+        "after:absolute after:inset-0 after:rounded-[calc(var(--corner)*0.75)] active:after:bg-butterui-foreground/5",
         "focus-visible:after:outline-2 focus-visible:after:outline-butterui-ring focus-visible:after:-outline-offset-2",
       ),
     };
@@ -59,7 +59,7 @@ export const NotificationRow = forwardRef<HTMLLIElement, NotificationRowProps>(
         // Closes from the bottom, as fast as the rows below move up.
         exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
         transition={reducedMotion ? reducedMotionFallback : butterSpring}
-        className="group/row relative mx-2 overflow-hidden rounded-xl"
+        className="group/row relative mx-2 overflow-hidden rounded-[calc(var(--corner)*0.75)]"
       >
         <NotificationSwipe onRemove={onRemove}>
           <div className="relative flex gap-3 px-4 pt-3 pb-1.5 hover:bg-butterui-raised/60 pointer-coarse:pb-0">

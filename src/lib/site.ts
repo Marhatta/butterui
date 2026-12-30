@@ -6,4 +6,4 @@ export const SITE_URL = "https://butterui.dev";
 export const SITE_NAME = "ButterUI";
 export const SITE_TAGLINE = "Small parts, finely made.";
 export const SITE_DESCRIPTION =
-  "A collection of accessible, animated React components for real product interfaces. Copy a component into your app and own the code.";
+  "React components that make your app feel finished. A notification inbox, a dock, a chat scroller and more. Accessible, animated, and the code is yours.";

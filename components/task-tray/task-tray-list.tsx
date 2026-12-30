@@ -39,6 +39,7 @@ export function TaskTrayList({
   const showCancelAll = onCancel && active.length >= 2;
   const showClear = onDismiss && finished.length >= 2;
   const showRetryAll = onRetry && failed.length >= 2;
+  const hasButtons = showClear || showRetryAll || showCancelAll;
 
   // Arrow keys move between rows. Escape cancels the task in focus.
   function handleKeyDown(event: KeyboardEvent<HTMLLIElement>, task: Task) {
@@ -89,7 +90,12 @@ export function TaskTrayList({
                 transition={transition}
                 // The row's keys only work while focus is on the row or its buttons.
                 onKeyDown={(event) => handleKeyDown(event, task)}
-                className={cn("group/row", rowStyles)}
+                className={cn(
+                  "group/row",
+                  rowStyles,
+                  // At the end of the tray, its corners would cut off the focus ring.
+                  !hasButtons && "last:rounded-b-(--corner)",
+                )}
               >
                 <TaskTrayRow task={task} {...handlers} />
               </motion.li>
@@ -98,7 +104,7 @@ export function TaskTrayList({
         </motion.ul>
       </div>
 
-      {(showClear || showRetryAll || showCancelAll) && (
+      {hasButtons && (
         <div
           {...focusKept}
           className="flex justify-end gap-2 border-butterui-border border-t px-2 py-2"

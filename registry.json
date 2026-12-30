@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "butterui",
+  "homepage": "https://butterui.dev",
+  "include": [
+    "components/shared/registry.json",
+    "components/async-button/registry.json",
+    "components/autosave-field/registry.json",
+    "components/dock/registry.json",
+    "components/follow-tail/registry.json",
+    "components/ghost-field/registry.json",
+    "components/notification-inbox/registry.json",
+    "components/task-tray/registry.json"
+  ]
+}

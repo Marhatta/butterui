@@ -726,3 +726,27 @@ test("a tap on a sheet that's still opening doesn't stop it", async () => {
 
   await expect.poll(() => sheet().getBoundingClientRect().bottom).toBe(800);
 });
+
+test("the panel, rows and buttons follow the corner radius of the brand", async () => {
+  await page.viewport(1000, 800);
+  const { container } = render(<App />);
+  await open();
+  const corner = (selector: string) =>
+    getComputedStyle(container.querySelector(selector) as Element)
+      .borderBottomLeftRadius;
+  const corners = (radius: string) => {
+    container.style.setProperty("--butterui-radius", radius);
+    const action = page.getByRole("button", { name: "Accept" }).element();
+    return [
+      corner("dialog > div"),
+      corner("dialog li"),
+      getComputedStyle(action).borderBottomLeftRadius,
+    ];
+  };
+
+  expect(corners("0.5rem")).toEqual(["16px", "12px", "8px"]);
+  expect(corners("0.25rem")).toEqual(["8px", "6px", "4px"]);
+  expect(corners("0")).toEqual(["0px", "0px", "0px"]);
+  // Bigger corners would cut into the text.
+  expect(corners("2rem")).toEqual(["24px", "18px", "32px"]);
+});

@@ -1,0 +1,21 @@
+/* The butter fills the screen and stays there until the opening has passed. */
+.opening {
+  position: relative;
+  background: var(--butter-fallback);
+}
+
+.butter {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Laid over the butter. It lets the pointer through, so the butter and its pause
+   button can still be reached. The things in it that people can press take the
+   pointer back, each in its own file. */
+.content {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}

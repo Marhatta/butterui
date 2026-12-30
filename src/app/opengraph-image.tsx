@@ -99,7 +99,7 @@ export default async function Image() {
           color: "#3a2a12",
         }}
       >
-        Accessible React components you copy into your app.
+        Make your React app feel finished.
       </div>
     </div>,
     { ...size, fonts },

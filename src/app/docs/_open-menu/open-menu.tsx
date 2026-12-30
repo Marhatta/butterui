@@ -28,12 +28,12 @@ export function OpenMenu({ markdownUrl }: OpenMenuProps) {
   return (
     <Popover>
       <PopoverTrigger
+        aria-label="Open this page in"
         className={cn(
           buttonVariants({ variant: "secondary", size: "sm" }),
-          "gap-2 data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground",
+          "rounded-s-none border-s-0 px-1.5 data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground",
         )}
       >
-        Open
         <ChevronDown className="size-3.5 text-fd-muted-foreground" />
       </PopoverTrigger>
       <PopoverContent className="flex flex-col">

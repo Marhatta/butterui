@@ -69,7 +69,7 @@ export function SiteFooter({ className }: { className?: string }) {
               Small parts, finely made.
             </p>
             <p className="mt-2 max-w-[34ch] leading-relaxed">
-              Complete React components you copy into your app and own.
+              Make your React app feel finished.
             </p>
           </div>
           <nav
