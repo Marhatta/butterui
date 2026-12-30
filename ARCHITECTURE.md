@@ -12,12 +12,14 @@ components                 the library
 │   ├── <name>.test.tsx    behavior tests (fast, in jsdom)
 │   ├── <name>.browser.test.tsx  checks in real Chrome (axe, focus, motion)
 │   ├── docs.mdx           its docs page
+│   ├── registry.json      its files and packages, for the install command
 │   └── examples           live demos on its docs page
 │       ├── demo.tsx       every state, for /lab and check-fresh
 │       └── preview.tsx    the example at the top of the docs page
 └── shared                 copied once per project
     ├── butter-motion.ts   shared springs
     ├── utils.ts           cn()
+    ├── registry.json      these files, for the install command
     ├── hooks              hooks two or more components use, copied to hooks/,
     │                      each with its own test (use-*.test.ts)
     └── tokens.css         colors and radius
@@ -32,7 +34,7 @@ src                        the website, never copied
 │   ├── lab                every state of every component, in development only
 │   └── llms               the docs as Markdown for AI tools
 ├── shell                  shared by every page: navigation, footer, headings, links
-└── lib                    loads the docs pages and builds the Markdown for AI tools
+└── lib                    loads the docs pages, and builds the Markdown for AI tools
 scripts                    check-fresh, check-llms
 tests                      shared test code, never copied
 ├── setup.ts, helpers.ts   setup and helpers for the fast tests
@@ -63,17 +65,30 @@ tests                      shared test code, never copied
 
 ## Distribution
 
-Components are copied from their docs page. There is no CLI or package to install.
+People add a component with a command, or copy it by hand from its docs page. Both put the same files in the same places. There is no package to install.
+
+### With the CLI
+
+`npx shadcn@latest add marhatta/butterui/<name>` reads `registry.json` at the root of this repo, on the `main` branch. That file points to a `registry.json` in each component's folder, which lists the component's files, where to save them and the packages they need. This is shadcn's [GitHub registry](https://ui.shadcn.com/docs/registry/github) format, so there is nothing to build or host. We use the shadcn tool because many projects already know it. It isn't a dependency, and people don't need shadcn/ui.
+
+- Every component depends on `setup`: the springs, the colors and `cn`. The tool skips files that are already there.
+- A list can only name files in its own folder. So `setup` and each shared hook are items in `components/shared/registry.json`, and a component names the ones it needs in `registryDependencies`.
+- Items use the types `registry:item` and `registry:file`. They keep our code exactly as written. Other types set up shadcn/ui first and rewrite imports.
+- `components/shared/utils.ts` has the same text as the one shadcn/ui adds, so the tool doesn't ask to replace it. That's why Biome doesn't format it.
+
+`pnpm test` fails when a `registry.json` is missing a component, file or package. `pnpm check:fresh` checks them with shadcn's own validator, then adds every component to a new Next.js app and builds it.
+
+### By hand
 
 People set up a project once, as described on the Installation page (`docs/installation.mdx`):
 
 1. Install `motion`, `lucide-react`, `clsx` and `tailwind-merge`.
-2. Copy `butter-motion.ts` and `utils.ts` from `components/shared/` into their `lib/` folder.
+2. Copy `butter-motion.ts` to `components/butterui/`, and `utils.ts` to `lib/`. Both are in `components/shared/`.
 3. Paste `components/shared/tokens.css` into their global CSS file.
 
 After that, people copy each component from its docs page. A single-file component is saved as `components/butterui/<name>.tsx`. A component with more than one file (such as its own hook or parts) is saved as a folder, `components/butterui/<name>/`, with the same files it has here. Each file does one job (see "Code standards" in `CONTRIBUTING.md`). No barrel (`index.ts`) files.
 
-A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/components/butterui/hooks/use-*`) and each component page that uses it shows it, folded, under "Shared hooks". Hooks have no pages of their own, so people don't mistake them for general tools. `pnpm check:fresh` fails if a component imports a file its page does not cover.
+A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/components/butterui/hooks/use-*`) and each component page that uses it shows it, folded, under "Shared hooks". Hooks have no pages of their own, so people don't mistake them for general tools. `pnpm test` fails if a page is missing its command or a file its component imports.
 
 Components import `@/components/butterui/butter-motion`, `@/components/butterui/hooks/use-*` and `@/lib/utils`, the paths they have after copying. Everything ButterUI owns lands in the user's `components/butterui/`; only `cn` stays in `lib/`, where most projects already have it. In this repo, `tsconfig.json` points those paths at `components/shared/` and `components/shared/hooks/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
 

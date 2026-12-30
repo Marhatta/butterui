@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "async-button",
+      "type": "registry:item",
+      "title": "Async button",
+      "description": "A button that shows people their action is working, done or failed.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-steady-status"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "async-button.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/async-button.tsx"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/async-button"
+    }
+  ]
+}

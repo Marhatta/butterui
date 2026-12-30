@@ -1,0 +1,81 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "dock",
+      "type": "registry:item",
+      "title": "Dock",
+      "description": "A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.",
+      "registryDependencies": ["marhatta/butterui/setup"],
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "dock-background.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-background.tsx"
+        },
+        {
+          "path": "dock-badge.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-badge.tsx"
+        },
+        {
+          "path": "dock-context.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-context.ts"
+        },
+        {
+          "path": "dock-item.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-item.tsx"
+        },
+        {
+          "path": "dock-magnify.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-magnify.ts"
+        },
+        {
+          "path": "dock-ref.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-ref.ts"
+        },
+        {
+          "path": "dock-separator.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-separator.tsx"
+        },
+        {
+          "path": "dock-sides.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock-sides.ts"
+        },
+        {
+          "path": "dock.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/dock/dock.tsx"
+        },
+        {
+          "path": "use-dock-part.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/use-dock-part.ts"
+        },
+        {
+          "path": "use-dock-quiet.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/use-dock-quiet.ts"
+        },
+        {
+          "path": "use-dock-touch.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/use-dock-touch.ts"
+        },
+        {
+          "path": "use-roving-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/use-roving-focus.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/dock"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "task-tray",
+      "type": "registry:item",
+      "title": "Task tray",
+      "description": "A list of background tasks, such as uploads, with progress, retry and cancel.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-controllable-state",
+        "marhatta/butterui/use-steady-status"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "task-tray-list.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-list.tsx"
+        },
+        {
+          "path": "task-tray-ring.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-ring.tsx"
+        },
+        {
+          "path": "task-tray-row.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-row.tsx"
+        },
+        {
+          "path": "task-tray-summary.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-summary.ts"
+        },
+        {
+          "path": "task-tray.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray.tsx"
+        },
+        {
+          "path": "use-auto-collapse.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-auto-collapse.ts"
+        },
+        {
+          "path": "use-auto-dismiss.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-auto-dismiss.ts"
+        },
+        {
+          "path": "use-corner-drag.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-corner-drag.ts"
+        },
+        {
+          "path": "use-corner-radius.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-corner-radius.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/task-tray"
+    }
+  ]
+}

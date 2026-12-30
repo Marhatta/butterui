@@ -10,7 +10,7 @@ Please take a moment to review this document before submitting your first pull r
 
 - We use [pnpm](https://pnpm.io) for development.
 - The website and docs are a single [Next.js](https://nextjs.org) app using [Fumadocs](https://fumadocs.dev).
-- Components are distributed as source code, copied from the docs.
+- Components are distributed as source code, added with a command or copied from the docs.
 - All contributions are released under the [MIT license](./LICENSE) and stay free.
 
 ## Structure
@@ -147,7 +147,7 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 | `pnpm test` (Vitest) | state and async behaviour in jsdom, on React 19 and 18. Also axe, focus rings, tap areas and reduced motion in real Chrome (`*.browser.test.tsx`) | before finishing, CI |
 | `pnpm build` | a site that does not build | CI |
 | `pnpm check:llms` | AI Markdown pages with missing code | CI |
-| `pnpm check:fresh` | files that do not stand alone: copied into a new Next.js app, they must build | CI |
+| `pnpm check:fresh` | files that do not stand alone: added to a new Next.js app, they must build | CI |
 | `pnpm audit --prod` | known security problems in dependencies. Reports only | CI |
 | Maintainer review | design, naming, anything the tools miss | every pull request |
 
@@ -155,8 +155,8 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 
 Every component page has the same sections, in this order, so people always know where to look:
 
-1. Preview, then a sentence or two on what it is. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). "Use it when" and "Avoid it when" come from the frontmatter.
-2. **Get the code**: the line to paste into an AI tool, then the steps. The main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
+1. Preview, then a sentence or two on what it is. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). `<UseWhen>` comes right after the preview. List the page in `docs/meta.json` too, under the same group as in the gallery's `catalog.ts`. List its files in a `registry.json` in the component's folder, and add that file to the `registry.json` at the root, for the install command. `status: new` in the frontmatter adds a "New" tag.
+2. **Get the code**: a CLI tab with the install command, a Manual tab with the steps, then the line to paste into an AI tool. In the steps, the main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
 3. **Usage**: the smallest code that works.
 4. **Examples**: one per feature or prop.
 5. **Real-world examples**: small pieces of real apps in tabs, some with most props and some with only the required ones.
@@ -173,7 +173,7 @@ Every component page has the same sections, in this order, so people always know
 - [ ] Still smooth on a throttled CPU
 - [ ] `<name>.test.tsx` for states and behavior, and `<name>.browser.test.tsx` for real Chrome: axe, focus, tap areas, reduced motion
 - [ ] Each test checks one thing a user or developer would notice, with a plain English name. Shared helpers live in `tests/`. A shared hook's rules are tested once, in its own test file, not again in each component
-- [ ] `pnpm check:fresh` passes: copied into a new Next.js app, it builds
+- [ ] `pnpm check:fresh` passes: added to a new Next.js app, it builds
 - [ ] Works when the user only changes `--butterui-*`
 - [ ] Docs page, `llms.txt` line, landing demo
 

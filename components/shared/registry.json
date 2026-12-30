@@ -1,0 +1,56 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "setup",
+      "type": "registry:item",
+      "title": "Setup",
+      "description": "The springs, colors and helper every component uses.",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "butter-motion.ts",
+          "type": "registry:file",
+          "target": "components/butterui/butter-motion.ts"
+        },
+        {
+          "path": "tokens.css",
+          "type": "registry:file",
+          "target": "components/butterui/tokens.css"
+        },
+        {
+          "path": "utils.ts",
+          "type": "registry:file",
+          "target": "lib/utils.ts"
+        }
+      ],
+      "docs": "If this is your first ButterUI component, import components/butterui/tokens.css in your global CSS file. It holds the colors: https://butterui.dev/docs/installation"
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:item",
+      "title": "Controllable state hook",
+      "description": "Lets a component keep its own state, or take it from your app.",
+      "files": [
+        {
+          "path": "hooks/use-controllable-state.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-controllable-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-steady-status",
+      "type": "registry:item",
+      "title": "Steady status hook",
+      "description": "Keeps a spinner from flashing on a fast task.",
+      "files": [
+        {
+          "path": "hooks/use-steady-status.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-steady-status.ts"
+        }
+      ]
+    }
+  ]
+}

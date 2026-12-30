@@ -1,0 +1,174 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "notification-inbox",
+      "type": "registry:item",
+      "title": "Notification inbox",
+      "description": "A bell with an unread count, and a panel where people read, filter and clear their notifications.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-controllable-state"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "notification-action.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-action.tsx"
+        },
+        {
+          "path": "notification-arrived.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-arrived.tsx"
+        },
+        {
+          "path": "notification-badge.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-badge.tsx"
+        },
+        {
+          "path": "notification-bell.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-bell.tsx"
+        },
+        {
+          "path": "notification-content.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-content.tsx"
+        },
+        {
+          "path": "notification-dates.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-dates.ts"
+        },
+        {
+          "path": "notification-error.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-error.tsx"
+        },
+        {
+          "path": "notification-filter.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-filter.tsx"
+        },
+        {
+          "path": "notification-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-focus.ts"
+        },
+        {
+          "path": "notification-header.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-header.tsx"
+        },
+        {
+          "path": "notification-inbox.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-inbox.tsx"
+        },
+        {
+          "path": "notification-list.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-list.tsx"
+        },
+        {
+          "path": "notification-load-more.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-load-more.tsx"
+        },
+        {
+          "path": "notification-message.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-message.tsx"
+        },
+        {
+          "path": "notification-panel.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-panel.tsx"
+        },
+        {
+          "path": "notification-row-controls.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-row-controls.tsx"
+        },
+        {
+          "path": "notification-row.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-row.tsx"
+        },
+        {
+          "path": "notification-skeleton.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-skeleton.tsx"
+        },
+        {
+          "path": "notification-styles.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-styles.ts"
+        },
+        {
+          "path": "notification-swipe.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-swipe.tsx"
+        },
+        {
+          "path": "notification-types.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-types.ts"
+        },
+        {
+          "path": "notification-undo.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/notification-undo.tsx"
+        },
+        {
+          "path": "use-arrived-rows.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-arrived-rows.ts"
+        },
+        {
+          "path": "use-bell-swing.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-bell-swing.ts"
+        },
+        {
+          "path": "use-inbox-undo.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-inbox-undo.ts"
+        },
+        {
+          "path": "use-keep-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-keep-focus.ts"
+        },
+        {
+          "path": "use-modal-dialog.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-modal-dialog.ts"
+        },
+        {
+          "path": "use-now.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-now.ts"
+        },
+        {
+          "path": "use-panel-place.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-panel-place.ts"
+        },
+        {
+          "path": "use-sheet-drag.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-sheet-drag.ts"
+        },
+        {
+          "path": "use-sheet-scroll-lock.ts",
+          "type": "registry:file",
+          "target": "components/butterui/notification-inbox/use-sheet-scroll-lock.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/notification-inbox"
+    }
+  ]
+}

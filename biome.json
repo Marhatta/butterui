@@ -60,6 +60,11 @@
       }
     },
     {
+      "includes": ["components/shared/utils.ts"],
+      "formatter": { "enabled": false },
+      "assist": { "enabled": false }
+    },
+    {
       "includes": ["scripts/**"],
       "linter": { "rules": { "suspicious": { "noConsole": "off" } } }
     }
