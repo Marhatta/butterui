@@ -2,12 +2,11 @@
 icon: ListChecks
 title: Task tray
 description: A list of background tasks, such as uploads, with progress, retry and cancel.
-useWhen: People start work that runs in the background and takes a while, such as uploads, exports or imports.
-avoidWhen: There is only one task and it belongs to a button (use the async button), or you need a toast for one quick result.
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import TaskTrayPreview from "./examples/preview";
 import TaskTraySummary from "./examples/summary";
 import TaskTrayStatuses from "./examples/statuses";
@@ -22,19 +21,30 @@ import SidebarSync from "./examples/sidebar-sync";
   <TaskTrayPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="People start work that runs in the background and takes a while, such as uploads, exports or imports."
+  avoid="There is only one task and it belongs to a button (use the async button), or you need a toast for one quick result."
+/>
+
 Use it for work that keeps going after people click, like uploading ten photos. Each task gets a row with its name, a status and a progress ring. People can pause, resume or cancel a task that has not finished, retry one that failed, and dismiss one that is done. The header sums things up. Press it and the panel shrinks into a small pill that keeps working in the background.
 
 Your app runs the tasks and tells the tray how they are going. The tray only shows them. It is a normal block, so you place it anywhere: in a corner, in a sidebar or in a page.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI task tray to my project. Follow https://butterui.dev/docs/components/task-tray.md
+```npm
+npx shadcn@latest add marhatta/butterui/task-tray
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -71,6 +81,7 @@ If Installation is done, you already have these.
         <File name="task-tray-summary.ts" />
         <File name="use-auto-dismiss.ts" />
         <File name="use-corner-drag.ts" />
+        <File name="use-corner-radius.ts" />
         <File name="use-auto-collapse.ts" />
       </Folder>
     </Folder>
@@ -132,6 +143,14 @@ Save this next to it, as `components/butterui/task-tray/use-corner-drag.ts`. It 
 
 </Accordion>
 
+<Accordion title="use-corner-radius.ts">
+
+Save this next to it, as `components/butterui/task-tray/use-corner-radius.ts`. It keeps the tray's corners round while it opens and closes.
+
+<ComponentSource path="components/task-tray/use-corner-radius.ts" />
+
+</Accordion>
+
 <Accordion title="use-auto-collapse.ts">
 
 Save this next to it, as `components/butterui/task-tray/use-auto-collapse.ts`. It closes the list when everything finishes.
@@ -167,6 +186,18 @@ Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets a pr
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI task tray to my project.
+Follow https://butterui.dev/docs/components/task-tray.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 
@@ -657,6 +688,7 @@ The tray takes its colors from the ButterUI tokens, so it follows the theme you 
 | `--butterui-muted`        | Status words, paused ring and icon buttons |
 | `--butterui-danger`       | Failed words, ring and Retry      |
 | `--butterui-ring`         | Focus outline                     |
+| `--butterui-radius`       | Corners of the open tray          |
 
 ### Text
 

@@ -2,12 +2,11 @@
 icon: PanelBottom
 title: Dock
 description: A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.
-useWhen: You have a few main places or actions, each with a clear icon, such as apps, call controls or a site menu.
-avoidWhen: Items need words to be understood (use a normal menu or tabs), or there are more than about ten of them.
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import DockPreview from "./examples/preview";
 import DockLinks from "./examples/links";
 import DockMagnify from "./examples/magnify";
@@ -22,19 +21,30 @@ import DockAdminSidebar from "./examples/admin-sidebar";
   <DockPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="You have a few main places or actions, each with a clear icon, such as apps, call controls or a site menu."
+  avoid="Items need words to be understood (use a normal menu or tabs), or there are more than about ten of them."
+/>
+
 Move the pointer along the dock. The icon under it grows, its neighbours grow a little less, and the rest slide aside to make room. On a phone, slide a finger along it and lift on the one you want. Each icon shows its name beside it, and a short bar marks the ones that are open. It can sit on any edge of the screen, and icons can carry a badge, such as a count of unread messages.
 
 Each item is a button, or a link when you give it `href`. Your app decides what a press does.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI dock to my project. Follow https://butterui.dev/docs/components/dock.md
+```npm
+npx shadcn@latest add marhatta/butterui/dock
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -173,6 +183,18 @@ Save this next to it, as `components/butterui/dock/use-roving-focus.ts`. It adds
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI dock to my project.
+Follow https://butterui.dev/docs/components/dock.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 

@@ -1,3 +1,18 @@
 {
-  "pages": ["index", "installation", "theming", "---Components---", "..."]
+  "pages": [
+    "index",
+    "installation",
+    "theming",
+    "---Buttons---",
+    "async-button",
+    "---Forms---",
+    "autosave-field",
+    "ghost-field",
+    "---Feedback---",
+    "follow-tail",
+    "notification-inbox",
+    "task-tray",
+    "---Navigation---",
+    "dock"
+  ]
 }

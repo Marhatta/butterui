@@ -15,11 +15,10 @@ export const docsLlms = llms(source, {
     return [
       `# ${page.data.title}`,
       page.data.description && `> ${page.data.description}`,
-      page.data.useWhen && `Use it when: ${page.data.useWhen}`,
-      page.data.avoidWhen && `Avoid it when: ${page.data.avoidWhen}`,
-      // Line marks are for the website only.
+      // Marks for code lines and the contents list are for the website only.
       (await page.data.getText("processed"))
         .replace(/ ?\/\/ \[!code highlight\]/g, "")
+        .replaceAll(" [!toc]", "")
         .trim(),
     ]
       .filter(Boolean)

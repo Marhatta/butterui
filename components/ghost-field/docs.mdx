@@ -2,12 +2,12 @@
 icon: TextCursor
 title: Ghost field
 description: A text field that offers the next words in faint text after the caret. Tab adds them.
-useWhen: You can guess the rest of what people are writing, such as a common reply, a task name or an AI suggestion.
-avoidWhen: People choose from a list of options (use a combobox), the text has formatting (use your editor's own plugin), or a wrong guess would be costly to miss, such as an amount of money.
+status: new
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import GhostFieldAsync from "./examples/async";
 import GhostFieldEmailAddress from "./examples/email-address";
 import GhostFieldForm from "./examples/form";
@@ -20,19 +20,30 @@ import GhostFieldTextarea from "./examples/textarea";
   <GhostFieldPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="You can guess the rest of what people are writing, such as a common reply, a task name or an AI suggestion."
+  avoid="People choose from a list of options (use a combobox), the text has formatting (use your editor's own plugin), or a wrong guess would be costly to miss, such as an amount of money."
+/>
+
 Click after the text to see the suggestion. Tab adds it and Escape hides it. Typing the same letters keeps the rest, and typing anything else hides it.
 
 Your app decides what to suggest, from a list, your server or an AI model. The field shows it, handles the keys and tells screen readers.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI ghost field to my project. Follow https://butterui.dev/docs/components/ghost-field.md
+```npm
+npx shadcn@latest add marhatta/butterui/ghost-field
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -139,6 +150,18 @@ Save this as `components/butterui/ghost-field/use-match-field.ts`. It keeps the 
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI ghost field to my project.
+Follow https://butterui.dev/docs/components/ghost-field.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 

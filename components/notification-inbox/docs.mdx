@@ -2,12 +2,12 @@
 icon: Bell
 title: Notification inbox
 description: A bell with an unread count, and a panel where people read, filter and clear their notifications.
-useWhen: People need to see what happened while they were away, such as comments, orders, failed jobs or invites.
-avoidWhen: The message is about something people just did (use a toast), or they must act on it before going on (use a dialog).
+status: new
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import NotificationPreview from "./examples/preview";
 import NotificationActions from "./examples/actions";
 import NotificationBadges from "./examples/badge";
@@ -23,19 +23,30 @@ import NotificationStatuses from "./examples/statuses";
   <NotificationPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="People need to see what happened while they were away, such as comments, orders, failed jobs or invites."
+  avoid="The message is about something people just did (use a toast), or they must act on it before going on (use a dialog)."
+/>
+
 Send one and the bell swings. Press a row to open it, which also marks it as read. "Mark as read" is for the ones people don't need to open. Remove a row or mark them all as read, with Undo if you didn't mean it. On a phone the panel is a sheet, and a swipe removes a row.
 
 The component shows the list. Your app loads it, saves changes and brings in new ones.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI notification inbox to my project. Follow https://butterui.dev/docs/components/notification-inbox.md
+```npm
+npx shadcn@latest add marhatta/butterui/notification-inbox
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -338,6 +349,18 @@ Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets `ope
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI notification inbox to my project.
+Follow https://butterui.dev/docs/components/notification-inbox.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 
@@ -739,6 +762,7 @@ It takes its colors from the ButterUI tokens. See [Theming](/docs/theming).
 | `--butterui-danger`             | Errors, and the color under a swiped row  |
 | `--butterui-background`         | Ring around the count                     |
 | `--butterui-ring`               | Focus outline                             |
+| `--butterui-radius`             | Corners of the panel, rows and buttons    |
 
 The panel's size is at the top of your copy of `use-panel-place.ts`.
 

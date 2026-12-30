@@ -6,7 +6,7 @@ import { useEffect } from "react";
 
 // The text Fumadocs puts in its copy buttons, on code blocks and on the page.
 const isCopy = (button: Element) =>
-  /Copy (Text|Markdown)/.test(button.textContent ?? "");
+  /Copy (Text|page)/.test(button.textContent ?? "");
 
 /** Counts copy clicks on docs pages, so we learn which components people take. */
 export function TrackCopies() {

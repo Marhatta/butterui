@@ -12,7 +12,7 @@ export function PreviewStage({
   return (
     <div
       className={cn(
-        "-mx-px -mb-px flex min-h-64 flex-wrap items-center justify-center gap-6 rounded-b-xl border bg-butterui-background bg-[radial-gradient(var(--butterui-border)_1px,transparent_1px)] bg-size-[18px_18px] p-8 text-butterui-foreground",
+        "-mx-px -mb-px flex min-h-64 flex-wrap items-center justify-center gap-6 rounded-b-xl border bg-butterui-background p-8 text-butterui-foreground",
         className,
       )}
     >

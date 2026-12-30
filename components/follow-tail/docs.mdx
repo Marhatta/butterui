@@ -2,12 +2,12 @@
 icon: ArrowDownToLine
 title: Follow tail
 description: A scroll area that stays at the newest content, and leaves people alone when they scroll up.
-useWhen: New content keeps arriving at the end, such as a log, a chat, an AI answer or a live feed.
-avoidWhen: The whole page scrolls, the newest item is at the top, or the list is virtualized (only the rows in view are on the page).
+status: new
 ---
 
 import { ComponentPreview } from "@/mdx/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
 import FollowTailPreview from "./examples/preview";
 import FollowTailAiAnswer from "./examples/ai-answer";
 import FollowTailBuildLog from "./examples/build-log";
@@ -18,6 +18,11 @@ import FollowTailOwnPill from "./examples/pill";
   <FollowTailPreview />
 </ComponentPreview>
 
+<UseWhen
+  use="New content keeps arriving at the end, such as a log, a chat, an AI answer or a live feed."
+  avoid="The whole page scrolls, the newest item is at the top, or the list is virtualized (only the rows in view are on the page)."
+/>
+
 An AI agent at work. Scroll up and it stops moving, so you can read. A button then says how many rows are new, and if one of them is an error. Press it, or scroll back to the end, to follow again.
 
 The step cards and the made-up run are in files of their own. See [the full example on GitHub](https://github.com/Marhatta/butterui/tree/main/components/follow-tail/examples).
@@ -26,13 +31,19 @@ The name comes from `tail -f`, the command that shows a log file as it grows.
 
 ## Get the code
 
-Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, or follow the steps below.
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
 
-```txt
-Add the ButterUI follow tail to my project. Follow https://butterui.dev/docs/components/follow-tail.md
+```npm
+npx shadcn@latest add marhatta/butterui/follow-tail
 ```
 
-The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
 
 <Callout title="First ButterUI component?">
   Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
@@ -231,6 +242,18 @@ Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets a pr
 
 </Step>
 </Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI follow tail to my project.
+Follow https://butterui.dev/docs/components/follow-tail.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
 
 ## Usage
 

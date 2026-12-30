@@ -10,7 +10,7 @@ const QUESTION =
 async function openMenu() {
   const user = userEvent.setup();
   render(<OpenMenu markdownUrl="/docs/components/dock.md" />);
-  await user.click(screen.getByRole("button", { name: "Open" }));
+  await user.click(screen.getByRole("button", { name: "Open this page in" }));
   return user;
 }
 

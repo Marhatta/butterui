@@ -3,17 +3,17 @@ import {
   DocsDescription,
   DocsPage,
   DocsTitle,
-  MarkdownCopyButton,
 } from "fumadocs-ui/layouts/notebook/page";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_NAME } from "@/lib/site";
 import { source } from "@/lib/source";
+import { HelpLinks } from "@/mdx/help-links";
 import { getMDXComponents } from "@/mdx/mdx";
 import { GITHUB_URL } from "@/shell/links-data";
+import { CopyPage } from "../_open-menu/copy-page";
 import { GitHubLink } from "../_open-menu/github-link";
-import { OpenMenu } from "../_open-menu/open-menu";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -42,14 +42,16 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
 
   const { body: MDX, toc } = await page.data.load();
-  const { title, description, useWhen, avoidWhen } = page.data;
+  const { title, description } = page.data;
   // The same page as Markdown, for AI tools. See src/lib/llms.ts.
   const markdownUrl = `${page.url}.md`;
   // A component page opens its folder, with the code. A guide opens its own file.
   const isComponent = page.url.startsWith("/docs/components/");
+  const file = `${isComponent ? "components" : "docs"}/${page.path}`;
   const githubUrl = isComponent
     ? `${GITHUB_URL}/tree/main/components/${page.slugs[1]}`
-    : `${GITHUB_URL}/blob/main/docs/${page.path}`;
+    : `${GITHUB_URL}/blob/main/${file}`;
+  const helpLinks = <HelpLinks title={title} file={file} />;
 
   // Component pages are long, so "On this page" lists only their main parts.
   const contents = isComponent ? toc.filter((item) => item.depth <= 2) : toc;
@@ -57,40 +59,18 @@ export default async function Page({ params }: Props) {
   return (
     <DocsPage
       toc={contents}
-      breadcrumb={{
-        enabled: isComponent,
-        includePage: true,
-        includeSeparator: true,
-      }}
-      tableOfContent={{ style: "clerk" }}
-      tableOfContentPopover={{ style: "clerk" }}
+      breadcrumb={{ enabled: false }}
+      tableOfContent={{ style: "clerk", footer: helpLinks }}
+      tableOfContentPopover={{ style: "clerk", footer: helpLinks }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DocsTitle>{title}</DocsTitle>
         <div className="flex items-center gap-2">
-          <MarkdownCopyButton markdownUrl={markdownUrl} />
+          <CopyPage markdownUrl={markdownUrl} />
           <GitHubLink href={githubUrl} />
-          <OpenMenu markdownUrl={markdownUrl} />
         </div>
       </div>
       <DocsDescription className="mb-0">{description}</DocsDescription>
-
-      {(useWhen || avoidWhen) && (
-        <dl className="grid gap-3 rounded-lg border bg-fd-card p-4 text-sm sm:grid-cols-2">
-          {useWhen && (
-            <div>
-              <dt className="font-medium">Use it when</dt>
-              <dd className="mt-1 text-fd-muted-foreground">{useWhen}</dd>
-            </div>
-          )}
-          {avoidWhen && (
-            <div>
-              <dt className="font-medium">Avoid it when</dt>
-              <dd className="mt-1 text-fd-muted-foreground">{avoidWhen}</dd>
-            </div>
-          )}
-        </dl>
-      )}
 
       <DocsBody>
         <MDX

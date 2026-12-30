@@ -1,13 +1,13 @@
 import { loader } from "fumadocs-core/source";
 import { lucideIconsPlugin } from "fumadocs-core/source/plugins/lucide-icons";
+import { statusBadgesPlugin } from "fumadocs-core/source/plugins/status-badges";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { applyMdxPreset } from "fumadocs-mdx/config";
 import { defineDocs } from "fumadocs-mdx/macro";
 import { z } from "zod";
 
 const schema = pageSchema.extend({
-  useWhen: z.string().optional(),
-  avoidWhen: z.string().optional(),
+  status: z.literal("new").optional(),
 });
 
 // Remembers the package manager someone picks, across code blocks and pages.
@@ -44,8 +44,12 @@ const components = defineDocs({
  */
 export const source = loader({
   baseUrl: "/docs",
-  // Draws the `icon` named at the top of a page beside it in the sidebar.
-  plugins: [lucideIconsPlugin()],
+  plugins: [
+    // Draws the `icon` named at the top of a page beside it in the sidebar.
+    lucideIconsPlugin(),
+    // Adds a tag to pages with `status: new`, styled in globals.css.
+    statusBadgesPlugin(),
+  ],
   slugs: (file, next) => {
     const match = /^([\w-]+)\/docs\.mdx$/.exec(file.path);
     return match?.[1] ? ["components", match[1]] : next();
