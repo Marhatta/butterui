@@ -7,24 +7,24 @@ export type FollowTailContextValue = {
   /** `FollowTailContent` hands over its element here. */
   setContent: (content: HTMLElement | null) => void;
   /** How many rows arrived since people scrolled away. */
-  newRows: number;
+  newRowCount: number;
   /** Whether anything arrived, including text added to the last row. */
   hasNew: boolean;
   /** How many of the new rows are important. */
-  importantRows: number;
+  importantRowCount: number;
   /** What the first important one is, such as "error". */
-  importantWord: string;
-  goal: PillGoal;
+  importantLabel: string;
+  pillGoal: PillGoal;
   /** Goes to the goal. */
-  jump: () => void;
+  goToPillGoal: () => void;
 };
 
 export const FollowTailContext = createContext<FollowTailContextValue>({
   setContent: () => {},
-  newRows: 0,
+  newRowCount: 0,
   hasNew: false,
-  importantRows: 0,
-  importantWord: "",
-  goal: "end",
-  jump: () => {},
+  importantRowCount: 0,
+  importantLabel: "",
+  pillGoal: "end",
+  goToPillGoal: () => {},
 });

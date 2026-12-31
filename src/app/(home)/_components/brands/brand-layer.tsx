@@ -1,16 +1,16 @@
 import { type MotionStyle, type MotionValue, motion } from "motion/react";
 import dynamic from "next/dynamic";
+import { THEMING_URL } from "@/lib/urls";
 import { cn } from "@/lib/utils";
 import { TextLink } from "@/shell/links";
-import { THEMING_URL } from "@/shell/links-data";
 import site from "@/shell/site.module.css";
 import landing from "../landing.module.css";
 import styles from "./brands.module.css";
 import type { Brand } from "./brands-data";
-import type { ShopState } from "./use-shop";
+import type { ShopState } from "./shop/use-shop";
 
 // Loaded after the page. Its box has a fixed height, so nothing moves.
-const ShopApp = dynamic(() => import("./shop-app"), { ssr: false });
+const ShopApp = dynamic(() => import("./shop/shop-app"), { ssr: false });
 
 /** The whole scene in one brand. Each layer slides over the one before it. */
 export function BrandLayer({
@@ -52,7 +52,7 @@ export function BrandLayer({
             </code>
           </pre>
         </div>
-        <ShopApp shop={shop} />
+        <ShopApp shop={shop} active={active} />
       </div>
     </motion.div>
   );

@@ -11,30 +11,32 @@ import { focusStyles, pressStyles } from "./notification-styles";
 
 /** "2 new", over the top of the list. A press goes up to them. */
 export function NotificationArrived({
-  count,
-  joined,
+  newAboveCount,
+  newInViewCount,
   onPress,
 }: {
-  count: number;
+  newAboveCount: number;
   /** New rows people can already see. Only read out by screen readers. */
-  joined: number;
+  newInViewCount: number;
   onPress: () => void;
 }) {
   const reducedMotion = useReducedMotion();
-  const y = reducedMotion ? 0 : -12;
+  const hiddenY = reducedMotion ? 0 : -12;
 
   return (
     <div
       role="status"
       className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-center"
     >
-      {joined > 0 && <span className="sr-only">{joined} new</span>}
+      {newInViewCount > 0 && (
+        <span className="sr-only">{newInViewCount} new</span>
+      )}
       <AnimatePresence>
-        {count > 0 && (
+        {newAboveCount > 0 && (
           <motion.div
-            initial={{ opacity: 0, y }}
+            initial={{ opacity: 0, y: hiddenY }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y }}
+            exit={{ opacity: 0, y: hiddenY }}
             transition={reducedMotion ? reducedMotionFallback : butterSpring}
           >
             <button
@@ -50,7 +52,7 @@ export function NotificationArrived({
               )}
             >
               <ArrowUpIcon aria-hidden className="size-4" />
-              {count} new
+              {newAboveCount} new
             </button>
           </motion.div>
         )}

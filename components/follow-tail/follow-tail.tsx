@@ -78,6 +78,7 @@ export const FollowTail = forwardRef<HTMLElement | null, FollowTailProps>(
     useImperativeHandle<HTMLElement | null, HTMLElement | null>(
       ref,
       () => scroller.current,
+      [],
     );
 
     const [following, setFollowing] = useControllableState(
@@ -87,14 +88,20 @@ export const FollowTail = forwardRef<HTMLElement | null, FollowTailProps>(
     );
     const hasPill = pill !== false && pill !== null;
     const hasDivider = divider !== false && divider !== null;
-    const { setContent, showPill, showDivider, dividerRef, news, jump } =
-      useFollowTail(scroller, following, setFollowing, {
-        stopAtLongRows,
-        hasDivider,
-      });
+    const {
+      setContent,
+      showPill,
+      showDivider,
+      dividerRef,
+      news,
+      goToPillGoal,
+    } = useFollowTail(scroller, following, setFollowing, {
+      stopAtLongRows,
+      hasDivider,
+    });
 
     return (
-      <FollowTailContext.Provider value={{ setContent, ...news, jump }}>
+      <FollowTailContext.Provider value={{ setContent, ...news, goToPillGoal }}>
         <section
           // biome-ignore lint/a11y/noNoninteractiveTabindex: people who use a keyboard need focus here to scroll
           tabIndex={0}

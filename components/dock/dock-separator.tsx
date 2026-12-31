@@ -5,11 +5,11 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   useContext,
+  useImperativeHandle,
   useRef,
 } from "react";
 import { cn } from "@/lib/utils";
 import { DockContext } from "./dock-context";
-import { setRef } from "./dock-ref";
 import { isVertical } from "./dock-sides";
 import { useDockPart } from "./use-dock-part";
 
@@ -24,18 +24,21 @@ export type DockSeparatorProps = Omit<
 /** A thin line between groups of items. It slides with them but doesn't grow. */
 export const DockSeparator = forwardRef<HTMLHRElement, DockSeparatorProps>(
   function DockSeparator({ className, ...props }, ref) {
-    const part = useRef<HTMLHRElement | null>(null);
+    const separator = useRef<HTMLHRElement | null>(null);
+    // The app's `ref` gets the same element.
+    useImperativeHandle<HTMLHRElement | null, HTMLHRElement | null>(
+      ref,
+      () => separator.current,
+      [],
+    );
     const { positions, side } = useContext(DockContext);
-    const { shift } = useDockPart(part, positions);
+    const { shift } = useDockPart(separator, positions);
     const vertical = isVertical(side);
 
     return (
       <motion.hr
         {...props}
-        ref={(element) => {
-          part.current = element;
-          setRef(ref, element);
-        }}
+        ref={separator}
         data-dock-part="separator"
         aria-orientation={vertical ? "horizontal" : "vertical"}
         style={{ ...props.style, ...(vertical ? { y: shift } : { x: shift }) }}

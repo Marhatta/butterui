@@ -5,7 +5,7 @@ description: A scroll area that stays at the newest content, and leaves people a
 status: new
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import FollowTailPreview from "./examples/preview";
@@ -87,6 +87,8 @@ If Installation is done, you already have these.
         <File name="use-row-entrance.ts" />
         <File name="use-scroll-intent.ts" />
         <File name="use-tail-glide.ts" />
+        <File name="use-tail-pill.ts" />
+        <File name="use-content-size.ts" />
       </Folder>
       <Folder name="hooks">
         <File name="use-controllable-state.ts" />
@@ -221,6 +223,20 @@ Save this as `components/butterui/follow-tail/use-tail-glide.ts`. It scrolls smo
 <ComponentSource path="components/follow-tail/use-tail-glide.ts" />
 
 </Accordion>
+<Accordion title="use-tail-pill.ts">
+
+Save this as `components/butterui/follow-tail/use-tail-pill.ts`. It decides when the pill shows, and where it goes.
+
+<ComponentSource path="components/follow-tail/use-tail-pill.ts" />
+
+</Accordion>
+<Accordion title="use-content-size.ts">
+
+Save this as `components/butterui/follow-tail/use-content-size.ts`. It notices when the content gets longer or shorter.
+
+<ComponentSource path="components/follow-tail/use-content-size.ts" />
+
+</Accordion>
 </Accordions>
 
 </Step>
@@ -235,7 +251,7 @@ This file is shared between ButterUI components, such as the task tray. If you a
 
 Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets a prop such as `following` work both ways: you can control it, or let the component keep it.
 
-<ComponentSource path="components/shared/hooks/use-controllable-state.ts" />
+<ComponentSource path="components/shared/hooks/use-controllable-state/use-controllable-state.ts" />
 
 </Accordion>
 </Accordions>
@@ -278,6 +294,8 @@ export function JobLog({ lines }: { lines: { id: string; text: string }[] }) {
 }
 ```
 
+When a new line arrives, add it to the end of `lines`. The scroller does the rest: it follows, stops when people scroll up, and shows the pill.
+
 The pill counts down as people scroll through the new rows. A row can be any component of yours. It needs one outer element, because each element directly inside `FollowTailContent` counts as one row.
 
 ```tsx
@@ -299,6 +317,13 @@ Here the corners are less round. Add a few notes to see it. To change the gold c
 <ComponentPreview path="components/follow-tail/examples/pill.tsx">
   <FollowTailOwnPill />
 </ComponentPreview>
+
+```tsx
+<FollowTail
+  aria-label="Notes"
+  pill={<FollowTailPill className="rounded-(--butterui-radius)" />}
+>
+```
 
 ### New line
 
@@ -538,6 +563,13 @@ Content that moves by itself for more than five seconds needs a way to pause it 
 
 - The pill is 36px tall, with a tap area of at least 44px.
 - In high contrast mode, the pill has a visible border.
+
+## Security
+
+The scroller makes no requests and stores nothing. It works with a strict Content Security Policy.
+
+- **Show rows as text.** Logs and AI answers can hold HTML from other people. React shows it as plain text. If you turn Markdown into HTML yourself, clean it first.
+- **Keep the list short.** Every row stays on the page. For a log that never ends, remove the oldest rows. People keep their place.
 
 ## Motion
 

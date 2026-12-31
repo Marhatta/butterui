@@ -3,9 +3,12 @@
 import { Volume2Icon, VolumeXIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { NotificationInbox } from "@/components/notification-inbox/notification-inbox";
-import { ExampleButton, ExampleFrame } from "./example-frame";
-import { newNotification, sampleNotifications } from "./sample-notifications";
-import { useFakeInbox } from "./use-fake-inbox";
+import { ExampleButton, ExampleFrame } from "./parts/example-frame";
+import {
+  newNotification,
+  sampleNotifications,
+} from "./parts/sample-notifications";
+import { useFakeInbox } from "./parts/use-fake-inbox";
 
 /** Plays a sound when something new arrives, if people turned it on. */
 export default function NotificationSound() {
@@ -15,7 +18,7 @@ export default function NotificationSound() {
 
   function playDing() {
     // Loads the file the first time it's needed, then uses it again.
-    ding.current ??= new Audio("/sounds/ding.mp3");
+    ding.current ??= new Audio("/examples/notification-inbox/ding.mp3");
     // From the start, for two that arrive close together.
     ding.current.currentTime = 0;
     // The browser may block sound until people click or type on the page.

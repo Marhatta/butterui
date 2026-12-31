@@ -6,7 +6,7 @@ import { focusStyles, pressStyles } from "./notification-styles";
 
 export type NotificationHeaderProps = {
   titleId: string;
-  unread: number;
+  unreadCount: number;
   filter: InboxFilter;
   onFilterChange: (filter: InboxFilter) => void;
   onReadAll: () => void;
@@ -19,7 +19,7 @@ export type NotificationHeaderProps = {
 /** The title, the filter and "Mark all as read". */
 export function NotificationHeader({
   titleId,
-  unread,
+  unreadCount,
   filter,
   onFilterChange,
   onReadAll,
@@ -27,7 +27,7 @@ export function NotificationHeader({
   startDrag,
   onClose,
 }: NotificationHeaderProps) {
-  const nothingToRead = unread === 0;
+  const isAllRead = unreadCount === 0;
 
   return (
     <div
@@ -66,22 +66,22 @@ export function NotificationHeader({
       <div className="-ms-1 flex items-center justify-between gap-2">
         <NotificationFilter
           value={filter}
-          unread={unread}
+          unreadCount={unreadCount}
           onChange={onFilterChange}
         />
         <button
           type="button"
           // Not `disabled`, which would drop the focus of someone who just pressed it.
-          aria-disabled={nothingToRead}
+          aria-disabled={isAllRead}
           onClick={() => {
-            if (!nothingToRead) onReadAll();
+            if (!isAllRead) onReadAll();
           }}
           className={cn(
             "relative h-8 cursor-pointer whitespace-nowrap rounded-md px-1 font-medium text-butterui-accent text-sm hover:underline hover:underline-offset-4",
             "aria-disabled:cursor-default aria-disabled:text-butterui-muted aria-disabled:no-underline aria-disabled:opacity-60",
             // Makes the tap area 44px tall.
             "after:absolute after:inset-x-0 after:-inset-y-1.5",
-            !nothingToRead && pressStyles,
+            !isAllRead && pressStyles,
             focusStyles,
           )}
         >

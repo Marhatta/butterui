@@ -331,3 +331,60 @@ test("works with server rendering when Reduce Motion is on", async () => {
     reducedMotion.on = true;
   });
 });
+
+test("a save that fails while the field goes away leaves the app on the page", async () => {
+  const reported = vi.fn();
+  vi.stubGlobal("reportError", reported);
+  const failing = () => {
+    throw new Error("Storage is full");
+  };
+  const page = (isOpen: boolean) => (
+    <>
+      <p>The app</p>
+      {isOpen && nameField("idle", failing)}
+    </>
+  );
+  const { rerender } = render(page(true));
+  fireEvent.change(field(), { target: { value: "Ada" } });
+
+  rerender(page(false));
+
+  expect(screen.getByText("The app")).toBeTruthy();
+  expect(reported).toHaveBeenCalledOnce();
+  vi.unstubAllGlobals();
+});
+
+test("Retry saves the text in the field, also when your app changed it", () => {
+  const onSave = vi.fn();
+  const withValue = (value: string) => (
+    <AutosaveField
+      label="Name"
+      status="error"
+      value={value}
+      onChange={() => {}}
+      onSave={onSave}
+    />
+  );
+  const { rerender } = render(withValue("Old"));
+  rerender(withValue("New"));
+
+  fireEvent.click(retryButton() as HTMLElement);
+
+  expect(onSave).toHaveBeenCalledWith("New");
+});
+
+test("your ref is only called when the element comes and goes", () => {
+  const ref = vi.fn();
+  const { rerender, unmount } = render(
+    <AutosaveField label="Name" ref={ref} />,
+  );
+  rerender(<AutosaveField label="Name" ref={ref} status="pending" />);
+  expect(ref).toHaveBeenCalledTimes(1);
+
+  // The other kind of field is another element.
+  rerender(<AutosaveField label="Name" ref={ref} multiline />);
+  expect(ref).toHaveBeenLastCalledWith(field());
+
+  unmount();
+  expect(ref).toHaveBeenLastCalledWith(null);
+});

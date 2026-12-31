@@ -2,8 +2,8 @@
 
 import { FileSpreadsheetIcon } from "lucide-react";
 import { TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** The fewest props: one export, nothing else. */
 export default function ReportExport() {

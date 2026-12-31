@@ -1,12 +1,15 @@
 import NotificationActions from "@/components/notification-inbox/examples/actions";
 import NotificationBadges from "@/components/notification-inbox/examples/badge";
+import NotificationCodeReview from "@/components/notification-inbox/examples/code-review";
 import NotificationDemo from "@/components/notification-inbox/examples/demo";
 import NotificationWithFooter from "@/components/notification-inbox/examples/footer";
 import NotificationLoadOlder from "@/components/notification-inbox/examples/load-older";
+import NotificationPreview from "@/components/notification-inbox/examples/preview";
+import NotificationShopOrders from "@/components/notification-inbox/examples/shop-orders";
+import NotificationSocial from "@/components/notification-inbox/examples/social";
 import NotificationSound from "@/components/notification-inbox/examples/sound";
 import NotificationStatuses from "@/components/notification-inbox/examples/statuses";
-import { ScenarioGrid } from "../scenario-grid";
-import { SCENARIOS } from "./scenarios";
+import { type Scenario, ScenarioGrid } from "../scenario-grid";
 
 // The same files the docs page shows under "Examples".
 const EXAMPLES = [
@@ -16,6 +19,30 @@ const EXAMPLES = [
   { title: "Links at the bottom", Example: NotificationWithFooter },
   { title: "Badge", Example: NotificationBadges },
   { title: "Play a sound", Example: NotificationSound },
+];
+
+// The same files the docs page shows, at the top and under "Real-world examples".
+const SCENARIOS: Scenario[] = [
+  {
+    title: "Team app",
+    what: "Send a notification while the bell is closed, then while the list is open.",
+    Example: NotificationPreview,
+  },
+  {
+    title: "Code review",
+    what: "Rows are links that open with the app's own router.",
+    Example: NotificationCodeReview,
+  },
+  {
+    title: "Social app",
+    what: "Many likes in one row, a long comment, and a button to follow back.",
+    Example: NotificationSocial,
+  },
+  {
+    title: "Shop orders",
+    what: "Only the required props, and no icons.",
+    Example: NotificationShopOrders,
+  },
 ];
 
 /** Development-only page that shows every inbox state, the examples, then real-world uses. */

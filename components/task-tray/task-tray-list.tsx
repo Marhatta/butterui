@@ -7,14 +7,11 @@ import {
   reducedMotionFallback,
 } from "@/components/butterui/butter-motion";
 import { cn } from "@/lib/utils";
-import type { Task } from "./task-tray";
-import {
-  focusTray,
-  type TaskHandlers,
-  TaskTrayRow,
-  textButtonStyles,
-  useKeepFocus,
-} from "./task-tray-row";
+import { listButtonsFor, TaskTrayListButtons } from "./task-tray-list-buttons";
+import { isUnfinished } from "./task-tray-progress";
+import { TaskTrayRow } from "./task-tray-row";
+import { insetFocusStyles } from "./task-tray-styles";
+import type { Task, TaskHandlers } from "./task-tray-types";
 
 /** The rows, and the buttons under them. Used by `TaskTray`. */
 export function TaskTrayList({
@@ -25,41 +22,18 @@ export function TaskTrayList({
   tasks: Task[];
   maxHeight: string | number;
 }) {
-  const { onCancel, onRetry, onDismiss } = handlers;
   const reducedMotion = useReducedMotion();
-  const transition = reducedMotion ? reducedMotionFallback : butterSpring;
-  // "Cancel all" and its neighbours go away when the tasks change.
-  const focusKept = useKeepFocus("section");
+  const buttons = listButtonsFor(tasks, handlers);
+  const hasButtons = buttons.length > 0;
 
-  const finished = tasks.filter(
-    (task) => task.status === "success" || task.status === "canceled",
-  );
-  const failed = tasks.filter((task) => task.status === "error");
-  const active = tasks.filter((task) => CANCELABLE.has(task.status));
-  const showCancelAll = onCancel && active.length >= 2;
-  const showClear = onDismiss && finished.length >= 2;
-  const showRetryAll = onRetry && failed.length >= 2;
-  const hasButtons = showClear || showRetryAll || showCancelAll;
-
-  // Arrow keys move between rows. Escape cancels the task in focus.
-  function handleKeyDown(event: KeyboardEvent<HTMLLIElement>, task: Task) {
-    const row = event.currentTarget;
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-      const rows = Array.from(row.parentElement?.children ?? []);
-      const next =
-        rows[rows.indexOf(row) + (event.key === "ArrowDown" ? 1 : -1)];
-      if (next instanceof HTMLElement) {
-        event.preventDefault();
-        next.focus();
-      }
-    }
-    if (event.key === "Escape" && onCancel && CANCELABLE.has(task.status)) {
-      // Stops a dialog around the tray from closing on the same key.
-      event.preventDefault();
-      event.stopPropagation();
-      row.focus();
-      onCancel(task);
-    }
+  function cancelOnEscape(event: KeyboardEvent<HTMLLIElement>, task: Task) {
+    if (event.key !== "Escape") return;
+    if (!handlers.onCancel || !isUnfinished(task.status)) return;
+    // Stops a dialog around the tray from closing on the same key.
+    event.preventDefault();
+    event.stopPropagation();
+    event.currentTarget.focus();
+    handlers.onCancel(task);
   }
 
   return (
@@ -87,12 +61,17 @@ export function TaskTrayList({
                   shown: { opacity: 1, y: 0 },
                 }}
                 exit={{ opacity: 0 }}
-                transition={transition}
+                transition={
+                  reducedMotion ? reducedMotionFallback : butterSpring
+                }
                 // The row's keys only work while focus is on the row or its buttons.
-                onKeyDown={(event) => handleKeyDown(event, task)}
+                onKeyDown={(event) => {
+                  moveToNextRow(event);
+                  cancelOnEscape(event, task);
+                }}
                 className={cn(
-                  "group/row",
-                  rowStyles,
+                  "group/row border-butterui-border border-t px-4 py-3",
+                  insetFocusStyles,
                   // At the end of the tray, its corners would cut off the focus ring.
                   !hasButtons && "last:rounded-b-(--corner)",
                 )}
@@ -104,56 +83,18 @@ export function TaskTrayList({
         </motion.ul>
       </div>
 
-      {hasButtons && (
-        <div
-          {...focusKept}
-          className="flex justify-end gap-2 border-butterui-border border-t px-2 py-2"
-        >
-          {showCancelAll && (
-            <button
-              type="button"
-              onClick={(event) => {
-                focusTray(event.currentTarget);
-                for (const task of active) onCancel(task);
-              }}
-              className={cn(textButtonStyles, "me-auto text-butterui-muted")}
-            >
-              Cancel all
-            </button>
-          )}
-          {showRetryAll && (
-            <button
-              type="button"
-              onClick={(event) => {
-                focusTray(event.currentTarget);
-                for (const task of failed) onRetry(task);
-              }}
-              className={cn(textButtonStyles, "text-butterui-danger")}
-            >
-              Retry failed
-            </button>
-          )}
-          {showClear && (
-            <button
-              type="button"
-              onClick={(event) => {
-                focusTray(event.currentTarget);
-                for (const task of finished) onDismiss(task);
-              }}
-              className={cn(textButtonStyles, "text-butterui-muted")}
-            >
-              Clear finished
-            </button>
-          )}
-        </div>
-      )}
+      {hasButtons && <TaskTrayListButtons buttons={buttons} />}
     </>
   );
 }
 
-const CANCELABLE = new Set<Task["status"]>(["queued", "pending", "paused"]);
-
-const rowStyles = cn(
-  "border-butterui-border border-t px-4 py-3",
-  "focus-visible:outline-2 focus-visible:outline-butterui-ring focus-visible:-outline-offset-2",
-);
+/** Up and Down go from row to row. */
+function moveToNextRow(event: KeyboardEvent<HTMLLIElement>) {
+  const row = event.currentTarget;
+  let nextRow: Element | null = null;
+  if (event.key === "ArrowDown") nextRow = row.nextElementSibling;
+  if (event.key === "ArrowUp") nextRow = row.previousElementSibling;
+  if (!(nextRow instanceof HTMLElement)) return;
+  event.preventDefault();
+  nextRow.focus();
+}

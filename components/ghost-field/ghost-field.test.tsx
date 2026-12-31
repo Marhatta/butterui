@@ -545,3 +545,38 @@ test("in the middle of a Hindi letter, the leftover mark stays hidden", async ()
 
   expect(field().value).toBe("है न");
 });
+
+test("no suggestion yet, sent as null, is the same as none", async () => {
+  // Plain JavaScript and JSON often have null here.
+  const none = null as unknown as undefined;
+  render(<GhostField label="Note" suggestion={none} />);
+
+  await userEvent.type(field(), "Hi");
+
+  expect(field().value).toBe("Hi");
+  expect(ghost()).toBeUndefined();
+});
+
+test("a password field offers nothing, so its text is never copied", async () => {
+  render(<GhostField label="Note" type="password" suggestion="secret123" />);
+
+  await userEvent.type(field(), "secret");
+
+  expect(ghost()).toBeUndefined();
+  expect(document.body.textContent).not.toContain("secret");
+});
+
+test("if onAccept fails, Tab still leaves the field next time", async () => {
+  const onError = (event: ErrorEvent) => event.preventDefault();
+  window.addEventListener("error", onError);
+  const failing = () => {
+    throw new Error("onAccept failed");
+  };
+  render(<GhostField label="Note" suggestion="Hello" onAccept={failing} />);
+  await userEvent.click(field());
+
+  await userEvent.tab().catch(() => {});
+  await userEvent.clear(field());
+  expect(ghost()).toBeUndefined();
+  window.removeEventListener("error", onError);
+});

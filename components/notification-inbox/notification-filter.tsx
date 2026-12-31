@@ -5,19 +5,22 @@ export type InboxFilter = "all" | "unread";
 
 export type NotificationFilterProps = {
   value: InboxFilter;
-  unread: number;
+  unreadCount: number;
   onChange: (value: InboxFilter) => void;
 };
 
 /** The All and Unread buttons above the list. */
 export function NotificationFilter({
   value,
-  unread,
+  unreadCount,
   onChange,
 }: NotificationFilterProps) {
   const options = [
     { name: "all", label: "All" },
-    { name: "unread", label: unread > 0 ? `Unread ${unread}` : "Unread" },
+    {
+      name: "unread",
+      label: unreadCount > 0 ? `Unread ${unreadCount}` : "Unread",
+    },
   ] as const;
 
   return (

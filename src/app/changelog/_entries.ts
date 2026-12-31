@@ -15,6 +15,12 @@ export type Entry = {
 export const entries: Entry[] = [
   {
     date: "2026-12-30",
+    title: "Product tour",
+    body: "Shows people around your app. A light glides from part to part, and a card says what each one is for. Steps can wait until people press the button or fill in the field themselves, and can open a menu first. It works on top of dialogs, and turns into a sheet on phones.",
+    href: "/docs/components/product-tour",
+  },
+  {
+    date: "2026-12-30",
     title: "Add components with one command",
     body: "Run npx shadcn@latest add marhatta/butterui/dock, or any other component, and its files and packages are added for you. Copying by hand still works.",
     href: "/docs/installation",

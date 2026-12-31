@@ -4,27 +4,27 @@ import { NotificationMessage } from "./notification-message";
 
 export type NotificationErrorProps = {
   /** Keeps it to one line, above a list that's already there. */
-  compact: boolean;
+  isCompact: boolean;
   onRetry?: () => void;
 };
 
 /** Says that loading the list failed. */
 export function NotificationError({
-  compact,
+  isCompact,
   onRetry,
 }: NotificationErrorProps) {
-  const retry = onRetry && (
+  const retryButton = onRetry && (
     <NotificationAction onClick={() => onRetry()}>Retry</NotificationAction>
   );
 
-  if (compact)
+  if (isCompact)
     return (
       <div
         role="alert"
         className="flex min-h-13 shrink-0 items-center justify-between gap-3 border-butterui-border border-b px-4 py-2 text-butterui-danger text-sm"
       >
         Couldn't load new notifications.
-        {retry}
+        {retryButton}
       </div>
     );
 
@@ -35,7 +35,7 @@ export function NotificationError({
         title="Couldn't load notifications"
         detail="Check your connection, then try again."
       >
-        {retry}
+        {retryButton}
       </NotificationMessage>
     </div>
   );

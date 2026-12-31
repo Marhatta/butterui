@@ -4,8 +4,8 @@ import {
   NotificationBadge,
   NotificationInbox,
 } from "@/components/notification-inbox/notification-inbox";
-import { sampleNotifications } from "./sample-notifications";
-import { useFakeInbox } from "./use-fake-inbox";
+import { sampleNotifications } from "./parts/sample-notifications";
+import { useFakeInbox } from "./parts/use-fake-inbox";
 
 /** A dot in place of the count, and a count in another color. */
 export default function NotificationBadges() {

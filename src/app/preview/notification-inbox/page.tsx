@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ExampleButton } from "@/components/notification-inbox/examples/example-frame";
+import { ExampleButton } from "@/components/notification-inbox/examples/parts/example-frame";
 import {
   newNotification,
   sampleNotifications,
-} from "@/components/notification-inbox/examples/sample-notifications";
-import { useFakeInbox } from "@/components/notification-inbox/examples/use-fake-inbox";
+} from "@/components/notification-inbox/examples/parts/sample-notifications";
+import { useFakeInbox } from "@/components/notification-inbox/examples/parts/use-fake-inbox";
 import {
   type InboxNotification,
   NotificationInbox,

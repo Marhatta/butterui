@@ -53,10 +53,11 @@ export const AsyncButton = forwardRef<HTMLButtonElement, AsyncButtonProps>(
     ref,
   ) {
     const reducedMotion = useReducedMotion() ?? false;
-    const shown = useSteadyStatus(status);
+    const shownStatus = useSteadyStatus(status);
     // Blocked as soon as the task starts, and while the spinner is still up.
-    const busy = isBusy(status) || isBusy(shown);
-    const blocked = busy || ariaDisabled === true || ariaDisabled === "true";
+    const isBusy = isBusyStatus(status) || isBusyStatus(shownStatus);
+    const isBlocked =
+      isBusy || ariaDisabled === true || ariaDisabled === "true";
 
     const labels: Record<AsyncButtonStatus, ReactNode> = {
       idle: children,
@@ -71,7 +72,8 @@ export const AsyncButton = forwardRef<HTMLButtonElement, AsyncButtonProps>(
         // Animates only while visible. Reduced motion fades instead of spins.
         <LoaderCircleIcon
           className={cn(
-            shown === "pending" && "animate-spin motion-reduce:animate-pulse",
+            shownStatus === "pending" &&
+              "animate-spin motion-reduce:animate-pulse",
           )}
         />
       ),
@@ -81,7 +83,7 @@ export const AsyncButton = forwardRef<HTMLButtonElement, AsyncButtonProps>(
 
     function handleClick(event: MouseEvent<HTMLButtonElement>) {
       // preventDefault also stops a form from being sent twice.
-      if (blocked) event.preventDefault();
+      if (isBlocked) event.preventDefault();
       else onClick?.(event);
     }
 
@@ -92,38 +94,38 @@ export const AsyncButton = forwardRef<HTMLButtonElement, AsyncButtonProps>(
           ref={ref}
           type={type}
           // Not `disabled`, which would drop keyboard focus.
-          aria-disabled={blocked || undefined}
-          data-status={shown}
+          aria-disabled={isBlocked || undefined}
+          data-status={shownStatus}
           onClick={handleClick}
           initial={false}
           // Shakes like a "no" when the task fails.
           animate={{
-            x: shown === "error" && !reducedMotion ? SHAKE_POSITIONS : 0,
+            x: shownStatus === "error" && !reducedMotion ? SHAKE_POSITIONS : 0,
           }}
           // Always set, only the value changes. Removing it during a press would
           // leave the button shrunk, and would differ between server and browser.
           whileTap={{
-            scale: blocked || reducedMotion ? 1 : 1 - 0.02 * MOTION_INTENSITY,
+            scale: isBlocked || reducedMotion ? 1 : 1 - 0.02 * MOTION_INTENSITY,
           }}
           transition={{ ...butterSnappy, x: butterShake }}
           className={cn(buttonStyles, className)}
         >
-          {STATUSES.map((name) => (
+          {STATUSES.map((labelStatus) => (
             <Label
-              key={name}
-              active={name === shown}
-              icon={icons[name]}
+              key={labelStatus}
+              isVisible={labelStatus === shownStatus}
+              icon={icons[labelStatus]}
               reducedMotion={reducedMotion}
             >
-              {labels[name]}
+              {labels[labelStatus]}
             </Label>
           ))}
         </motion.button>
 
         {/* Screen readers hear each change of status. */}
         <span role="status" className="sr-only">
-          {shown === "error" && "Failed. "}
-          {shown !== "idle" && labels[shown]}
+          {shownStatus === "error" && "Failed. "}
+          {shownStatus !== "idle" && labels[shownStatus]}
         </span>
       </>
     );
@@ -169,12 +171,12 @@ const buttonStyles = cn(
 
 /** All labels share one grid cell, so the width never changes. */
 function Label({
-  active,
+  isVisible,
   icon,
   reducedMotion,
   children,
 }: {
-  active: boolean;
+  isVisible: boolean;
   icon: ReactNode;
   reducedMotion: boolean;
   children: ReactNode;
@@ -183,9 +185,9 @@ function Label({
 
   return (
     <motion.span
-      aria-hidden={!active}
+      aria-hidden={!isVisible}
       initial={false}
-      animate={{ opacity: active ? 1 : 0 }}
+      animate={{ opacity: isVisible ? 1 : 0 }}
       transition={transition}
       className="col-start-1 row-start-1 inline-flex items-center gap-1.5"
     >
@@ -194,7 +196,7 @@ function Label({
           className="inline-flex"
           initial={false}
           // Same on server and browser. Reduced motion only removes the travel.
-          animate={{ scale: active ? 1 : 0.7 }}
+          animate={{ scale: isVisible ? 1 : 0.7 }}
           transition={transition}
         >
           {icon}
@@ -205,6 +207,6 @@ function Label({
   );
 }
 
-function isBusy(status: AsyncButtonStatus) {
+function isBusyStatus(status: AsyncButtonStatus) {
   return status === "pending" || status === "success";
 }

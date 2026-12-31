@@ -4,7 +4,7 @@ title: Task tray
 description: A list of background tasks, such as uploads, with progress, retry and cancel.
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import TaskTrayPreview from "./examples/preview";
@@ -83,6 +83,17 @@ If Installation is done, you already have these.
         <File name="use-corner-drag.ts" />
         <File name="use-corner-radius.ts" />
         <File name="use-auto-collapse.ts" />
+        <File name="task-tray-types.ts" />
+        <File name="task-tray-header.tsx" />
+        <File name="task-tray-header-buttons.tsx" />
+        <File name="task-tray-row-buttons.tsx" />
+        <File name="task-tray-list-buttons.tsx" />
+        <File name="task-tray-buttons.tsx" />
+        <File name="task-tray-styles.ts" />
+        <File name="task-tray-progress.ts" />
+        <File name="task-tray-corners.ts" />
+        <File name="use-tray-in-use.ts" />
+        <File name="use-keep-focus.ts" />
       </Folder>
     </Folder>
   </Folder>
@@ -158,6 +169,83 @@ Save this next to it, as `components/butterui/task-tray/use-auto-collapse.ts`. I
 <ComponentSource path="components/task-tray/use-auto-collapse.ts" />
 
 </Accordion>
+<Accordion title="task-tray-types.ts">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-types.ts`. It holds the types, such as `Task`.
+
+<ComponentSource path="components/task-tray/task-tray-types.ts" />
+
+</Accordion>
+<Accordion title="task-tray-header.tsx">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-header.tsx`. It draws the ring and the sentences at the top.
+
+<ComponentSource path="components/task-tray/task-tray-header.tsx" />
+
+</Accordion>
+<Accordion title="task-tray-header-buttons.tsx">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-header-buttons.tsx`. It draws the Close and Move buttons.
+
+<ComponentSource path="components/task-tray/task-tray-header-buttons.tsx" />
+
+</Accordion>
+<Accordion title="task-tray-row-buttons.tsx">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-row-buttons.tsx`. It draws the buttons of one task, such as Retry and Cancel.
+
+<ComponentSource path="components/task-tray/task-tray-row-buttons.tsx" />
+
+</Accordion>
+<Accordion title="task-tray-list-buttons.tsx">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-list-buttons.tsx`. It draws the buttons under the list, such as "Cancel all".
+
+<ComponentSource path="components/task-tray/task-tray-list-buttons.tsx" />
+
+</Accordion>
+<Accordion title="task-tray-buttons.tsx">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-buttons.tsx`. It draws one small button. Change how they all look here.
+
+<ComponentSource path="components/task-tray/task-tray-buttons.tsx" />
+
+</Accordion>
+<Accordion title="task-tray-styles.ts">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-styles.ts`. It holds the press effect and the focus ring.
+
+<ComponentSource path="components/task-tray/task-tray-styles.ts" />
+
+</Accordion>
+<Accordion title="task-tray-progress.ts">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-progress.ts`. It counts the tasks and works out one percent for all of them.
+
+<ComponentSource path="components/task-tray/task-tray-progress.ts" />
+
+</Accordion>
+<Accordion title="task-tray-corners.ts">
+
+Save this next to it, as `components/butterui/task-tray/task-tray-corners.ts`. It lists the corners of the screen for a draggable tray.
+
+<ComponentSource path="components/task-tray/task-tray-corners.ts" />
+
+</Accordion>
+<Accordion title="use-tray-in-use.ts">
+
+Save this next to it, as `components/butterui/task-tray/use-tray-in-use.ts`. It knows when people point at the tray or have focus in it.
+
+<ComponentSource path="components/task-tray/use-tray-in-use.ts" />
+
+</Accordion>
+<Accordion title="use-keep-focus.ts">
+
+Save this next to it, as `components/butterui/task-tray/use-keep-focus.ts`. It keeps keyboard focus in the tray when a button goes away.
+
+<ComponentSource path="components/task-tray/use-keep-focus.ts" />
+
+</Accordion>
 </Accordions>
 
 </Step>
@@ -172,14 +260,14 @@ These files are shared between ButterUI components, such as the async button and
 
 Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinner from flashing on a fast task, and keeps one that does show on screen for at least 400ms.
 
-<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+<ComponentSource path="components/shared/hooks/use-steady-status/use-steady-status.ts" />
 
 </Accordion>
 <Accordion title="use-controllable-state.ts">
 
 Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets a prop such as `open` work both ways: you can control it, or let the component keep it.
 
-<ComponentSource path="components/shared/hooks/use-controllable-state.ts" />
+<ComponentSource path="components/shared/hooks/use-controllable-state/use-controllable-state.ts" />
 
 </Accordion>
 </Accordions>
@@ -201,9 +289,11 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Keep the tasks in state. Change a task's `status` and `progress` as your work moves on. The tray updates.
+Keep the tasks in state. Add one when work starts, and change its `progress` and `status` as the work moves on. This example uploads the files people pick.
 
 ```tsx title="uploads.tsx"
+"use client";
+
 import { useState } from "react";
 import {
   type Task,
@@ -219,35 +309,72 @@ export function Uploads() {
     );
   }
 
+  async function upload(file: File) {
+    const id = crypto.randomUUID();
+    const task: Task = { id, name: file.name, status: "pending", progress: 0 };
+    setTasks((current) => [...current, task]);
+
+    try {
+      // Your own upload. It says how far it is, from 0 to 100.
+      await sendFile(file, (progress) => change(id, { progress }));
+      change(id, { status: "success" });
+    } catch {
+      change(id, { status: "error", error: "Couldn't upload" });
+    }
+  }
+
   return (
-    <TaskTray
-      tasks={tasks} // [!code highlight]
-      onCancel={(task) => {
-        stopUpload(task.id);
-        change(task.id, { status: "canceled" });
-      }}
-      onPause={(task) => {
-        pauseUpload(task.id);
-        change(task.id, { status: "paused" });
-      }}
-      onResume={(task) => {
-        resumeUpload(task.id);
-        change(task.id, { status: "pending" });
-      }}
-      onRetry={(task) => startUpload(task.id)}
-      onDismiss={(task) =>
-        setTasks((current) => current.filter((item) => item.id !== task.id))
-      }
-    />
+    <>
+      <input
+        type="file"
+        multiple
+        aria-label="Add files"
+        onChange={(event) => {
+          for (const file of event.target.files ?? []) upload(file);
+        }}
+      />
+      <TaskTray tasks={tasks} draggable />
+    </>
   );
 }
 ```
 
-The tray never starts, stops or removes anything itself. When someone presses Cancel, `onCancel` runs. It is up to you to stop the work, then set the status to `canceled`. Each button only shows when you pass its handler.
+The tray shows up with the first task. With `draggable` it floats in a corner of the screen. Without it, the tray sits where you put it.
+
+### Add the buttons
+
+A button only shows when you pass its handler. The tray never starts, stops or removes anything itself, so each handler does the work and then changes the task.
+
+```tsx
+<TaskTray
+  tasks={tasks}
+  onCancel={(task) => {
+    stopUpload(task.id); // Your own function, like the others here.
+    change(task.id, { status: "canceled" });
+  }}
+  onPause={(task) => {
+    pauseUpload(task.id);
+    change(task.id, { status: "paused" });
+  }}
+  onResume={(task) => {
+    resumeUpload(task.id);
+    change(task.id, { status: "pending" });
+  }}
+  onRetry={(task) => {
+    change(task.id, { status: "pending", progress: 0 });
+    restartUpload(task.id);
+  }}
+  onDismiss={(task) =>
+    setTasks((current) => current.filter((item) => item.id !== task.id))
+  }
+/>
+```
+
+Pass only the ones your work can do. Many uploads can't pause, for example.
 
 Every handler gets the whole task, so you don't have to look it up.
 
-Give each task an `id` that does not change and that no other task has. The tray uses it to move rows smoothly when the list changes. While you build, it logs an error if two tasks share one.
+Give each task an `id` that does not change and that no other task has. The tray uses it to move rows smoothly when the list changes.
 
 ## Examples
 
@@ -415,9 +542,9 @@ The examples share two small helpers for their frame and their pretend work. Cop
 <Accordions type="single">
 <Accordion title="The two helper files">
 
-<ComponentSource path="components/task-tray/examples/example-frame.tsx" />
+<ComponentSource path="components/task-tray/examples/parts/example-frame.tsx" />
 
-<ComponentSource path="components/task-tray/examples/use-fake-work.ts" />
+<ComponentSource path="components/task-tray/examples/parts/use-fake-work.ts" />
 
 </Accordion>
 </Accordions>
@@ -651,6 +778,14 @@ After Cancel or Retry, focus moves to that row. After Dismiss or "Clear finished
 - Every button has a 44px tap area, even though icons are 16px.
 - The open header is 56px tall, and the pill is 44px. Status words use the muted text color. Gold and green are only used for rings and icons, because they are too light for small text. Failed words and Retry are red.
 
+## Security
+
+The tray makes no requests and stores nothing. File names and errors are shown as plain text. It works with a strict Content Security Policy.
+
+- **Choose what an error says.** `error` shows what you pass. Use your own words, not the error from your server.
+- **Check links yourself.** If you open a file in `onTaskClick` or an action, make sure the address is one you trust.
+- **If `onOpenChange` throws**, such as when saving to `localStorage` is blocked, your app stays on the page. The error goes to the console and your error tracking.
+
 ## Motion
 
 <Accordions type="single">
@@ -707,7 +842,7 @@ Text that depends on your tasks is set through props:
 </Accordion>
 </Accordions>
 
-The words that are the same in every tray, such as "Waiting", "Retry" and "Clear finished", are part of the component. Change them once in your copy: status words and row buttons are in `task-tray-row.tsx`, the buttons under the list in `task-tray-list.tsx`, the Close and Move buttons in `task-tray.tsx`, and the default header lines in `task-tray-summary.ts`.
+The words that are the same in every tray, such as "Waiting", "Retry" and "Clear finished", are part of the component. Change them once in your copy: status words are in `task-tray-row.tsx`, the buttons of a task in `task-tray-row-buttons.tsx`, the buttons under the list in `task-tray-list-buttons.tsx`, the Close and Move buttons in `task-tray-header-buttons.tsx`, and the default header lines in `task-tray-summary.ts`.
 
 ### Performance
 

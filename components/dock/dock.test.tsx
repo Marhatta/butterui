@@ -381,3 +381,21 @@ test("a hidden part is left out, so the maths stays valid", () => {
     [...p.scales, ...p.shifts, p.backgroundStartShift].every(Number.isFinite),
   ).toBe(true);
 });
+
+test("your refs are only called when the elements come and go", () => {
+  const dockRef = vi.fn();
+  const lineRef = vi.fn();
+  const dock = (className: string) => (
+    <Dock aria-label="Apps" ref={dockRef} className={className}>
+      <DockSeparator ref={lineRef} />
+    </Dock>
+  );
+  const { rerender, unmount } = render(dock("a"));
+  rerender(dock("b"));
+  expect(dockRef.mock.calls).toEqual([[screen.getByRole("toolbar")]]);
+  expect(lineRef.mock.calls).toEqual([[screen.getByRole("separator")]]);
+
+  unmount();
+  expect(dockRef).toHaveBeenLastCalledWith(null);
+  expect(lineRef).toHaveBeenLastCalledWith(null);
+});

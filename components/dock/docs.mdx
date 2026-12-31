@@ -4,7 +4,7 @@ title: Dock
 description: A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import DockPreview from "./examples/preview";
@@ -78,11 +78,11 @@ If Installation is done, you already have these.
         <File name="dock-context.ts" />
         <File name="dock-sides.ts" />
         <File name="dock-magnify.ts" />
-        <File name="dock-ref.ts" />
         <File name="use-dock-part.ts" />
         <File name="use-dock-quiet.ts" />
         <File name="use-dock-touch.ts" />
         <File name="use-roving-focus.ts" />
+        <File name="use-dock-growth.ts" />
       </Folder>
     </Folder>
   </Folder>
@@ -144,13 +144,6 @@ Save this next to it, as `components/butterui/dock/dock-magnify.ts`. It works ou
 <ComponentSource path="components/dock/dock-magnify.ts" />
 
 </Accordion>
-<Accordion title="dock-ref.ts">
-
-Save this next to it, as `components/butterui/dock/dock-ref.ts`. It passes an element to your `ref`, whichever kind of ref it is.
-
-<ComponentSource path="components/dock/dock-ref.ts" />
-
-</Accordion>
 <Accordion title="use-dock-part.ts">
 
 Save this next to it, as `components/butterui/dock/use-dock-part.ts`. It moves one icon or separator with a spring.
@@ -179,6 +172,13 @@ Save this next to it, as `components/butterui/dock/use-roving-focus.ts`. It adds
 <ComponentSource path="components/dock/use-roving-focus.ts" />
 
 </Accordion>
+<Accordion title="use-dock-growth.ts">
+
+Save this next to it, as `components/butterui/dock/use-dock-growth.ts`. It grows the items near one spot, and puts them back.
+
+<ComponentSource path="components/dock/use-dock-growth.ts" />
+
+</Accordion>
 </Accordions>
 
 </Step>
@@ -198,7 +198,11 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
+Put a `DockItem` in the `Dock` for each icon. `openMail` and `openMusic` are your own functions.
+
 ```tsx title="app-dock.tsx"
+"use client";
+
 import { MailIcon, MusicIcon } from "lucide-react";
 import { Dock, DockItem } from "@/components/butterui/dock/dock";
 
@@ -214,6 +218,14 @@ export function AppDock() {
 
 The dock needs an `aria-label` (or `aria-labelledby`), so screen readers can say what the group of icons is for. TypeScript asks for it.
 
+The dock sits where you put it, like any other element. To keep it at the bottom of the screen, wrap it.
+
+```tsx
+<div className="fixed inset-x-0 bottom-4 flex justify-center">
+  <AppDock />
+</div>
+```
+
 When the dock is your site's main menu, wrap it in `<nav aria-label="Main">`. That makes it a landmark, so screen reader users can jump straight to it.
 
 ## Examples
@@ -226,9 +238,28 @@ Give an item `href` and it becomes a link. With `active`, it gets the bar and is
   <DockLinks />
 </ComponentPreview>
 
+```tsx
+<nav aria-label="Main">
+  <Dock aria-label="Site">
+    <DockItem label="Home" icon={<HouseIcon />} href="/" active={path === "/"} />
+    <DockItem label="Docs" icon={<BookOpenIcon />} href="/docs" active={path === "/docs"} />
+  </Dock>
+</nav>
+```
+
+`path` is the page people are on, such as `usePathname()` in Next.js.
+
 ### Active and separator
 
 `active` shows a short bar beside an item, on the screen-edge side, for an app that is open or the page you are on. On a button the bar is only visual. If the state matters to screen reader users, say it with a prop such as `aria-pressed`, like the video call example. `DockSeparator` draws a thin line between groups. The preview at the top of this page uses both. Press an app there to open or close it.
+
+```tsx
+<Dock aria-label="Apps">
+  <DockItem label="Mail" icon={<MailIcon />} active={isMailOpen} onClick={openMail} />
+  <DockSeparator />
+  <DockItem label="Trash" icon={<TrashIcon />} onClick={openTrash} />
+</Dock>
+```
 
 ### Badge
 
@@ -256,6 +287,16 @@ A number or text, like Messages below, gets the default red badge. To style a ba
   <DockSide />
 </ComponentPreview>
 
+`side` doesn't move the dock. Place it at that edge yourself.
+
+```tsx
+<div className="fixed inset-y-0 left-4 flex items-center">
+  <Dock aria-label="Apps" side="left">
+    <DockItem label="Mail" icon={<MailIcon />} onClick={openMail} />
+  </Dock>
+</div>
+```
+
 ### Magnify and reach
 
 `magnify` sets how big the item under the pointer or finger gets, and `reach` sets how far away, in pixels, items still grow. The defaults, 1.3 and 100, give a gentle grow that suits a dock of 44px icons. Use less, such as 1.15, for controls people press often, and `magnify={1}` to turn growing off.
@@ -263,6 +304,10 @@ A number or text, like Messages below, gets the default red badge. To style a ba
 <ComponentPreview path="components/dock/examples/magnify.tsx" className="min-h-96">
   <DockMagnify />
 </ComponentPreview>
+
+```tsx
+<Dock aria-label="Call" magnify={1.15} reach={80}>
+```
 
 ## Real-world examples
 
@@ -418,6 +463,13 @@ Disabled items are skipped. Items with `aria-disabled` can still get focus.
 - The name label stays while the pointer is on it, and `Escape` hides it.
 - The active bar uses the darker gold (`--butterui-accent`), so it has at least 3:1 contrast.
 - In high contrast mode (forced colors), items get a border and the active bar uses the text color.
+
+## Security
+
+The dock makes no requests and stores nothing. It works with a strict Content Security Policy.
+
+- **Check links that people add.** If an item's `href` comes from a server or from other people, allow only `https:` links. A `javascript:` link runs code in your app on React 18.
+- **Hiding an item isn't a lock.** Check on your server who may open the page behind it.
 
 ## Motion
 

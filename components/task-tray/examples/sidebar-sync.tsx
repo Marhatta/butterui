@@ -2,8 +2,8 @@
 
 import { RefreshCwIcon } from "lucide-react";
 import { TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** A narrow sidebar: syncing folders. */
 export default function SidebarSync() {

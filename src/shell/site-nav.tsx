@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { CHANGELOG_URL, COMPONENTS_URL, DOCS_URL } from "../lib/urls";
 import { GitHubButton } from "./github-button";
-import { CHANGELOG_URL, COMPONENTS_URL, DOCS_URL } from "./links-data";
 import { Logo } from "./logo";
 
 const links = [

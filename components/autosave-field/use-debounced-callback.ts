@@ -22,18 +22,18 @@ export function useDebouncedCallback<Args extends unknown[]>(
 
   const [debounced] = useState(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let waiting: Args | null = null;
+    let waitingArgs: Args | null = null;
 
     function flush() {
       clearTimeout(timer);
-      if (waiting === null) return;
-      const args = waiting;
-      waiting = null;
+      if (waitingArgs === null) return;
+      const args = waitingArgs;
+      waitingArgs = null;
       latest.current.callback(...args);
     }
 
     function call(...args: Args) {
-      waiting = args;
+      waitingArgs = args;
       clearTimeout(timer);
       timer = setTimeout(flush, latest.current.delay);
     }
@@ -41,7 +41,18 @@ export function useDebouncedCallback<Args extends unknown[]>(
     return Object.assign(call, { flush });
   });
 
-  useEffect(() => debounced.flush, [debounced]);
+  useEffect(
+    () => () => {
+      try {
+        debounced.flush();
+      } catch (error) {
+        // An error here would make React take your whole app off the page. Your
+        // error tracking still hears about it.
+        reportError(error);
+      }
+    },
+    [debounced],
+  );
 
   return debounced;
 }

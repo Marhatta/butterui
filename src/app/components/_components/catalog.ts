@@ -6,6 +6,7 @@ import DockPreview from "@/components/dock/examples/preview";
 import FollowTailPreview from "@/components/follow-tail/examples/preview";
 import GhostPreview from "@/components/ghost-field/examples/preview";
 import NotificationPreview from "@/components/notification-inbox/examples/preview";
+import TourPreview from "@/components/product-tour/examples/preview";
 import TrayPreview from "@/components/task-tray/examples/preview";
 
 /** The groups, in the order the gallery shows them. */
@@ -26,6 +27,8 @@ export type Entry = {
   Preview: ComponentType;
   /** Shrinks a preview that is too big for its tile. 1 if left out. */
   scale?: number;
+  /** Shows the top of a preview that is taller than the tile, not the middle. */
+  isTall?: boolean;
 };
 
 /** Every component in the gallery. A new one only needs a line here. */
@@ -99,5 +102,23 @@ export const catalog: Entry[] = [
     category: "Feedback",
     Preview: NotificationPreview,
     scale: 0.8,
+  },
+  {
+    name: "Product tour",
+    href: "/docs/components/product-tour",
+    line: "Shows people around, step by step.",
+    keywords: [
+      "onboarding",
+      "guide",
+      "walkthrough",
+      "spotlight",
+      "hint",
+      "tip",
+      "coach",
+    ],
+    category: "Navigation",
+    Preview: TourPreview,
+    scale: 0.5,
+    isTall: true,
   },
 ];

@@ -17,7 +17,9 @@ export function useModalDialog(
   // page. After that, closing it would no longer give focus back.
   useLayoutEffect(() => {
     const element = dialog.current;
-    if (!element) return;
+    // Browsers can't open a dialog that isn't on the page, such as when your app
+    // draws into an element it hasn't added yet.
+    if (!element?.isConnected) return;
 
     if (isPresent) {
       // Safari doesn't focus a button on click. The dialog gives focus back to

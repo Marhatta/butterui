@@ -1,9 +1,9 @@
 "use client";
 
 import { NotificationInbox } from "@/components/notification-inbox/notification-inbox";
-import { ExampleFrame } from "./example-frame";
-import { hoursAgo } from "./sample-notifications";
-import { useFakeInbox } from "./use-fake-inbox";
+import { ExampleFrame } from "./parts/example-frame";
+import { hoursAgo } from "./parts/sample-notifications";
+import { useFakeInbox } from "./parts/use-fake-inbox";
 
 const START = () => [
   {

@@ -1,6 +1,6 @@
 import { Rss } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FEED_URL } from "./links-data";
+import { FEED_URL } from "../lib/urls";
 
 const HINT = "Get changelog updates in a feed reader";
 

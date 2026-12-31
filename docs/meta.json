@@ -13,6 +13,7 @@
     "notification-inbox",
     "task-tray",
     "---Navigation---",
-    "dock"
+    "dock",
+    "product-tour"
   ]
 }

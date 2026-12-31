@@ -5,9 +5,12 @@ import {
   type InboxNotification,
   NotificationInbox,
 } from "@/components/notification-inbox/notification-inbox";
-import { ExampleButton, ExampleFrame } from "./example-frame";
-import { newNotification, sampleNotifications } from "./sample-notifications";
-import { useFakeInbox } from "./use-fake-inbox";
+import { ExampleButton, ExampleFrame } from "./parts/example-frame";
+import {
+  newNotification,
+  sampleNotifications,
+} from "./parts/sample-notifications";
+import { useFakeInbox } from "./parts/use-fake-inbox";
 
 /** The live example at the top of the docs page. */
 export default function NotificationPreview() {

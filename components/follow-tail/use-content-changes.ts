@@ -11,9 +11,9 @@ export function useContentChanges(
   onChange: (addedRows: Node[]) => void,
 ) {
   // Always calls the newest `onChange` without watching everything again.
-  const latest = useRef(onChange);
+  const latestOnChange = useRef(onChange);
   useLayoutEffect(() => {
-    latest.current = onChange;
+    latestOnChange.current = onChange;
   });
 
   useLayoutEffect(() => {
@@ -22,22 +22,24 @@ export function useContentChanges(
 
     // Rows are watched on their own, because a log that drops one line for each
     // new one never changes size.
-    const rows = new MutationObserver((changes) =>
-      latest.current(changes.flatMap((change) => [...change.addedNodes])),
+    const rowObserver = new MutationObserver((changes) =>
+      latestOnChange.current(
+        changes.flatMap((change) => [...change.addedNodes]),
+      ),
     );
-    rows.observe(content, { childList: true });
+    rowObserver.observe(content, { childList: true });
 
     // Test tools such as jsdom don't have ResizeObserver.
-    const size =
+    const sizeObserver =
       "ResizeObserver" in window
-        ? new ResizeObserver(() => latest.current([]))
+        ? new ResizeObserver(() => latestOnChange.current([]))
         : undefined;
-    size?.observe(scroller);
-    size?.observe(content);
+    sizeObserver?.observe(scroller);
+    sizeObserver?.observe(content);
 
     return () => {
-      rows.disconnect();
-      size?.disconnect();
+      rowObserver.disconnect();
+      sizeObserver?.disconnect();
     };
   }, [scrollerRef, content]);
 }

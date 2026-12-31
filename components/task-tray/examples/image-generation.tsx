@@ -3,8 +3,8 @@
 import { SparklesIcon } from "lucide-react";
 import { useCallback } from "react";
 import { type Task, TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** Undo: generating images from prompts. */
 export default function ImageGeneration() {

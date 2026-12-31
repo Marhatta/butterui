@@ -35,11 +35,6 @@
           "target": "components/butterui/dock/dock-magnify.ts"
         },
         {
-          "path": "dock-ref.ts",
-          "type": "registry:file",
-          "target": "components/butterui/dock/dock-ref.ts"
-        },
-        {
           "path": "dock-separator.tsx",
           "type": "registry:file",
           "target": "components/butterui/dock/dock-separator.tsx"
@@ -53,6 +48,11 @@
           "path": "dock.tsx",
           "type": "registry:file",
           "target": "components/butterui/dock/dock.tsx"
+        },
+        {
+          "path": "use-dock-growth.ts",
+          "type": "registry:file",
+          "target": "components/butterui/dock/use-dock-growth.ts"
         },
         {
           "path": "use-dock-part.ts",

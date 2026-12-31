@@ -14,9 +14,39 @@
       "dependencies": ["motion", "lucide-react"],
       "files": [
         {
+          "path": "task-tray-buttons.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-buttons.tsx"
+        },
+        {
+          "path": "task-tray-corners.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-corners.ts"
+        },
+        {
+          "path": "task-tray-header-buttons.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-header-buttons.tsx"
+        },
+        {
+          "path": "task-tray-header.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-header.tsx"
+        },
+        {
+          "path": "task-tray-list-buttons.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-list-buttons.tsx"
+        },
+        {
           "path": "task-tray-list.tsx",
           "type": "registry:file",
           "target": "components/butterui/task-tray/task-tray-list.tsx"
+        },
+        {
+          "path": "task-tray-progress.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-progress.ts"
         },
         {
           "path": "task-tray-ring.tsx",
@@ -24,14 +54,29 @@
           "target": "components/butterui/task-tray/task-tray-ring.tsx"
         },
         {
+          "path": "task-tray-row-buttons.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-row-buttons.tsx"
+        },
+        {
           "path": "task-tray-row.tsx",
           "type": "registry:file",
           "target": "components/butterui/task-tray/task-tray-row.tsx"
         },
         {
+          "path": "task-tray-styles.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-styles.ts"
+        },
+        {
           "path": "task-tray-summary.ts",
           "type": "registry:file",
           "target": "components/butterui/task-tray/task-tray-summary.ts"
+        },
+        {
+          "path": "task-tray-types.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/task-tray-types.ts"
         },
         {
           "path": "task-tray.tsx",
@@ -57,6 +102,16 @@
           "path": "use-corner-radius.ts",
           "type": "registry:file",
           "target": "components/butterui/task-tray/use-corner-radius.ts"
+        },
+        {
+          "path": "use-keep-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-keep-focus.ts"
+        },
+        {
+          "path": "use-tray-in-use.ts",
+          "type": "registry:file",
+          "target": "components/butterui/task-tray/use-tray-in-use.ts"
         }
       ],
       "docs": "How to use it: https://butterui.dev/docs/components/task-tray"

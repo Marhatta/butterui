@@ -21,16 +21,16 @@ export function GhostText({
   hint,
   children,
 }: GhostTextProps) {
-  const { layerRef, copyRef } = useMatchField(fieldRef);
+  const { layerRef, typedCopyRef } = useMatchField(fieldRef);
   const wordsRef = useRef<HTMLDivElement>(null);
-  useGhostRoom(fieldRef, wordsRef, copyRef);
+  useGhostRoom(fieldRef, wordsRef, typedCopyRef);
 
   // Some letters have marks on them, such as vowels in Hindi. People can stop
   // typing between the two, and a mark alone shows as "◌ै". So a mark at the
   // start is left out here. Accepting still adds it.
-  const visible = children.replace(/^\p{M}+/u, "");
-  const words = visible.trimStart();
-  const space = visible.slice(0, visible.length - words.length);
+  const visibleText = children.replace(/^\p{M}+/u, "");
+  const words = visibleText.trimStart();
+  const leadingSpace = visibleText.slice(0, visibleText.length - words.length);
 
   return (
     // Mouse clicks go through to the field. Screen readers hear the suggestion from
@@ -56,7 +56,7 @@ export function GhostText({
               "flex w-full items-center whitespace-pre leading-[normal]"
         }
       >
-        <span ref={copyRef} className="invisible shrink-0" />
+        <span ref={typedCopyRef} className="invisible shrink-0" />
         {/* biome-ignore lint/a11y: the same action is on the Tab key, in the field. */}
         <span
           onClick={onTap}
@@ -75,7 +75,7 @@ export function GhostText({
               !multiline && "flex min-w-0 items-center",
             )}
           >
-            <span>{space}</span>
+            <span>{leadingSpace}</span>
             {/* `bdi` keeps the two texts apart, so mixed directions never overlap.
                 The space stays outside, so it is always next to the typed text. */}
             <bdi

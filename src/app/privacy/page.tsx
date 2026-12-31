@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/urls";
+import { Dot } from "@/shell/dot";
 import { TextLink } from "@/shell/links";
-import { CONTACT_EMAIL } from "@/shell/links-data";
 import { MailLink } from "@/shell/mail-link";
 import { PageShell } from "@/shell/page-shell";
 import { PageTitle } from "@/shell/page-title";
-import { Dot } from "@/shell/type";
 
 const description = "What ButterUI collects when you visit butterui.dev.";
 

@@ -113,7 +113,7 @@ Every file people copy from `components/` should pass code review in someone els
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
 | Motion | Shared springs. Never animate layout, prefer transform and opacity (small paint-only animations such as an SVG ring are fine). Interruptible, reduced motion handled. |
 | Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. Hard parts, such as maths, a browser quirk or a non-obvious trick, get a short explanation of what is done and why, in plain everyday words, so any developer can follow it. No formula derivations or long examples. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
-| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/` (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Get the code. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
+| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/<name>/`, with their test (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Get the code. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
 | Dependencies | `motion`, `lucide-react` (icons) and `cn()` by default. Anything else needs a written reason and approval. |
 | Types | No deprecated React types or APIs, such as `FormEvent`. |
 
@@ -157,15 +157,15 @@ Every component page has the same sections, in this order, so people always know
 
 1. Preview, then a sentence or two on what it is. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). `<UseWhen>` comes right after the preview. List the page in `docs/meta.json` too, under the same group as in the gallery's `catalog.ts`. List its files in a `registry.json` in the component's folder, and add that file to the `registry.json` at the root, for the install command. `status: new` in the frontmatter adds a "New" tag.
 2. **Get the code**: a CLI tab with the install command, a Manual tab with the steps, then the line to paste into an AI tool. In the steps, the main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
-3. **Usage**: the smallest code that works.
-4. **Examples**: one per feature or prop.
+3. **Usage**: the smallest code that works, as a complete file people can paste. Say what each function of their own does, where the component goes on the page, and how to start it. If that takes more than one move, use numbered steps.
+4. **Examples**: one per feature or prop. Under each preview, show the few lines people add to their own code.
 5. **Real-world examples**: small pieces of real apps in tabs, some with most props and some with only the required ones.
-6. **API Reference**, **Accessibility**, **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**. The Motion and Text tables are folded.
+6. **API Reference**, **Accessibility**, **Security** (what the app must do to stay safe), **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**. The Motion and Text tables are folded.
 
 ### Definition of done
 
 - [ ] Docs page written with the component and matches it
-- [ ] Real-world examples: a few apps that use the component, some with every prop and some with only the required ones. They live in `examples/`, and both the docs page and the lab page show them
+- [ ] Real-world examples: a few apps that use the component, some with every prop and some with only the required ones. They live in `examples/`, with the pieces they share in `examples/parts/`, and both the docs page and the lab page show them
 - [ ] Works on React 18 and 19
 - [ ] All states work, including failure and slow network
 - [ ] Keyboard, screen reader labels, 44px targets, reduced motion

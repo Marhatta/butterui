@@ -1,5 +1,5 @@
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
-import { GITHUB_URL } from "@/shell/links-data";
+import { GITHUB_URL } from "@/lib/urls";
 
 /**
  * Structured data (JSON-LD): a short description of the site in a format

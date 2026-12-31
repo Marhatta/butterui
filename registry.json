@@ -10,6 +10,7 @@
     "components/follow-tail/registry.json",
     "components/ghost-field/registry.json",
     "components/notification-inbox/registry.json",
+    "components/product-tour/registry.json",
     "components/task-tray/registry.json"
   ]
 }

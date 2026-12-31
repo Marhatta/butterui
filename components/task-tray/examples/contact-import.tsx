@@ -2,8 +2,8 @@
 
 import { FileTextIcon } from "lucide-react";
 import { TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** Failures: importing contacts from files, in a right-side panel. */
 export default function ContactImport() {

@@ -16,19 +16,27 @@ export const FollowTailPill = forwardRef<
   HTMLButtonElement,
   FollowTailPillProps
 >(function FollowTailPill({ className, children, onClick, ...props }, ref) {
-  const { newRows, hasNew, importantRows, importantWord, goal, jump } =
-    useContext(FollowTailContext);
+  const {
+    newRowCount,
+    hasNew,
+    importantRowCount,
+    importantLabel,
+    pillGoal,
+    goToPillGoal,
+  } = useContext(FollowTailContext);
 
-  const count = newRows > 99 ? "99+" : newRows;
-  const news = newRows > 0 ? `${count} new` : hasNew && "New content";
-  const important = `${importantRows} ${importantWord}${importantRows > 1 ? "s" : ""}`;
-  const words =
-    children ?? (importantRows > 0 ? `${news}, ${important}` : news);
-  const place = {
-    important: importantWord,
+  const countText = newRowCount > 99 ? "99+" : newRowCount;
+  const newsText =
+    newRowCount > 0 ? `${countText} new` : hasNew && "New content";
+  const importantText = `${importantRowCount} ${importantLabel}${importantRowCount > 1 ? "s" : ""}`;
+  const label =
+    children ??
+    (importantRowCount > 0 ? `${newsText}, ${importantText}` : newsText);
+  const goalName = {
+    important: importantLabel,
     divider: "first new one",
     end: "latest",
-  }[goal];
+  }[pillGoal];
 
   return (
     <button
@@ -38,7 +46,7 @@ export const FollowTailPill = forwardRef<
       data-new={hasNew || undefined}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented) jump();
+        if (!event.defaultPrevented) goToPillGoal();
       }}
       className={cn(
         "relative flex h-9 min-w-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5",
@@ -55,9 +63,9 @@ export const FollowTailPill = forwardRef<
       )}
     >
       <ArrowDownIcon aria-hidden className="size-4 shrink-0" />
-      {words}
+      {label}
       <span className="sr-only">
-        {words ? `, jump to ${place}` : "Jump to latest"}
+        {label ? `, jump to ${goalName}` : "Jump to latest"}
       </span>
     </button>
   );

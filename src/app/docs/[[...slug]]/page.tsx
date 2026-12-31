@@ -7,11 +7,11 @@ import {
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { HelpLinks } from "@/app/docs/_components/help-links";
 import { SITE_NAME } from "@/lib/site";
 import { source } from "@/lib/source";
-import { HelpLinks } from "@/mdx/help-links";
+import { GITHUB_URL } from "@/lib/urls";
 import { getMDXComponents } from "@/mdx/mdx";
-import { GITHUB_URL } from "@/shell/links-data";
 import { CopyPage } from "../_open-menu/copy-page";
 import { GitHubLink } from "../_open-menu/github-link";
 

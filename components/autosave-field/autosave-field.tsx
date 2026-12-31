@@ -8,6 +8,7 @@ import {
   forwardRef,
   type ReactNode,
   useId,
+  useImperativeHandle,
   useRef,
 } from "react";
 import {
@@ -72,18 +73,25 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
     },
     ref,
   ) {
-    const shown = useSteadyStatus(status);
+    const shownStatus = useSteadyStatus(status);
     const labels = {
       pending: pendingLabel,
       success: successLabel,
       error: errorLabel,
     };
-    const autoId = useId();
-    const fieldId = id ?? autoId;
+    const generatedId = useId();
+    const fieldId = id ?? generatedId;
     const statusId = `${fieldId}-status`;
 
-    // The newest text in the field, for Retry.
-    const latestText = useRef(String(props.value ?? props.defaultValue ?? ""));
+    const fieldRef = useRef<Field | null>(null);
+    // The field is needed here and by the app, so the app's `ref` gets the same
+    // element. `multiline` makes it another one.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: `multiline` swaps the element
+    useImperativeHandle<Field | null, Field | null>(
+      ref,
+      () => fieldRef.current,
+      [multiline],
+    );
 
     // Waits until typing pauses, then saves. `save.flush()` saves right away.
     const save = useDebouncedCallback(
@@ -98,27 +106,24 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
         field instanceof HTMLInputElement ||
         field instanceof HTMLTextAreaElement
       ) {
-        latestText.current = field.value;
         save(field.value);
       }
     }
 
     function retry() {
       // Retry goes away once saving starts, so focus goes back to the field.
-      document.getElementById(fieldId)?.focus();
-      onSave?.(latestText.current);
+      fieldRef.current?.focus();
+      onSave?.(fieldRef.current?.value ?? "");
     }
 
     const fieldProps = {
-      // Passes your ref on, whether it is an object or a function.
       ref: (element: Field | null) => {
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
+        fieldRef.current = element;
       },
       id: fieldId,
       "aria-describedby":
-        cn(describedBy, shown !== "idle" && statusId) || undefined,
-      "aria-invalid": shown === "error" || ariaInvalid,
+        cn(describedBy, shownStatus !== "idle" && statusId) || undefined,
+      "aria-invalid": shownStatus === "error" || ariaInvalid,
       className: cn(
         fieldStyles,
         multiline ? "min-h-20 resize-y py-2" : "h-9",
@@ -129,7 +134,11 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
     return (
       // Leaving the field saves at once.
       // biome-ignore lint/a11y/noStaticElementInteractions: listens to the field inside, not to presses.
-      <div data-status={shown} onChange={handleChange} onBlur={save.flush}>
+      <div
+        data-status={shownStatus}
+        onChange={handleChange}
+        onBlur={save.flush}
+      >
         <label
           htmlFor={fieldId}
           className="mb-1.5 block font-medium text-butterui-foreground text-sm"
@@ -154,16 +163,16 @@ export const AutosaveField = forwardRef<Field, AutosaveFieldProps>(
         <div className="mt-1.5 flex min-h-5 items-center gap-2 text-butterui-muted text-xs">
           {/* Always on the page, so screen readers read each new status. */}
           <span role="status" className="contents">
-            {shown !== "idle" && (
+            {shownStatus !== "idle" && (
               <StatusText
-                key={shown}
+                key={shownStatus}
                 id={statusId}
-                status={shown}
-                label={labels[shown]}
+                status={shownStatus}
+                label={labels[shownStatus]}
               />
             )}
           </span>
-          {shown === "error" && onSave && (
+          {shownStatus === "error" && onSave && (
             <button type="button" onClick={retry} className={retryStyles}>
               Retry
             </button>

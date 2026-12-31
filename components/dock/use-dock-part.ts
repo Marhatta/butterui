@@ -11,18 +11,24 @@ import type { DockPositions } from "./dock-magnify";
  * pointer moves.
  */
 export function useDockPart(
-  ref: RefObject<HTMLElement | null>,
+  partRef: RefObject<HTMLElement | null>,
   positions: MotionValue<DockPositions>,
 ) {
-  const indexIn = (p: DockPositions) =>
-    ref.current ? p.parts.indexOf(ref.current) : -1;
+  const indexOfPart = ({ parts }: DockPositions) =>
+    partRef.current ? parts.indexOf(partRef.current) : -1;
 
   const scale = useSpring(
-    useTransform(positions, (p) => p.scales[indexIn(p)] ?? 1),
+    useTransform(
+      positions,
+      (current) => current.scales[indexOfPart(current)] ?? 1,
+    ),
     butterSnappy,
   );
   const shift = useSpring(
-    useTransform(positions, (p) => p.shifts[indexIn(p)] ?? 0),
+    useTransform(
+      positions,
+      (current) => current.shifts[indexOfPart(current)] ?? 0,
+    ),
     butterSnappy,
   );
 
