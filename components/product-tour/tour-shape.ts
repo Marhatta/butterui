@@ -1,13 +1,13 @@
 import type { TourBox } from "./tour-types";
 
-/** An SVG path around everything, much bigger than any screen. */
-export const WHOLE_SCREEN = "M-9999-9999H99999V99999H-9999Z";
+/** The outline of everything, as an SVG path. Much bigger than any screen. */
+export const SCREEN_OUTLINE = "M-9999-9999H99999V99999H-9999Z";
 
 /**
- * An SVG path around a box with round corners. Put it after `WHOLE_SCREEN`, with
- * the fill rule "evenodd", and it becomes a hole.
+ * The outline of a box with round corners, as an SVG path. Put it after
+ * `SCREEN_OUTLINE`, with the fill rule "evenodd", and it becomes a hole.
  */
-export function boxPath({ x, y, width, height, radius }: TourBox) {
+export function boxOutline({ x, y, width, height, radius }: TourBox) {
   // A spring can go a little past its end, but a box can't be smaller than 0.
   const w = Math.max(0, width);
   const h = Math.max(0, height);

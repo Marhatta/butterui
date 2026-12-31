@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useTransform } from "motion/react";
-import { boxPath, WHOLE_SCREEN } from "./tour-shape";
+import { boxOutline, SCREEN_OUTLINE } from "./tour-shape";
 import type { TourSpotlight } from "./use-tour-spotlight";
 
 /**
@@ -21,15 +21,15 @@ export function TourBlocker({
   hasHole: boolean;
   onPress: () => void;
 }) {
-  const hole = useTransform(
-    () => WHOLE_SCREEN + boxPath(spotlight.readDestination()),
+  const screenWithHole = useTransform(
+    () => SCREEN_OUTLINE + boxOutline(spotlight.readDestination()),
   );
 
   return (
     <svg aria-hidden="true" className="absolute inset-0 size-full">
       <motion.path
         data-tour-blocker=""
-        d={hasHole ? hole : WHOLE_SCREEN}
+        d={hasHole ? screenWithHole : SCREEN_OUTLINE}
         fillRule="evenodd"
         onPointerDown={onPress}
         // Keeps focus on Next, or the Enter key would stop working.
