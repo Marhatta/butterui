@@ -1,0 +1,224 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "product-tour",
+      "type": "registry:item",
+      "title": "Product tour",
+      "description": "Shows people around your app, one lit part at a time, with steps they do themselves.",
+      "registryDependencies": [
+        "marhatta/butterui/setup",
+        "marhatta/butterui/use-controllable-state",
+        "marhatta/butterui/use-sheet-scroll-lock"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "product-tour.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/product-tour.tsx"
+        },
+        {
+          "path": "tour-arrow.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-arrow.tsx"
+        },
+        {
+          "path": "tour-blocker.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-blocker.tsx"
+        },
+        {
+          "path": "tour-button.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-button.tsx"
+        },
+        {
+          "path": "tour-card.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-card.tsx"
+        },
+        {
+          "path": "tour-content.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-content.tsx"
+        },
+        {
+          "path": "tour-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-focus.ts"
+        },
+        {
+          "path": "tour-footer.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-footer.tsx"
+        },
+        {
+          "path": "tour-header.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-header.tsx"
+        },
+        {
+          "path": "tour-hint.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-hint.tsx"
+        },
+        {
+          "path": "tour-light.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-light.tsx"
+        },
+        {
+          "path": "tour-loading.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-loading.tsx"
+        },
+        {
+          "path": "tour-measure.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-measure.ts"
+        },
+        {
+          "path": "tour-place.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-place.ts"
+        },
+        {
+          "path": "tour-press.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-press.ts"
+        },
+        {
+          "path": "tour-progress.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-progress.tsx"
+        },
+        {
+          "path": "tour-pulse.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-pulse.tsx"
+        },
+        {
+          "path": "tour-safely.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-safely.ts"
+        },
+        {
+          "path": "tour-scroll.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-scroll.ts"
+        },
+        {
+          "path": "tour-session.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-session.tsx"
+        },
+        {
+          "path": "tour-shape.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-shape.ts"
+        },
+        {
+          "path": "tour-stage.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-stage.tsx"
+        },
+        {
+          "path": "tour-target.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-target.ts"
+        },
+        {
+          "path": "tour-types.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-types.ts"
+        },
+        {
+          "path": "use-latest.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-latest.ts"
+        },
+        {
+          "path": "use-return-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-return-focus.ts"
+        },
+        {
+          "path": "use-shown-step.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-shown-step.ts"
+        },
+        {
+          "path": "use-target-click.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-target-click.ts"
+        },
+        {
+          "path": "use-tour-check.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-check.ts"
+        },
+        {
+          "path": "use-tour-focus.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-focus.ts"
+        },
+        {
+          "path": "use-tour-glide.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-glide.ts"
+        },
+        {
+          "path": "use-tour-keys.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-keys.ts"
+        },
+        {
+          "path": "use-tour-layer.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-layer.ts"
+        },
+        {
+          "path": "use-tour-placement.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-placement.ts"
+        },
+        {
+          "path": "use-tour-prepare.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-prepare.ts"
+        },
+        {
+          "path": "use-tour-scroll.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-scroll.ts"
+        },
+        {
+          "path": "use-tour-spotlight.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-spotlight.ts"
+        },
+        {
+          "path": "use-tour-step.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-step.ts"
+        },
+        {
+          "path": "use-tour-target.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-target.ts"
+        },
+        {
+          "path": "use-tour-wait.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour-wait.ts"
+        },
+        {
+          "path": "use-tour.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-tour.ts"
+        }
+      ]
+    }
+  ]
+}
