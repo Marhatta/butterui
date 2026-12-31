@@ -24,6 +24,11 @@
           "target": "components/butterui/ghost-field/ghost-insert.ts"
         },
         {
+          "path": "ghost-keys.ts",
+          "type": "registry:file",
+          "target": "components/butterui/ghost-field/ghost-keys.ts"
+        },
+        {
           "path": "ghost-text.tsx",
           "type": "registry:file",
           "target": "components/butterui/ghost-field/ghost-text.tsx"

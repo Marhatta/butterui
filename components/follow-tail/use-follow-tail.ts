@@ -1,15 +1,9 @@
 import { type RefObject, useLayoutEffect, useRef, useState } from "react";
-import type { PillGoal } from "./follow-tail-context";
-import {
-  endOf,
-  isAtEnd,
-  isNearEnd,
-  positionOf,
-  SLACK,
-} from "./follow-tail-position";
-import { isCounted, lastInView } from "./follow-tail-rows";
+import { isAtEnd, isNearEnd, scrollEndOf } from "./follow-tail-position";
+import { isCounted, lastRowInView } from "./follow-tail-rows";
 import { clearSelectedText, hasSelectedText } from "./follow-tail-selection";
 import { useContentChanges } from "./use-content-changes";
+import { useContentSize } from "./use-content-size";
 import { useDivider } from "./use-divider";
 import { useKeepPlace } from "./use-keep-place";
 import { useLongRows } from "./use-long-rows";
@@ -17,6 +11,7 @@ import { useNewRows } from "./use-new-rows";
 import { useRowEntrance } from "./use-row-entrance";
 import { useScrollIntent } from "./use-scroll-intent";
 import { useTailGlide } from "./use-tail-glide";
+import { useTailPill } from "./use-tail-pill";
 
 /** Decides when to follow the end, and when to leave people where they are. */
 export function useFollowTail(
@@ -26,233 +21,208 @@ export function useFollowTail(
   options: { stopAtLongRows: boolean; hasDivider: boolean },
 ) {
   const [content, setContent] = useState<HTMLElement | null>(null);
-  const [awayFromEnd, setAwayFromEnd] = useState(false);
-  const { place, remember, restore } = useKeepPlace(scrollerRef, content);
-  const glide = useTailGlide(scrollerRef, remember);
-  const { news, see, seeAll, seeUpTo, count } = useNewRows(content);
-  const longRows = useLongRows(scrollerRef, content, options.stopAtLongRows);
-  const divider = useDivider(content, options.hasDivider);
-  const enter = useRowEntrance(content);
-  const [goal, setGoal] = useState<PillGoal>("end");
-  const size = useRef({ width: 0, height: 0 });
 
   // Scrolling and new content can come faster than React renders, so the answer
   // is also kept here.
-  const followingNow = useRef(following);
+  const isFollowing = useRef(following);
   useLayoutEffect(() => {
-    followingNow.current = following;
+    isFollowing.current = following;
   });
 
-  function change(next: boolean) {
-    if (followingNow.current === next) return;
-    followingNow.current = next;
+  const place = useKeepPlace(scrollerRef, content);
+  const glide = useTailGlide(scrollerRef, place.rememberView);
+  const newRows = useNewRows(content);
+  const longRows = useLongRows(scrollerRef, content, options.stopAtLongRows);
+  const divider = useDivider(content, options.hasDivider);
+  const fadeInRows = useRowEntrance(content);
+  const compareSize = useContentSize(scrollerRef);
+  const pill = useTailPill(scrollerRef, content, {
+    isFollowing,
+    news: newRows.news,
+    divider,
+  });
+
+  function changeFollowing(next: boolean) {
+    if (isFollowing.current === next) return;
+    isFollowing.current = next;
     setFollowing(next);
   }
 
-  /** The scroll position of the first new row that's important. */
-  function importantTarget() {
-    const row = news.importantRow;
-    // The row may be gone by now, such as an old log line.
-    if (!content || row?.parentElement !== content) return null;
-    return positionOf(row.offsetTop, content);
-  }
-
-  /** The first thing that's still further down than what people see. */
-  function nextGoal(scroller: HTMLElement): PillGoal {
-    const isBelow = (top: number | null) =>
-      top !== null && top > scroller.scrollTop + SLACK;
-    if (isBelow(importantTarget())) return "important";
-    if (news.newRows > 0 && isBelow(divider.target())) return "divider";
-    return "end";
-  }
-
-  /** Decides if the pill shows, and where it goes. */
-  function updatePill() {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    // The pill only shows once people are away from the end.
-    setAwayFromEnd(!followingNow.current && !isNearEnd(scroller));
-    setGoal(nextGoal(scroller));
-  }
-
-  function pause() {
+  function pauseFollowing() {
     glide.stop();
-    change(false);
-    updatePill();
+    changeFollowing(false);
+    pill.updatePill();
+  }
+
+  /** Goes to the end, or to the start of a long row, which also pauses. */
+  function goToEnd(options?: { instant: boolean }) {
+    glide.to(longRows.getFurthestPosition, {
+      ...options,
+      onArrive() {
+        const scroller = scrollerRef.current;
+        if (!scroller || isAtEnd(scroller)) return;
+        // It stopped before the end, so this is the start of a long row.
+        pauseFollowing();
+        newRows.countNewRows(true);
+      },
+    });
   }
 
   /** Goes to the end, unless people have selected text. It would slide away. */
   function catchUp(options?: { instant: boolean }) {
     const scroller = scrollerRef.current;
     if (!scroller || isAtEnd(scroller)) return;
-    if (hasSelectedText(scroller)) pause();
+    if (hasSelectedText(scroller)) pauseFollowing();
     else goToEnd(options);
   }
 
-  /** Goes to the end, or to the start of a long row, which also pauses. */
-  function goToEnd(options?: { instant: boolean }) {
-    glide.to(longRows.limit, {
-      ...options,
-      onArrive() {
-        const scroller = scrollerRef.current;
-        if (!scroller || isAtEnd(scroller)) return;
-        // It stopped before the end, so this is the start of a long row.
-        pause();
-        count(true);
-      },
-    });
-  }
-
   /** People have seen everything up to here. */
-  function arrive() {
-    seeAll();
-    longRows.pass();
+  function handleReachedEnd() {
+    newRows.markAllSeen();
+    longRows.markPassed();
     divider.expire();
   }
 
   /** Counts what's new, and puts the line above the first new row. */
-  function countNews(grew: boolean) {
-    const firstNew = count(grew);
-    if (options.hasDivider && firstNew) divider.mark(firstNew);
+  function updateNews(hasGrown: boolean) {
+    const firstNewRow = newRows.countNewRows(hasGrown);
+    if (options.hasDivider && firstNewRow) divider.markFirstNew(firstNewRow);
   }
 
-  const holding = useScrollIntent(scrollerRef, {
+  const isHolding = useScrollIntent(scrollerRef, {
     onScroll() {
       const scroller = scrollerRef.current;
       if (!scroller) return;
-      // Where they were before this scroll.
-      const { top } = place.current;
-      remember();
+      const previousTop = place.lastView.current.top;
+      place.rememberView();
 
       // Only people move it up. The browser also does when content gets shorter,
       // but then it's still at the end.
-      if (scroller.scrollTop < top && !isAtEnd(scroller)) pause();
-      else if (scroller.scrollTop > top && isNearEnd(scroller)) change(true);
+      if (scroller.scrollTop < previousTop && !isAtEnd(scroller))
+        pauseFollowing();
+      else if (scroller.scrollTop > previousTop && isNearEnd(scroller))
+        changeFollowing(true);
 
       // The number goes down as people read.
-      if (!followingNow.current && news.newRows > 0) {
-        seeUpTo(lastInView(place.current.rows, scroller, content));
-        countNews(false);
+      if (!isFollowing.current && newRows.news.newRowCount > 0) {
+        const { rows } = place.lastView.current;
+        newRows.markSeenUpTo(lastRowInView(rows, scroller, content));
+        updateNews(false);
       }
-      updatePill();
+      pill.updatePill();
     },
     onScrollUp() {
       // At the very top (0) there's nowhere to go, so nothing changes.
-      if (scrollerRef.current?.scrollTop) pause();
+      if (scrollerRef.current?.scrollTop) pauseFollowing();
     },
     onHold: glide.stop,
     onRelease() {
-      if (!followingNow.current) return;
+      if (!isFollowing.current) return;
       catchUp();
       // `catchUp` pauses when text is selected, so this checks again.
-      if (followingNow.current) seeAll();
-      else countNews(true);
+      if (isFollowing.current) newRows.markAllSeen();
+      else updateNews(true);
     },
   });
+
+  /** People are following, so they see the rows that were just added. */
+  function markAddedRowsSeen(addedRows: Node[], scroller: HTMLElement) {
+    // With selected text the view stays where it is, so they don't.
+    if (hasSelectedText(scroller) && !isAtEnd(scroller)) return;
+    newRows.markSeen(addedRows);
+    const firstAddedRow = addedRows.find(isCounted);
+    if (!firstAddedRow) return;
+    // On another tab, people miss these. The line shows where they left.
+    if (document.hidden && options.hasDivider)
+      divider.markFirstNew(firstAddedRow);
+    // They saw the end and more came, so the old line is out of date.
+    else divider.removeDivider();
+  }
 
   useContentChanges(scrollerRef, content, (addedRows) => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
     // The app may have just scrolled up itself, and the scroll event for that
     // comes later.
-    if (scroller.scrollTop < place.current.top && !isAtEnd(scroller)) pause();
+    if (scroller.scrollTop < place.lastView.current.top && !isAtEnd(scroller))
+      pauseFollowing();
 
-    enter(addedRows);
-    const before = size.current;
-    const addedAbove = restore();
-    const now = measure(scroller);
-    size.current = now;
+    fadeInRows(addedRows);
+    const addedAbove = place.restoreView();
+    const { hasGrownBelow, hasShrunk } = compareSize(addedAbove);
 
-    // Everything got this much taller. Without the part that came in above,
-    // what's left was added below. A new width only wraps text in another way,
-    // so that isn't news.
-    const addedBelow = now.height - before.height - addedAbove;
-    // Rows that don't count, such as "typing…", aren't news either.
-    const onlyUncounted = addedRows.length > 0 && !addedRows.some(isCounted);
-    const grew =
-      addedBelow > SLACK && now.width === before.width && !onlyUncounted;
-
-    if (followingNow.current && !holding.current) {
-      // With selected text the view stays where it is, so new rows aren't seen.
-      if (!hasSelectedText(scroller) || isAtEnd(scroller)) {
-        see(addedRows);
-        const added = addedRows.find(isCounted);
-        // On another tab, people miss these. The line shows where they left.
-        if (added && document.hidden && options.hasDivider) divider.mark(added);
-        // They saw the end and more came, so the old line is out of date.
-        else if (added) divider.clear();
-      }
+    if (isFollowing.current && !isHolding.current) {
+      markAddedRowsSeen(addedRows, scroller);
       // A long list that has just loaded opens at its end, with no movement.
-      const screens = now.height / scroller.clientHeight;
-      catchUp({ instant: scroller.scrollTop === 0 && screens > 2 });
+      const isLong = scroller.scrollHeight > scroller.clientHeight * 2;
+      catchUp({ instant: scroller.scrollTop === 0 && isLong });
     }
     // The rest went away, for example when a log is cleared.
-    if (now.height < before.height && isAtEnd(scroller)) change(true);
+    if (hasShrunk && isAtEnd(scroller)) changeFollowing(true);
 
-    if (!followingNow.current) countNews(grew);
-    divider.position();
-    updatePill();
+    if (!isFollowing.current) {
+      // Rows that don't count, such as "typing…", aren't news.
+      const isNews = addedRows.length === 0 || addedRows.some(isCounted);
+      updateNews(hasGrownBelow && isNews);
+    }
+    divider.updatePosition();
+    pill.updatePill();
   });
 
-  // News is counted a render after it arrives, so the pill checks again.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only when there's something else to go to
-  useLayoutEffect(updatePill, [divider.row, news]);
-
-  // Opens at the end, and goes there each time following starts again.
-  const opened = useRef<HTMLElement | null>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only when following starts or the content is new, not on every render
+  // The first time, or when the app swapped the content for another one.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only when the content is new, not on every render
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || !content) return;
-    const isNew = opened.current !== content;
-    opened.current = content;
-    // The first time, or when the app swapped the content for another one.
-    if (isNew) {
-      size.current = measure(scroller);
-      arrive();
-      if (following) glide.to(() => endOf(scroller), { instant: true });
-      else remember();
-      updatePill();
-      return;
-    }
+    compareSize();
+    handleReachedEnd();
+    if (following) glide.to(() => scrollEndOf(scroller), { instant: true });
+    else place.rememberView();
+    pill.updatePill();
+  }, [content]);
+
+  // Each time following starts or stops.
+  const wasFollowing = useRef(following);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only when `following` changes, not on every render
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+    const hasChanged = wasFollowing.current !== following;
+    wasFollowing.current = following;
+    if (!scroller || !content || !hasChanged) return;
+
     if (!following) {
       glide.stop();
-      updatePill();
+      pill.updatePill();
       return;
     }
-    arrive();
-    if (!holding.current) goToEnd();
+    handleReachedEnd();
+    if (!isHolding.current) goToEnd();
     // The pill is about to go away. Without this, keyboard users who are on it
     // would lose their place on the page.
-    if (document.activeElement?.closest("[data-follow-tail-pill]")) {
+    if (document.activeElement?.closest("[data-follow-tail-pill]"))
       scroller.focus({ preventScroll: true });
-    }
-  }, [content, following]);
+  }, [following]);
 
-  function jump() {
+  function goToPillGoal() {
     const scroller = scrollerRef.current;
     if (!scroller) return;
     clearSelectedText(scroller);
 
-    const target = goal === "important" ? importantTarget : divider.target;
-    const top = goal === "end" ? null : target();
+    const position = pill.getGoalPosition();
     // With only a few new rows, that spot is in view at the end as well. The
     // effect above does the scrolling once `following` is on.
-    if (top === null || top >= endOf(scroller)) change(true);
+    if (position === null || position >= scrollEndOf(scroller))
+      changeFollowing(true);
     // Goes there without following, so people can read on from that spot.
-    else glide.to(() => target() ?? 0);
+    else glide.to(() => pill.getGoalPosition() ?? 0);
   }
 
   return {
     setContent,
-    showPill: awayFromEnd && !following,
-    showDivider: divider.row !== null,
+    showPill: pill.isAwayFromEnd && !following,
+    showDivider: divider.firstNewRow !== null,
     dividerRef: divider.dividerRef,
-    news: { ...news, goal },
-    jump,
+    news: { ...newRows.news, pillGoal: pill.pillGoal },
+    goToPillGoal,
   };
-}
-
-function measure(scroller: HTMLElement) {
-  return { width: scroller.clientWidth, height: scroller.scrollHeight };
 }

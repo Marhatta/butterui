@@ -5,7 +5,7 @@ description: A text field that offers the next words in faint text after the car
 status: new
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import GhostFieldAsync from "./examples/async";
@@ -78,6 +78,7 @@ If Installation is done, you already have these.
         <File name="use-ghost-room.ts" />
         <File name="use-ghost-suggestion.ts" />
         <File name="use-match-field.ts" />
+        <File name="ghost-keys.ts" />
       </Folder>
     </Folder>
   </Folder>
@@ -146,6 +147,13 @@ Save this as `components/butterui/ghost-field/use-match-field.ts`. It keeps the 
 <ComponentSource path="components/ghost-field/use-match-field.ts" />
 
 </Accordion>
+<Accordion title="ghost-keys.ts">
+
+Save this as `components/butterui/ghost-field/ghost-keys.ts`. It decides what Tab, the arrows and Escape do.
+
+<ComponentSource path="components/ghost-field/ghost-keys.ts" />
+
+</Accordion>
 </Accordions>
 
 </Step>
@@ -168,6 +176,8 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 Pass the whole text you suggest, including what people already typed. The field shows only the part that's left. Pass nothing when you have no suggestion, or when the field is empty and you don't want to offer the first words.
 
 ```tsx title="city-field.tsx"
+"use client";
+
 import { useState } from "react";
 import { GhostField } from "@/components/butterui/ghost-field/ghost-field";
 
@@ -190,6 +200,8 @@ export function CityField() {
 
 The suggestion shows while the field has focus and the caret is at the end of the text. Accepting it runs your `onChange`, the same as typing.
 
+The list in this example is yours to change. Any function that gets the text and returns the whole sentence works the same way.
+
 ## Examples
 
 ### Textarea
@@ -202,6 +214,17 @@ The field makes room for a long suggestion. A textarea that grows with its text,
   <GhostFieldTextarea />
 </ComponentPreview>
 
+```tsx
+<GhostField
+  multiline
+  rows={5}
+  label="Message"
+  value={text}
+  onChange={(event) => setText(event.target.value)}
+  suggestion={answer && text + answer} // [!code highlight]
+/>
+```
+
 ### Hint
 
 A small key after the faint text tells people how to accept it. It says "Tab", or "Tap" on touch screens. Pass your own text as `hint`, or a `GhostHint` with a `className` to restyle it. `hint={false}` hides it, for example once someone has accepted a few suggestions.
@@ -209,6 +232,14 @@ A small key after the faint text tells people how to accept it. It says "Tab", o
 <ComponentPreview path="components/ghost-field/examples/hint.tsx">
   <GhostFieldHint />
 </ComponentPreview>
+
+```tsx
+<GhostField
+  label="Title"
+  suggestion={suggestion}
+  hint={<GhostHint className="rounded-full">→</GhostHint>}
+/>
+```
 
 ### Suggestions from a server
 
@@ -218,6 +249,34 @@ Ask for a suggestion once typing pauses, and skip answers for older text. You do
   <GhostFieldAsync />
 </ComponentPreview>
 
+```tsx
+const [text, setText] = useState("");
+const [suggestion, setSuggestion] = useState<string>();
+
+useEffect(() => {
+  let isCurrent = true;
+
+  const timer = setTimeout(async () => {
+    const answer = await fetchSuggestion(text); // Your own request.
+    if (isCurrent) setSuggestion(answer);
+  }, 200);
+
+  return () => {
+    isCurrent = false;
+    clearTimeout(timer);
+  };
+}, [text]);
+
+<GhostField
+  label="Status update"
+  value={text}
+  onChange={(event) => setText(event.target.value)}
+  suggestion={text ? suggestion : undefined}
+/>
+```
+
+`fetchSuggestion` returns the whole text, not only the next words.
+
 ### Form
 
 The field also works without `value`. It keeps its own text, and the form reads it by `name`.
@@ -225,6 +284,15 @@ The field also works without `value`. It keeps its own text, and the form reads 
 <ComponentPreview path="components/ghost-field/examples/form.tsx">
   <GhostFieldForm />
 </ComponentPreview>
+
+```tsx
+<GhostField
+  label="City"
+  name="city"
+  onChange={(event) => setSuggestion(findCity(event.target.value))}
+  suggestion={suggestion}
+/>
+```
 
 ### React Hook Form
 
@@ -339,6 +407,15 @@ Tab never traps people. After one press the suggestion is gone, and the next pre
 - The input is 36px tall. On touch screens, people tap the faint text to accept it. In an input, the tap area is as tall as the field. In a textarea, it's 33px tall for each line.
 - The faint text uses the muted text color, which passes WCAG AA contrast on the field.
 - In high contrast mode, the suggestion uses the system's gray text color, so it doesn't look like typed text.
+
+## Security
+
+The field makes no requests and stores nothing. A suggestion is always plain text, and nothing is typed until people accept it. It works with a strict Content Security Policy.
+
+- **Tell people when their text is sent.** If your suggestions come from a server or an AI, that server gets what people type.
+- **Never suggest other people's private text.** Check on your server what this person may see.
+- **Hide it from recording tools.** While a suggestion shows, the page holds a hidden copy of the field's text, to line the words up. If you use a tool that records the screen, mask the area around the field, not only the field.
+- **Passwords are left alone.** A field with `type="password"` offers nothing.
 
 ## Motion
 

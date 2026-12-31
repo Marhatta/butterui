@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type ReactNode,
   useId,
+  useImperativeHandle,
   useRef,
 } from "react";
 import { useControllableState } from "@/components/butterui/hooks/use-controllable-state";
@@ -106,6 +107,13 @@ export const NotificationInbox = forwardRef<
   ref,
 ) {
   const bell = useRef<HTMLButtonElement | null>(null);
+  // The bell is needed here and by the app, so the app's `ref` gets the same
+  // element.
+  useImperativeHandle<HTMLButtonElement | null, HTMLButtonElement | null>(
+    ref,
+    () => bell.current,
+    [],
+  );
   const titleId = useId();
   const [isOpen, setOpen] = useControllableState(
     open,
@@ -113,7 +121,7 @@ export const NotificationInbox = forwardRef<
     onOpenChange,
   );
 
-  const unread =
+  const currentUnreadCount =
     unreadCount ?? notifications.filter(({ read }) => !read).length;
   // The panel can ask twice, such as Escape and then the browser itself.
   const close = () => {
@@ -124,14 +132,10 @@ export const NotificationInbox = forwardRef<
     <>
       <NotificationBell
         {...props}
-        ref={(element) => {
-          bell.current = element;
-          if (typeof ref === "function") ref(element);
-          else if (ref) ref.current = element;
-        }}
-        unread={unread}
+        ref={bell}
+        unreadCount={currentUnreadCount}
         badge={badge}
-        quiet={isOpen || status === "pending"}
+        isStill={isOpen || status === "pending"}
         aria-expanded={isOpen}
         onClick={(event) => {
           onClick?.(event);
@@ -140,8 +144,8 @@ export const NotificationInbox = forwardRef<
       />
       {/* Tells screen readers when the count changes. Silent while the panel is open. */}
       <span role="status" className="sr-only">
-        {unread > 0 &&
-          `${unread} unread ${unread === 1 ? "notification" : "notifications"}`}
+        {currentUnreadCount > 0 &&
+          `${currentUnreadCount} unread ${currentUnreadCount === 1 ? "notification" : "notifications"}`}
       </span>
       <AnimatePresence>
         {isOpen && (
@@ -151,13 +155,13 @@ export const NotificationInbox = forwardRef<
             labelledBy={titleId}
             onClose={close}
           >
-            {(panel) => (
+            {(panelProps) => (
               <NotificationContent
-                {...panel}
+                {...panelProps}
                 titleId={titleId}
                 notifications={notifications}
                 status={status}
-                unread={unread}
+                unreadCount={currentUnreadCount}
                 onReadChange={onReadChange}
                 onRemovedChange={onRemovedChange}
                 onNotificationClick={onNotificationClick}

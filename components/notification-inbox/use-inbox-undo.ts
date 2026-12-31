@@ -1,7 +1,7 @@
 import { type PointerEvent, useEffect, useRef, useState } from "react";
 
 // In milliseconds.
-const STAYS_FOR = 6000;
+const VISIBLE_TIME = 6000;
 
 export type InboxUndo = {
   /** What people did, to these rows. */
@@ -13,16 +13,16 @@ export type InboxUndo = {
 /** Remembers the last change, so people can take it back, and forgets it after a few seconds. */
 export function useInboxUndo() {
   const [undo, setUndo] = useState<InboxUndo | null>(null);
-  const [held, setHeld] = useState(false);
-  const usesKeyboard = useRef(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const isUsingKeyboard = useRef(false);
 
   // Not `:focus-visible`: on an iPhone it can also match after a tap.
   useEffect(() => {
     const onKey = () => {
-      usesKeyboard.current = true;
+      isUsingKeyboard.current = true;
     };
     const onPointer = () => {
-      usesKeyboard.current = false;
+      isUsingKeyboard.current = false;
     };
     window.addEventListener("keydown", onKey, true);
     window.addEventListener("pointerdown", onPointer, true);
@@ -33,15 +33,15 @@ export function useInboxUndo() {
   }, []);
 
   useEffect(() => {
-    if (!undo || held) return;
+    if (!undo || isHovered) return;
 
     // An interval, so it checks again if someone was using the keyboard.
     const timer = setInterval(() => {
       // It takes longer to reach the button with Tab, so it waits for them.
-      if (!usesKeyboard.current) setUndo(null);
-    }, STAYS_FOR);
+      if (!isUsingKeyboard.current) setUndo(null);
+    }, VISIBLE_TIME);
     return () => clearInterval(timer);
-  }, [undo, held]);
+  }, [undo, isHovered]);
 
   return {
     undo,
@@ -50,14 +50,14 @@ export function useInboxUndo() {
     ) {
       setUndo(next);
       // The bar may go away under the mouse, and then nothing says it left.
-      setHeld(false);
+      setIsHovered(false);
     },
     /** Keeps the bar while the mouse is on it. */
-    hold: {
+    hoverProps: {
       // Only a mouse can rest on it. A finger just taps.
       onPointerEnter: (event: PointerEvent) =>
-        setHeld(event.pointerType === "mouse"),
-      onPointerLeave: () => setHeld(false),
+        setIsHovered(event.pointerType === "mouse"),
+      onPointerLeave: () => setIsHovered(false),
     },
   };
 }

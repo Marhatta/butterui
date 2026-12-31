@@ -12,8 +12,8 @@ import {
 } from "@/components/butterui/butter-motion";
 
 // Close after a pull this far, or a flick this fast (pixels a second).
-const FAR = 120;
-const FAST = 500;
+const CLOSE_DISTANCE = 120;
+const CLOSE_SPEED = 500;
 
 /** Lets people pull the sheet down to close it. */
 export function useSheetDrag(enabled: boolean, onClose: () => void) {
@@ -46,7 +46,7 @@ export function useSheetDrag(enabled: boolean, onClose: () => void) {
       },
       onDragEnd: (_event: unknown, { offset, velocity }: PanInfo) => {
         isDragging.current = false;
-        if (offset.y > FAR || velocity.y > FAST) onClose();
+        if (offset.y > CLOSE_DISTANCE || velocity.y > CLOSE_SPEED) onClose();
         else goBack(velocity.y);
       },
       // A tap also stops a sheet that's still opening, so send it on its way.

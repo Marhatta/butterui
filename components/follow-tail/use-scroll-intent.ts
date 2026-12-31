@@ -19,12 +19,12 @@ export function useScrollIntent(
   scrollerRef: RefObject<HTMLElement | null>,
   handlers: Handlers,
 ) {
-  const holding = useRef(false);
+  const isHolding = useRef(false);
 
   // Always calls the newest handlers without adding every listener again.
-  const latest = useRef(handlers);
+  const latestHandlers = useRef(handlers);
   useLayoutEffect(() => {
-    latest.current = handlers;
+    latestHandlers.current = handlers;
   });
 
   useEffect(() => {
@@ -33,86 +33,76 @@ export function useScrollIntent(
     const listeners = new AbortController();
     const options = { passive: true, signal: listeners.signal };
 
-    function hold() {
-      holding.current = true;
-      latest.current.onHold();
+    function startHold() {
+      isHolding.current = true;
+      latestHandlers.current.onHold();
     }
 
-    function release() {
-      if (!holding.current) return;
-      holding.current = false;
-      latest.current.onRelease();
+    function endHold() {
+      if (!isHolding.current) return;
+      isHolding.current = false;
+      latestHandlers.current.onRelease();
     }
 
-    scroller.addEventListener(
-      "scroll",
-      () => latest.current.onScroll(),
-      options,
-    );
+    const onScroll = () => latestHandlers.current.onScroll();
+    scroller.addEventListener("scroll", onScroll, options);
 
     // The wheel and keys are watched too, because the first scroll event comes
     // a moment after them. A glide in that moment would cancel the scroll.
-    scroller.addEventListener(
-      "wheel",
-      (event) => {
-        // With Ctrl, the wheel zooms the page.
-        if (event.deltaY >= 0 || event.ctrlKey) return;
-        latest.current.onScrollUp();
-      },
-      options,
-    );
-    scroller.addEventListener(
-      "keydown",
-      (event) => {
-        if (event.target !== scroller || event.defaultPrevented) return;
-        const up =
-          ["ArrowUp", "PageUp", "Home"].includes(event.key) ||
-          (event.key === " " && event.shiftKey);
-        if (up) latest.current.onScrollUp();
-      },
-      options,
-    );
+    const onWheel = (event: WheelEvent) => {
+      // With Ctrl, the wheel zooms the page.
+      const isUp = event.deltaY < 0 && !event.ctrlKey;
+      if (isUp) latestHandlers.current.onScrollUp();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.target !== scroller || event.defaultPrevented) return;
+      if (isScrollUpKey(event)) latestHandlers.current.onScrollUp();
+    };
+    scroller.addEventListener("wheel", onWheel, options);
+    scroller.addEventListener("keydown", onKeyDown, options);
 
-    scroller.addEventListener(
-      "mousedown",
-      (event) => {
-        // Chrome doesn't say when people let go of a scrollbar, so holding one
-        // doesn't count. The scroll event covers it.
-        const box = scroller.getBoundingClientRect();
-        const x = event.clientX - box.left - scroller.clientLeft;
-        const onScrollbar = x < 0 || x >= scroller.clientWidth;
-        if (event.button === 0 && !onScrollbar) hold();
-      },
-      options,
-    );
-    window.addEventListener("mouseup", release, options);
+    const onMouseDown = (event: MouseEvent) => {
+      // Chrome doesn't say when people let go of a scrollbar, so holding one
+      // doesn't count. The scroll event covers it.
+      if (event.button === 0 && !isOnScrollbar(event, scroller)) startHold();
+    };
+    const onMouseMove = (event: MouseEvent) => {
+      // A release outside the window can go missing. The next move shows it.
+      if (event.buttons === 0) endHold();
+    };
+    scroller.addEventListener("mousedown", onMouseDown, options);
+    window.addEventListener("mousemove", onMouseMove, options);
+    window.addEventListener("mouseup", endHold, options);
     // Dragging a link or an image ends without `mouseup`.
-    window.addEventListener("dragend", release, options);
-    // A release outside the window can go missing. The next move shows it.
-    window.addEventListener(
-      "mousemove",
-      (event) => event.buttons === 0 && release(),
-      options,
-    );
+    window.addEventListener("dragend", endHold, options);
 
-    scroller.addEventListener(
-      "touchstart",
-      (event) => {
-        hold();
-        // Listens on the touched element itself. If its row is removed during
-        // the touch, the end of the touch is only sent there.
-        const once = { ...options, once: true };
-        event.target?.addEventListener("touchend", release, once);
-        event.target?.addEventListener("touchcancel", release, once);
-      },
-      options,
-    );
+    const onTouchStart = (event: TouchEvent) => {
+      startHold();
+      // Listens on the touched element itself. If its row is removed during the
+      // touch, the end of the touch is only sent there.
+      const onceOptions = { ...options, once: true };
+      event.target?.addEventListener("touchend", endHold, onceOptions);
+      event.target?.addEventListener("touchcancel", endHold, onceOptions);
+    };
+    scroller.addEventListener("touchstart", onTouchStart, options);
 
     return () => {
       listeners.abort();
-      holding.current = false;
+      isHolding.current = false;
     };
   }, [scrollerRef]);
 
-  return holding;
+  return isHolding;
+}
+
+function isScrollUpKey({ key, shiftKey }: KeyboardEvent) {
+  return (
+    ["ArrowUp", "PageUp", "Home"].includes(key) || (key === " " && shiftKey)
+  );
+}
+
+function isOnScrollbar(event: MouseEvent, scroller: HTMLElement) {
+  const { left } = scroller.getBoundingClientRect();
+  const x = event.clientX - left - scroller.clientLeft;
+  return x < 0 || x >= scroller.clientWidth;
 }

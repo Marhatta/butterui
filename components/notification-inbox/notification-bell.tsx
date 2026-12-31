@@ -17,10 +17,10 @@ import { focusStyles, pressStyles } from "./notification-styles";
 import { useBellSwing } from "./use-bell-swing";
 
 export type NotificationBellProps = ComponentPropsWithoutRef<"button"> & {
-  unread: number;
+  unreadCount: number;
   badge?: ReactNode;
   /** Holds the bell still. */
-  quiet: boolean;
+  isStill: boolean;
 };
 
 /** The button that opens the inbox, with the unread count on its corner. */
@@ -28,18 +28,18 @@ export const NotificationBell = forwardRef<
   HTMLButtonElement,
   NotificationBellProps
 >(function NotificationBell(
-  { unread, badge, quiet, className, ...props },
+  { unreadCount, badge, isStill, className, ...props },
   ref,
 ) {
   const reducedMotion = useReducedMotion();
-  const rotate = useBellSwing(unread, quiet);
-  const count = unread > 99 ? "99+" : unread;
+  const rotate = useBellSwing(unreadCount, isStill);
+  const countText = unreadCount > 99 ? "99+" : unreadCount;
 
   return (
     <button
       type="button"
       aria-label={
-        unread > 0 ? `Notifications, ${count} unread` : "Notifications"
+        unreadCount > 0 ? `Notifications, ${countText} unread` : "Notifications"
       }
       aria-haspopup="dialog"
       {...props}
@@ -61,14 +61,14 @@ export const NotificationBell = forwardRef<
         className="pointer-events-none absolute inset-x-0 top-1 flex ps-6"
       >
         <AnimatePresence initial={false}>
-          {unread > 0 && (
+          {unreadCount > 0 && (
             <motion.span
               initial={{ opacity: 0, scale: 0.5 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.5 }}
               transition={reducedMotion ? reducedMotionFallback : butterSpring}
             >
-              {badge ?? <NotificationBadge>{count}</NotificationBadge>}
+              {badge ?? <NotificationBadge>{countText}</NotificationBadge>}
             </motion.span>
           )}
         </AnimatePresence>

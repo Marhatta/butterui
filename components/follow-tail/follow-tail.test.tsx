@@ -187,3 +187,20 @@ test("passes native props through", () => {
 test("renders on a server", async () => {
   await expectServerMatch(<Log count={3} />, () => {});
 });
+
+test("your refs are only called when the elements come and go", () => {
+  const ref = vi.fn();
+  const contentRef = vi.fn();
+  const view = (className: string) => (
+    <FollowTail aria-label="Log" ref={ref} className={className}>
+      <FollowTailContent ref={contentRef}>Hello</FollowTailContent>
+    </FollowTail>
+  );
+  const { rerender, unmount } = render(view("a"));
+  rerender(view("b"));
+  expect(ref.mock.calls).toEqual([[log()]]);
+  expect(contentRef.mock.calls).toEqual([[screen.getByRole("log")]]);
+
+  unmount();
+  expect(ref).toHaveBeenLastCalledWith(null);
+});

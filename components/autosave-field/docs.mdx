@@ -4,7 +4,7 @@ title: Autosave field
 description: A text field that saves as people type, and shows when it's saving, saved or failed.
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import AutosaveFieldProfile from "./examples/profile-settings";
@@ -107,7 +107,7 @@ These files are shared between ButterUI components, such as the async button and
 
 Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinner from flashing on a fast task, and keeps one that does show on screen for at least 400ms.
 
-<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+<ComponentSource path="components/shared/hooks/use-steady-status/use-steady-status.ts" />
 
 </Accordion>
 </Accordions>
@@ -129,16 +129,18 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Keep the status in state. `onSave` gets the text. Set the status to `pending` when the save starts, then to `success` or `error` when it ends.
+Keep the status in state. `onSave` gets the text. Set the status to `pending` when the save starts, then to `success` or `error` when it ends. Swap `saveTitle` for your own request.
 
 ```tsx title="title-field.tsx"
+"use client";
+
 import { useState } from "react";
 import {
   AutosaveField,
   type AutosaveStatus,
 } from "@/components/butterui/autosave-field/autosave-field";
 
-export function TitleField() {
+export function TitleField({ title }: { title: string }) {
   const [status, setStatus] = useState<AutosaveStatus>("idle");
 
   async function save(value: string) {
@@ -151,9 +153,18 @@ export function TitleField() {
     }
   }
 
-  return <AutosaveField label="Title" status={status} onSave={save} />; // [!code highlight]
+  return (
+    <AutosaveField
+      label="Title"
+      defaultValue={title}
+      status={status} // [!code highlight]
+      onSave={save} // [!code highlight]
+    />
+  );
 }
 ```
+
+`defaultValue` is the text you saved before. The field keeps what people type after that, so you don't need state for it.
 
 `onSave` runs when typing pauses for 800ms, and right away when people leave the field. If the field goes away with a save still waiting, for example when people close a dialog, it saves then too. So no text is lost.
 
@@ -201,6 +212,16 @@ Add `multiline` for longer text. The class `field-sizing-content` lets it grow a
   <AutosaveFieldTextarea />
 </ComponentPreview>
 
+```tsx
+<AutosaveField
+  multiline
+  label="Notes"
+  className="field-sizing-content"
+  status={status}
+  onSave={save}
+/>
+```
+
 ### Debounce
 
 `debounceMs` sets how long typing must pause before a save. The default, 800ms, skips saving on every key but still feels quick. Use less for short values, more for long text or a costly save.
@@ -209,6 +230,10 @@ Add `multiline` for longer text. The class `field-sizing-content` lets it grow a
   <AutosaveFieldDebounce />
 </ComponentPreview>
 
+```tsx
+<AutosaveField label="Bio" debounceMs={2000} status={status} onSave={save} />
+```
+
 ### Form
 
 Each field saves on its own, so people can fill in a form in any order. It's still a normal form, with `name` and `autoComplete` working as usual.
@@ -216,6 +241,8 @@ Each field saves on its own, so people can fill in a form in any order. It's sti
 <ComponentPreview path="components/autosave-field/examples/form.tsx">
   <AutosaveFieldForm />
 </ComponentPreview>
+
+Give each field its own status, so each one shows its own save. The easiest way is a small component for one field, like `TitleField` above.
 
 ### React Hook Form
 
@@ -349,6 +376,15 @@ The field is a native `<input>` or `<textarea>` with a real `<label>`, so it wor
 - The input is 36px tall. Retry has an invisible area that makes its tap area 44px tall.
 - The status line keeps its height, so nothing on the page jumps.
 - Status words use the muted text color. Gold is only used for icons, because bright gold is too light for small text.
+
+## Security
+
+The field makes no requests and stores nothing. It works with a strict Content Security Policy.
+
+- **Check the text on your server.** `onSave` gets what people typed, often before they are done. The field's own rules, such as `maxLength`, only work in the browser.
+- **Give each record its own field.** When the same place can show another record, add `key={record.id}`. Without it, text still waiting to be saved could end up in the new record.
+- **Don't use it for passwords.** It would send half of one each time people stop typing.
+- **If `onSave` throws** while the field goes away, your app stays on the page. The error goes to the console and your error tracking.
 
 ## Motion
 

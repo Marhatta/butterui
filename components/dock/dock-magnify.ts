@@ -51,15 +51,15 @@ export const AT_REST: DockPositions = {
  * starts. The icons are measured at their normal size, so if the app scales the
  * dock down, such as in a small preview, we undo that too.
  */
-export function pointerIn(
+export function pointerPositionIn(
   dock: HTMLElement,
   pointer: { clientX: number; clientY: number },
 ) {
-  const box = dock.getBoundingClientRect();
-  const scale = box.width / dock.offsetWidth || 1;
+  const dockBox = dock.getBoundingClientRect();
+  const scale = dockBox.width / dock.offsetWidth || 1;
   return {
-    x: (pointer.clientX - box.left) / scale,
-    y: (pointer.clientY - box.top) / scale,
+    x: (pointer.clientX - dockBox.left) / scale,
+    y: (pointer.clientY - dockBox.top) / scale,
   };
 }
 

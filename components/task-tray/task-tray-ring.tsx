@@ -7,7 +7,7 @@ import {
   reducedMotionFallback,
 } from "@/components/butterui/butter-motion";
 import { cn } from "@/lib/utils";
-import type { TaskStatus } from "./task-tray";
+import type { TaskStatus } from "./task-tray-types";
 
 /**
  * A small progress ring. Give it a `value` from 0 to 100, or leave `value` out
@@ -26,9 +26,9 @@ export function TaskTrayRing({
   size?: number;
 }) {
   const reducedMotion = useReducedMotion();
-  const unknown = value === undefined && status === "pending";
-  const amount = Math.min(100, Math.max(0, value ?? 0)) / 100;
-  const spring = reducedMotion ? reducedMotionFallback : butterSnappy;
+  const isLengthUnknown = value === undefined && status === "pending";
+  const filledPart = Math.min(100, Math.max(0, value ?? 0)) / 100;
+  const lineTransition = reducedMotion ? reducedMotionFallback : butterSnappy;
 
   return (
     <div
@@ -48,7 +48,7 @@ export function TaskTrayRing({
         aria-hidden
         className={cn(
           "col-start-1 row-start-1 size-full -rotate-90",
-          unknown && "animate-spin motion-reduce:animate-pulse",
+          isLengthUnknown && "animate-spin motion-reduce:animate-pulse",
         )}
       >
         {/* The track. Waiting tasks get a dashed one. */}
@@ -72,12 +72,12 @@ export function TaskTrayRing({
           strokeLinecap="round"
           initial={false}
           animate={{
-            pathLength: unknown ? 0.25 : amount,
+            pathLength: isLengthUnknown ? 0.25 : filledPart,
             // A round end would show a dot at 0, so the line hides instead.
-            opacity: unknown || amount > 0 ? 1 : 0,
+            opacity: isLengthUnknown || filledPart > 0 ? 1 : 0,
           }}
-          transition={spring}
-          className={LINE[status]}
+          transition={lineTransition}
+          className={LINE_COLORS[status]}
         />
       </svg>
 
@@ -110,7 +110,7 @@ export function TaskTrayRing({
 }
 
 /** The color of the line for each status. */
-const LINE: Record<TaskStatus, string> = {
+const LINE_COLORS: Record<TaskStatus, string> = {
   queued: "stroke-butterui-muted",
   pending: "stroke-butterui-accent-fill",
   paused: "stroke-butterui-muted",

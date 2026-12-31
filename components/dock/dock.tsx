@@ -1,19 +1,18 @@
 "use client";
 
-import { useMotionValue, useReducedMotion } from "motion/react";
 import {
   type ComponentPropsWithoutRef,
-  type FocusEvent,
   forwardRef,
   type PointerEvent,
+  useImperativeHandle,
   useRef,
 } from "react";
 import { cn } from "@/lib/utils";
 import { DockBackground } from "./dock-background";
 import { DockContext } from "./dock-context";
-import { AT_REST, dockPositions, pointerIn } from "./dock-magnify";
-import { setRef } from "./dock-ref";
+import { pointerPositionIn } from "./dock-magnify";
 import { type DockSide, isVertical, SIDES } from "./dock-sides";
+import { useDockGrowth } from "./use-dock-growth";
 import { useDockQuiet } from "./use-dock-quiet";
 import { useDockTouch } from "./use-dock-touch";
 import { useRovingFocus } from "./use-roving-focus";
@@ -65,112 +64,59 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
   },
   ref,
 ) {
-  const reducedMotion = useReducedMotion();
   const vertical = isVertical(side);
   const dock = useRef<HTMLDivElement | null>(null);
-  const positions = useMotionValue(AT_REST);
-  const keys = useRovingFocus(dock, "[data-dock-control]", vertical);
+  // The app's `ref` gets the same element.
+  useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
+    ref,
+    () => dock.current,
+    [],
+  );
+  const growth = useDockGrowth(dock, { magnify, reach, vertical });
+  const touch = useDockTouch(dock, vertical, growth);
+  const rovingFocus = useRovingFocus(dock, "[data-dock-control]", vertical);
   // Escape hides the name labels until the pointer comes back or focus moves.
-  const { quiet, wake } = useDockQuiet();
+  const { areLabelsHidden, showLabels } = useDockQuiet();
 
-  /** Grows the items near `at`, in pixels from the dock's start edge. */
-  function growAt(at: number) {
-    if (!dock.current || reducedMotion) return;
-    positions.set(dockPositions(dock.current, at, magnify, reach, vertical));
-  }
-
-  /** Grows the item with keyboard focus. Returns false if there is none. */
-  function growAtFocus() {
-    // Only keyboard focus. A mouse click also focuses an item, but then the
-    // pointer is already doing the growing.
-    const focused = dock.current?.querySelector<HTMLElement>(
-      "[data-dock-control]:focus-visible",
-    );
-    const part = focused?.closest<HTMLElement>("[data-dock-part]");
-    if (!part) return false;
-    if (vertical) growAt(part.offsetTop + part.offsetHeight / 2);
-    else growAt(part.offsetLeft + part.offsetWidth / 2);
-    return true;
-  }
-
-  /** Back to normal size, unless an item has keyboard focus. */
-  function rest() {
-    if (!growAtFocus()) positions.set(AT_REST);
-  }
-
-  const touch = useDockTouch(dock, vertical, { growAt, rest });
-
-  function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
-    onPointerMove?.(event);
-    touch.onPointerMove(event);
+  function followMouse(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
-    const { x, y } = pointerIn(event.currentTarget, event);
-    growAt(vertical ? y : x);
-  }
-
-  function handleFocus(event: FocusEvent<HTMLDivElement>) {
-    onFocus?.(event);
-    keys.onFocus(event);
-    wake();
-    growAtFocus();
-  }
-
-  function handleBlur(event: FocusEvent<HTMLDivElement>) {
-    onBlur?.(event);
-    // Only when focus leaves the dock, not when it moves between items.
-    if (!event.currentTarget.contains(event.relatedTarget)) {
-      positions.set(AT_REST);
-    }
+    const { x, y } = pointerPositionIn(event.currentTarget, event);
+    growth.growAt(vertical ? y : x);
   }
 
   return (
-    <DockContext.Provider value={{ positions, side }}>
+    <DockContext.Provider value={{ positions: growth.positions, side }}>
       <div
         role="toolbar"
         {...props}
-        ref={(element) => {
-          dock.current = element;
-          setRef(ref, element);
-        }}
+        ref={dock}
         aria-orientation={vertical ? "vertical" : "horizontal"}
         data-side={side}
-        data-quiet={quiet || undefined}
-        onPointerEnter={(event) => {
-          onPointerEnter?.(event);
-          wake();
-        }}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={(event) => {
-          onPointerLeave?.(event);
-          rest();
-        }}
-        onPointerDown={(event) => {
-          onPointerDown?.(event);
-          touch.onPointerDown(event);
-        }}
+        data-quiet={areLabelsHidden || undefined}
+        // Your own handlers always run first.
+        onPointerEnter={inOrder(onPointerEnter, showLabels)}
+        onPointerMove={inOrder(onPointerMove, touch.onPointerMove, followMouse)}
+        onPointerLeave={inOrder(onPointerLeave, growth.resetSizes)}
+        onPointerDown={inOrder(onPointerDown, touch.onPointerDown)}
         // The browser took the finger, such as for a zoom, so it isn't choosing an item.
-        onPointerCancel={(event) => {
-          onPointerCancel?.(event);
-          touch.letGo();
-        }}
-        onTouchEnd={(event) => {
-          onTouchEnd?.(event);
-          touch.onTouchEnd(event);
-        }}
-        onContextMenu={(event) => {
-          onContextMenu?.(event);
-          touch.keepHold(event);
-        }}
-        onDragStart={(event) => {
-          onDragStart?.(event);
-          touch.keepHold(event);
-        }}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        onKeyDown={(event) => {
-          onKeyDown?.(event);
-          keys.onKeyDown(event);
-        }}
+        onPointerCancel={inOrder(onPointerCancel, touch.endTouch)}
+        onTouchEnd={inOrder(onTouchEnd, touch.onTouchEnd)}
+        onContextMenu={inOrder(onContextMenu, touch.preventMenuAndDrag)}
+        onDragStart={inOrder(onDragStart, touch.preventMenuAndDrag)}
+        onFocus={inOrder(
+          onFocus,
+          rovingFocus.onFocus,
+          showLabels,
+          growth.growAtFocus,
+        )}
+        onBlur={inOrder(onBlur, (event) => {
+          // Only when focus leaves the dock, not when it moves between items.
+          const isStillInside = event.currentTarget.contains(
+            event.relatedTarget,
+          );
+          if (!isStillInside) growth.resetAll();
+        })}
+        onKeyDown={inOrder(onKeyDown, rovingFocus.onKeyDown)}
         className={cn(
           // Keep `relative`: the maths measures items from the dock's edge.
           "group/dock relative inline-flex gap-2 p-2",
@@ -190,3 +136,12 @@ export const Dock = forwardRef<HTMLDivElement, DockProps>(function Dock(
     </DockContext.Provider>
   );
 });
+
+/** Makes one event handler that runs all of these, one after the other. */
+function inOrder<Event>(
+  ...handlers: (((event: Event) => unknown) | undefined)[]
+) {
+  return (event: Event) => {
+    for (const handler of handlers) handler?.(event);
+  };
+}

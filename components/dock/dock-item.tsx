@@ -52,33 +52,33 @@ export const DockItem = forwardRef<
   { label, icon, active, badge, className, style, ...props },
   ref,
 ) {
-  const part = useRef<HTMLDivElement | null>(null);
+  const wrapper = useRef<HTMLDivElement | null>(null);
   const { positions, side } = useContext(DockContext);
-  const { scale, shift } = useDockPart(part, positions);
+  const { scale, shift } = useDockPart(wrapper, positions);
   const vertical = isVertical(side);
   const hasBadge = badge != null && badge !== false;
-  const { away } = SIDES[side];
+  const { growDirection } = SIDES[side];
 
   // Moves the name out as the icon grows, so they never overlap. The icon grows
   // away from the screen edge, so its far side moves by its full growth:
-  // (scale - 1) x its height. `away` is the direction, +1 or -1.
-  const lift = useTransform(scale, (s) => {
-    const depth = vertical
-      ? part.current?.offsetWidth
-      : part.current?.offsetHeight;
-    return away * (s - 1) * (depth ?? 0);
+  // (scale - 1) x its height. `growDirection` is +1 or -1.
+  const labelShift = useTransform(scale, (currentScale) => {
+    const thickness = vertical
+      ? wrapper.current?.offsetWidth
+      : wrapper.current?.offsetHeight;
+    return growDirection * (currentScale - 1) * (thickness ?? 0);
   });
-  const along = vertical ? { y: shift } : { x: shift };
-  const across = vertical ? { x: lift } : { y: lift };
+  const alongDock = vertical ? { y: shift } : { x: shift };
+  const acrossDock = vertical ? { x: labelShift } : { y: labelShift };
 
-  const control = {
+  const controlProps = {
     "data-dock-control": "",
     // A link to the page you're on is the current page. For a button, the
     // app says what `active` means, such as with `aria-pressed`.
     "aria-current":
       props["aria-current"] ??
       (active && props.href !== undefined ? "page" : undefined),
-    style: { ...style, ...along, scale },
+    style: { ...style, ...alongDock, scale },
     className: cn(itemStyles, SIDES[side].item, className),
     children: (
       <>
@@ -101,10 +101,10 @@ export const DockItem = forwardRef<
     // This wrapper never moves or grows, so the maths can measure the item at
     // its normal size. The name and bar sit here too, so they slide with the
     // icon but don't grow with it.
-    <div ref={part} data-dock-part="item" className="group/item relative">
+    <div ref={wrapper} data-dock-part="item" className="group/item relative">
       <motion.span
         aria-hidden
-        style={{ ...along, ...across }}
+        style={{ ...alongDock, ...acrossDock }}
         className={cn(labelStyles, SIDES[side].label)}
       >
         {label}
@@ -114,7 +114,7 @@ export const DockItem = forwardRef<
         <motion.button
           type="button"
           {...props}
-          {...control}
+          {...controlProps}
           // One ref, two possible elements. TypeScript can't tie the ref's
           // type to the `href` check, so it's narrowed here by hand.
           ref={ref as ForwardedRef<HTMLButtonElement>}
@@ -122,7 +122,7 @@ export const DockItem = forwardRef<
       ) : (
         <motion.a
           {...props}
-          {...control}
+          {...controlProps}
           ref={ref as ForwardedRef<HTMLAnchorElement>}
         />
       )}
@@ -130,7 +130,7 @@ export const DockItem = forwardRef<
       {active && (
         <motion.span
           aria-hidden
-          style={along}
+          style={alongDock}
           className={cn(barStyles, SIDES[side].bar)}
         />
       )}

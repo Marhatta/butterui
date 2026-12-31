@@ -4,8 +4,8 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type ReactNode,
-  useCallback,
   useId,
+  useImperativeHandle,
   useRef,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -61,37 +61,35 @@ export const GhostField = forwardRef<Field, GhostFieldProps>(
     },
     ref,
   ) {
-    const autoId = useId();
-    const fieldId = id ?? autoId;
+    const generatedId = useId();
+    const fieldId = id ?? generatedId;
     const fieldRef = useRef<Field | null>(null);
 
-    // Keeps the element, and passes it to your ref, whichever kind it is.
-    // `useCallback` stops React from calling your ref again on every render.
-    const setField = useCallback(
-      (element: Field | null) => {
-        fieldRef.current = element;
-        if (typeof ref === "function") ref(element);
-        else if (ref) ref.current = element;
-      },
-      [ref],
+    // The field is needed here and by the app, so the app's `ref` gets the same
+    // element. `multiline` makes it another one.
+    // biome-ignore lint/correctness/useExhaustiveDependencies: `multiline` swaps the element
+    useImperativeHandle<Field | null, Field | null>(
+      ref,
+      () => fieldRef.current,
+      [multiline],
     );
 
-    const { shown, spoken, acceptAll, handlers } = useGhostSuggestion(
-      fieldRef,
-      {
+    const { shownSuggestion, spokenSuggestion, acceptAll, handlers } =
+      useGhostSuggestion(fieldRef, {
         value: props.value === undefined ? undefined : String(props.value),
         suggestion,
-        locked: props.readOnly || props.disabled,
+        isLocked: props.readOnly || props.disabled,
         onAccept,
         onDismiss,
-      },
-    );
+      });
 
     const fieldProps = {
-      ref: setField,
+      ref: (element: Field | null) => {
+        fieldRef.current = element;
+      },
       id: fieldId,
       // In an empty field, the suggestion would sit on top of the placeholder.
-      placeholder: shown ? undefined : placeholder,
+      placeholder: shownSuggestion ? undefined : placeholder,
       className: cn(
         fieldStyles,
         multiline ? "min-h-20 resize-y py-2" : "h-9",
@@ -123,7 +121,7 @@ export const GhostField = forwardRef<Field, GhostFieldProps>(
               {...fieldProps}
             />
           )}
-          {shown && (
+          {shownSuggestion && (
             <GhostText
               fieldRef={fieldRef}
               multiline={multiline}
@@ -138,14 +136,15 @@ export const GhostField = forwardRef<Field, GhostFieldProps>(
                 )
               }
             >
-              {shown}
+              {shownSuggestion}
             </GhostText>
           )}
         </div>
 
         {/* Always on the page, so screen readers read each new suggestion. */}
         <span role="status" className="sr-only">
-          {shown && `Suggestion: ${spoken} (Tab to accept, Escape to dismiss)`}
+          {shownSuggestion &&
+            `Suggestion: ${spokenSuggestion} (Tab to accept, Escape to dismiss)`}
         </span>
       </div>
     );

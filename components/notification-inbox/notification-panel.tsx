@@ -12,13 +12,13 @@ import {
   butterSpring,
   reducedMotionFallback,
 } from "@/components/butterui/butter-motion";
+import { useSheetScrollLock } from "@/components/butterui/hooks/use-sheet-scroll-lock";
 import { cn } from "@/lib/utils";
 import { moveBetweenRows } from "./notification-focus";
 import { useKeepFocus } from "./use-keep-focus";
 import { useModalDialog } from "./use-modal-dialog";
 import { usePanelPlace } from "./use-panel-place";
 import { useSheetDrag } from "./use-sheet-drag";
-import { useSheetScrollLock } from "./use-sheet-scroll-lock";
 
 export type NotificationPanelProps = {
   bell: RefObject<HTMLElement | null>;
@@ -44,19 +44,19 @@ export function NotificationPanel({
   const reducedMotion = useReducedMotion();
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const place = usePanelPlace(bell);
-  const isSheet = place?.kind === "sheet";
+  const position = usePanelPlace(bell);
+  const isSheet = position?.kind === "sheet";
   const { sheetProps, startDrag } = useSheetDrag(isSheet, onClose);
   useSheetScrollLock(dialog, isSheet);
 
   useModalDialog(dialog, bell);
   const onFocus = useKeepFocus(panel);
 
-  const hidden = isSheet
+  const closedState = isSheet
     ? // In pixels, not "100%", or the sheet could not follow a finger.
       { opacity: 1, y: window.innerHeight }
     : { opacity: 0, scale: 0.9 };
-  const shown = isSheet ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1 };
+  const openState = isSheet ? { opacity: 1, y: 0 } : { opacity: 1, scale: 1 };
 
   return (
     <dialog
@@ -89,20 +89,20 @@ export function NotificationPanel({
           className="pointer-events-none absolute inset-0 bg-black/40"
         />
       )}
-      {place && (
+      {position && (
         <motion.div
           ref={panel}
           tabIndex={-1}
           onFocus={onFocus}
-          initial={reducedMotion ? { opacity: 0 } : hidden}
-          animate={shown}
+          initial={reducedMotion ? { opacity: 0 } : closedState}
+          animate={openState}
           exit={
             reducedMotion
               ? { opacity: 0 }
-              : { ...hidden, transition: butterSnappy }
+              : { ...closedState, transition: butterSnappy }
           }
           transition={reducedMotion ? reducedMotionFallback : butterSpring}
-          style={place.kind === "panel" ? place.style : undefined}
+          style={position.kind === "panel" ? position.style : undefined}
           {...sheetProps}
           className={cn(
             "absolute flex flex-col text-start font-sans text-butterui-foreground outline-none",

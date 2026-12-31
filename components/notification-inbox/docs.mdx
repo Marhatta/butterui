@@ -5,7 +5,7 @@ description: A bell with an unread count, and a panel where people read, filter 
 status: new
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import NotificationPreview from "./examples/preview";
@@ -92,6 +92,7 @@ If Installation is done, you already have these.
         <File name="notification-skeleton.tsx" />
         <File name="notification-dates.ts" />
         <File name="notification-focus.ts" />
+        <File name="notification-href.ts" />
         <File name="notification-styles.ts" />
         <File name="notification-types.ts" />
         <File name="use-bell-swing.ts" />
@@ -102,10 +103,14 @@ If Installation is done, you already have these.
         <File name="use-now.ts" />
         <File name="use-panel-place.ts" />
         <File name="use-sheet-drag.ts" />
-        <File name="use-sheet-scroll-lock.ts" />
+        <File name="notification-empty.tsx" />
+        <File name="use-inbox-actions.ts" />
+        <File name="use-inbox-filter.ts" />
+        <File name="use-row-swipe.ts" />
       </Folder>
       <Folder name="hooks">
         <File name="use-controllable-state.ts" />
+        <File name="use-sheet-scroll-lock.ts" />
       </Folder>
     </Folder>
   </Folder>
@@ -251,6 +256,13 @@ Save this as `components/butterui/notification-inbox/notification-focus.ts`. It 
 <ComponentSource path="components/notification-inbox/notification-focus.ts" />
 
 </Accordion>
+<Accordion title="notification-href.ts">
+
+Save this as `components/butterui/notification-inbox/notification-href.ts`. It leaves out links that would run code.
+
+<ComponentSource path="components/notification-inbox/notification-href.ts" />
+
+</Accordion>
 <Accordion title="notification-styles.ts">
 
 Save this as `components/butterui/notification-inbox/notification-styles.ts`. It holds the press and focus styles the buttons share.
@@ -321,11 +333,32 @@ Save this as `components/butterui/notification-inbox/use-sheet-drag.ts`. It lets
 <ComponentSource path="components/notification-inbox/use-sheet-drag.ts" />
 
 </Accordion>
-<Accordion title="use-sheet-scroll-lock.ts">
+<Accordion title="notification-empty.tsx">
 
-Save this as `components/butterui/notification-inbox/use-sheet-scroll-lock.ts`. It keeps the page behind the sheet still.
+Save this as `components/butterui/notification-inbox/notification-empty.tsx`. It shows "You're all caught up".
 
-<ComponentSource path="components/notification-inbox/use-sheet-scroll-lock.ts" />
+<ComponentSource path="components/notification-inbox/notification-empty.tsx" />
+
+</Accordion>
+<Accordion title="use-inbox-actions.ts">
+
+Save this as `components/butterui/notification-inbox/use-inbox-actions.ts`. It marks rows as read, removes them, and takes that back.
+
+<ComponentSource path="components/notification-inbox/use-inbox-actions.ts" />
+
+</Accordion>
+<Accordion title="use-inbox-filter.ts">
+
+Save this as `components/butterui/notification-inbox/use-inbox-filter.ts`. It remembers the filter, and leaves out the other rows.
+
+<ComponentSource path="components/notification-inbox/use-inbox-filter.ts" />
+
+</Accordion>
+<Accordion title="use-row-swipe.ts">
+
+Save this as `components/butterui/notification-inbox/use-row-swipe.ts`. It lets a finger swipe a row away.
+
+<ComponentSource path="components/notification-inbox/use-row-swipe.ts" />
 
 </Accordion>
 </Accordions>
@@ -335,14 +368,21 @@ Save this as `components/butterui/notification-inbox/use-sheet-scroll-lock.ts`. 
 
 ### Shared hooks
 
-This file is shared between ButterUI components, such as the task tray. If you already copied it for another component, skip it.
+These files are shared between ButterUI components, such as the product tour. If you already copied one for another component, skip it.
 
 <Accordions type="multiple">
 <Accordion title="use-controllable-state.ts">
 
 Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets `open` work both ways: you can control it, or let the component keep it.
 
-<ComponentSource path="components/shared/hooks/use-controllable-state.ts" />
+<ComponentSource path="components/shared/hooks/use-controllable-state/use-controllable-state.ts" />
+
+</Accordion>
+<Accordion title="use-sheet-scroll-lock.ts">
+
+Save this as `components/butterui/hooks/use-sheet-scroll-lock.ts`. It keeps the page behind the sheet still.
+
+<ComponentSource path="components/shared/hooks/use-sheet-scroll-lock/use-sheet-scroll-lock.ts" />
 
 </Accordion>
 </Accordions>
@@ -364,7 +404,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Pass the list, newest first, and save changes in `onReadChange`.
+Put the bell in your header. Pass it the list, newest first, and save changes in `onReadChange`.
 
 ```tsx title="app-header.tsx"
 "use client";
@@ -390,6 +430,8 @@ export function AppHeader({ start }: { start: InboxNotification[] }) {
   );
 }
 ```
+
+`start` is the list from your server, such as the last 20. Load it where you load the rest of the page. To add one that arrives later, see [New notifications](#new-notifications).
 
 One notification needs an `id`, a `title` and a `date`. The rest is optional.
 
@@ -447,6 +489,15 @@ Set `status` to `pending` while the list first loads, and to `error` when that f
   <NotificationStatuses />
 </ComponentPreview>
 
+```tsx
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  status={status} // "pending", "success" or "error"
+  onRetry={load} // Your own request, again.
+/>
+```
+
 ### Buttons in a row
 
 Pass `actions` to let people answer without leaving the inbox. `NotificationAction` takes every `<button>` prop, such as `disabled` while your request runs. Take the buttons away once there's an answer, and say what it was in `detail`.
@@ -455,6 +506,20 @@ Pass `actions` to let people answer without leaving the inbox. `NotificationActi
   <NotificationActions />
 </ComponentPreview>
 
+```tsx
+{
+  id: "design",
+  title: "Lena invited you to Design",
+  date: "2026-12-28T09:30:00Z",
+  actions: (
+    <>
+      <NotificationAction primary onClick={accept}>Accept</NotificationAction>
+      <NotificationAction onClick={decline}>Decline</NotificationAction>
+    </>
+  ),
+}
+```
+
 ### Load older
 
 Pass `onLoadMore` while there are more, and leave it out when there are none. `loadMoreStatus` shows that it's loading, or that it failed. Here the second try fails.
@@ -462,6 +527,28 @@ Pass `onLoadMore` while there are more, and leave it out when there are none. `l
 <ComponentPreview path="components/notification-inbox/examples/load-older.tsx">
   <NotificationLoadOlder />
 </ComponentPreview>
+
+```tsx
+const [status, setStatus] = useState<LoadMoreStatus>("idle");
+
+async function loadOlder() {
+  setStatus("pending");
+  try {
+    const older = await fetchOlder(); // Your own request.
+    setNotifications((all) => [...all, ...older]);
+    setStatus("idle");
+  } catch {
+    setStatus("error");
+  }
+}
+
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  onLoadMore={hasMore ? loadOlder : undefined}
+  loadMoreStatus={status}
+/>
+```
 
 Load about 20 at a time, so the panel also opens quickly on slower phones. Pass the total as `unreadCount`, so the bell is right. "Mark all as read" then sets `all` in the third value of `onReadChange`. Use it to mark every notification on your server, not only the loaded ones. Undo then brings back only the loaded ones, with `all` as `false`.
 
@@ -483,6 +570,14 @@ Pass `footer` for what should always be in reach, such as a page with everything
   <NotificationWithFooter />
 </ComponentPreview>
 
+```tsx
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  footer={<a href="/notifications">See all</a>}
+/>
+```
+
 ### Badge
 
 Pass a `NotificationBadge` to style the count or show your own. With nothing inside, it's a dot. It only shows while something is unread.
@@ -490,6 +585,14 @@ Pass a `NotificationBadge` to style the count or show your own. With nothing ins
 <ComponentPreview path="components/notification-inbox/examples/badge.tsx">
   <NotificationBadges />
 </ComponentPreview>
+
+```tsx
+<NotificationInbox
+  notifications={notifications}
+  onReadChange={setRead}
+  badge={<NotificationBadge className="bg-blue-600 text-white">{unread}</NotificationBadge>}
+/>
+```
 
 ### New notifications
 
@@ -507,7 +610,7 @@ The inbox is silent, because only your app knows which notifications are worth a
   <NotificationSound />
 </ComponentPreview>
 
-Put your own short sound file in `public/`, or [download this one](/sounds/ding.mp3). It's free to use, like the code.
+Put your own short sound file in `public/`, or [download this one](/examples/notification-inbox/ding.mp3). It's free to use, like the code.
 
 - Keep sound off until people turn it on, and remember their choice.
 - Use it for things that can't wait, such as a chat message or a new order.
@@ -716,6 +819,14 @@ After a row is removed, focus moves to the next one. After Undo or Retry, it mov
 - Unread rows have a bolder title as well as a gold time, so they don't depend on color.
 - In high contrast mode, the count and the filter stay visible.
 
+## Security
+
+The inbox makes no requests and stores nothing. `title` and `detail` are shown as plain text unless you pass elements. It works with a strict Content Security Policy.
+
+- **Links that run code are left out.** A row whose `href` starts with `javascript:`, `data:` or `vbscript:` is not a link, and `onNotificationClick` gets it without `href`.
+- **Other sites still work.** If people can put their own links in a notification, check on your server where they go.
+- **Check who may do what on your server.** Accept and Decline in a row are only buttons.
+
 ## Motion
 
 The panel grows out of the bell, and a sheet slides up on a phone. The bell swings once when something new arrives, but not while the panel is open.
@@ -777,10 +888,10 @@ The panel's size is at the top of your copy of `use-panel-place.ts`.
 | The bell's name                       | `aria-label`, or your copy of `notification-bell.tsx` |
 | "Notifications", "Mark all as read"   | Your copy of `notification-header.tsx`   |
 | "All", "Unread"                       | Your copy of `notification-filter.tsx`   |
-| "You're all caught up"                | Your copy of `notification-content.tsx`  |
+| "You're all caught up"                | Your copy of `notification-empty.tsx`    |
 | "Couldn't load notifications"         | Your copy of `notification-error.tsx`    |
 | "Load older"                          | Your copy of `notification-load-more.tsx` |
-| "3 marked as read", "2 notifications removed" | Your copy of `notification-content.tsx` |
+| "3 marked as read", "2 notifications removed" | Your copy of `use-inbox-actions.ts` |
 | "Today", "Earlier", "5m", "Yesterday" | Your copy of `notification-dates.ts`     |
 
 If your app has several languages, call your translation function in these files.

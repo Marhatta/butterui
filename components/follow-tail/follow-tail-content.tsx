@@ -31,6 +31,7 @@ export const FollowTailContent = forwardRef<
   useImperativeHandle<HTMLDivElement | null, HTMLDivElement | null>(
     ref,
     () => content.current,
+    [],
   );
 
   useLayoutEffect(() => {

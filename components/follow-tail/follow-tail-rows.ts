@@ -7,7 +7,7 @@ export function isCounted(row: Node): row is HTMLElement {
 }
 
 /** What an important row is, from `data-important="error"`, or "" for others. */
-export function importantWordOf(row: HTMLElement) {
+export function importantLabelOf(row: HTMLElement) {
   return row.dataset.important ?? "";
 }
 
@@ -19,18 +19,18 @@ export function newestRow(content: HTMLElement) {
 }
 
 /** The lowest row that people can see at least half of. */
-export function lastInView(
+export function lastRowInView(
   rows: { element: HTMLElement; top: number }[],
   scroller: HTMLElement,
   content: HTMLElement | null,
 ) {
   // The bottom edge of what people see. Rows count from the start of the
   // content, so what sits above the content is taken off.
-  const bottom =
+  const visibleBottom =
     scroller.scrollTop + scroller.clientHeight - (content?.offsetTop ?? 0);
   // A row is seen when its middle is above that edge.
-  const seen = rows.filter(
-    ({ element, top }) => top + element.offsetHeight / 2 <= bottom,
+  const seenRows = rows.filter(
+    ({ element, top }) => top + element.offsetHeight / 2 <= visibleBottom,
   );
-  return seen[seen.length - 1]?.element ?? null;
+  return seenRows[seenRows.length - 1]?.element ?? null;
 }

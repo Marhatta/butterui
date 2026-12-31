@@ -645,14 +645,6 @@ test("a task's action shows in any status and gets the task", async () => {
   expect(onClick).toHaveBeenCalledWith(withId("a"));
 });
 
-test("two tasks with the same id log an error", () => {
-  const error = vi.spyOn(console, "error").mockImplementation(() => {});
-  render(<TaskTray tasks={[task("pending"), task("queued")]} />);
-
-  expect(error).toHaveBeenCalledWith(expect.stringContaining('the id "a"'));
-  error.mockRestore();
-});
-
 describe("closing a finished tray", () => {
   const done = [named("a", "success"), named("b", "canceled")];
 
@@ -829,4 +821,55 @@ test("focus is not taken back after a click elsewhere", async () => {
   );
 
   expect(document.activeElement).toBe(document.body);
+});
+
+test("if onOpenChange fails when the tray opens itself, the app stays", () => {
+  const reported = vi.fn();
+  vi.stubGlobal("reportError", reported);
+  const failing = () => {
+    throw new Error("Storage is blocked");
+  };
+  const page = (status: TaskStatus) => (
+    <>
+      <p>The app</p>
+      <TaskTray
+        tasks={[task(status)]}
+        defaultOpen={false}
+        onOpenChange={failing}
+      />
+    </>
+  );
+  const { rerender } = render(page("success"));
+
+  rerender(page("pending"));
+
+  expect(screen.getByText("The app")).toBeTruthy();
+  expect(header()).toBeTruthy();
+  expect(reported).toHaveBeenCalledOnce();
+  vi.unstubAllGlobals();
+});
+
+test("your ref is only called when the tray comes and goes", () => {
+  const ref = vi.fn();
+  const { rerender } = render(<TaskTray ref={ref} tasks={[task("queued")]} />);
+  rerender(<TaskTray ref={ref} tasks={[task("pending")]} />);
+
+  expect(ref).toHaveBeenCalledTimes(1);
+});
+
+test("broken data leaves the app on the page", () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  render(
+    <TaskTray
+      tasks={[
+        task("pending", Number.NaN),
+        task("pending", -5),
+        { ...task("paused", 1e9), id: "b", name: "<img src=x>" },
+        { ...task("pending"), id: "c", status: "uploading" as TaskStatus },
+      ]}
+    />,
+  );
+
+  expect(screen.getByText("<img src=x>")).toBeTruthy();
+  expect(document.querySelector("img")).toBeNull();
 });

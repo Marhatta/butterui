@@ -1,6 +1,6 @@
 ---
 name: library-review
-description: Review ButterUI components as a principal engineer of a copy-paste library. Use when asked to review a component or a branch, or before opening a pull request. Checks usefulness, browsers and phones, API, accessibility, states, motion and copy-paste safety, and reports without editing. For general bug hunting use /code-review.
+description: Review ButterUI components as a principal engineer of a copy-paste library. Use when asked to review a component or a branch, or before opening a pull request. Checks usefulness, robustness, security, browsers and phones, API, accessibility, states, motion and copy-paste safety, and reports without editing. For general bug hunting use /code-review.
 argument-hint: "[component or path]"
 context: fork
 agent: general-purpose
@@ -31,8 +31,9 @@ Otherwise review everything on this branch:
 5. Answer "Does it work in every browser and on phones?" below. Do this every time too.
 6. Do "Did you look at it and use it?" below. Do this every time too.
 7. Answer "Would a package do this better?" below. Do this every time too.
-8. Go through the checks below.
-9. Try to disprove each finding before you keep it. Read the code again, or run something.
+8. Answer "Can it break or weaken the app it's in?" below. Do this every time too.
+9. Go through the checks below.
+10. Try to disprove each finding before you keep it. Read the code again, or run something.
 
 Do not edit, format or commit anything. Keep scratch files outside the repo.
 
@@ -113,6 +114,30 @@ We want people to install as little as possible. That doesn't mean we build ever
 
 Also say when our code, or a package we have, can go because the browser now does the job.
 
+## Can it break or weaken the app it's in?
+
+Our code runs inside someone else's product. A mistake in it must never take their app down or open a hole in it. Try these in code or in the browser. Don't only read.
+
+### Robust
+
+1. **Errors in what the app passes in.** For each function prop, selector and callback that runs while rendering, in an effect or on every frame, pass one that throws. An error there makes React take the whole app off the page. The app must stay, the component must go on or stop cleanly, and the error must still reach the app's error tracking, once. No empty `catch`. Errors in the app's own click handlers are the app's.
+2. **Bad and changing data.** Empty lists, two items with the same id, an id that doesn't exist, very long text, an element that disappears, and props that change halfway. Nothing gets stuck without a message for the developer.
+3. **Slow and failing work.** A promise that is slow, fails or never ends, or comes from another library (`instanceof Promise` misses those). An old answer that arrives late is ignored. Waiting is shown.
+4. **Cleaning up.** Open and close it 20 times, and remove it halfway. No listeners, timers, frames or elements stay behind. Styles and focus on the app's own elements go back to what they were.
+5. **Blocked browser features.** Storage, clipboard, sound and notifications can throw or be turned off. That also counts for the code in the docs.
+
+### Secure
+
+1. **Text stays text.** Pass `<img src=x onerror=alert(1)>` in every text prop. No `dangerouslySetInnerHTML`, `innerHTML`, `eval` or `new Function`.
+2. **Links.** Pass `javascript:alert(1)` in every prop that ends up in `href`, `src` or a page change. Say in the docs what the app has to check. Links in a new tab have `rel="noopener"`.
+3. **Actions for people.** Does the component press, send, open or delete something by itself? Could someone who controls a prop, a selector or a list from a server choose what? Say so in the docs, and keep it away from paying, deleting and giving access.
+4. **Data.** No network calls, no storage, no cookies and no logs with what people typed. If it loads something from another site, such as an image, the docs say so.
+5. **Strict security settings.** Build it and open it with a strict Content Security Policy (`script-src 'self'; style-src 'self'`, trusted types on). There are no violations, or the docs list what it needs.
+6. **Looks like protection, but isn't.** If it hides, locks or masks something, the docs say that the server still has to check.
+7. **Packages.** `pnpm audit --prod` is clean. The component has no secrets, and its docs examples have none either.
+
+If the app must do something to stay safe, that's a short "Security" section on the docs page. An error that takes the app off the page, or a way to run someone else's code, is a blocker.
+
 ## Checks
 
 | Area | Ask |
@@ -126,7 +151,7 @@ Also say when our code, or a package we have, can go because the browser now doe
 | Copy-paste safety | Stands alone when pasted. No imports from `src/` or other components. Every dependency and token it needs is listed. No assumption about the user's global CSS. |
 | React and SSR | React 18 and 19, `"use client"` only when needed, no `window` or `document` at module scope, no hydration mismatch. |
 | Dependencies and size | Nothing new without approval. No heavy import for a small job. No hand-made code for something the browser or an installed package already does well. |
-| Security | No `dangerouslySetInnerHTML`, no unchecked URLs or HTML from props, no secrets, no network calls. |
+| Robustness and security | Every point of "Can it break or weaken the app it's in?" was tried, and has a result. |
 | Tests | Do they fail if the behaviour breaks? Which behaviour on the docs page has no test? Is there a `.test.tsx` for behaviour and a `.browser.test.tsx` for what jsdom cannot see (axe, focus, tap area, reduced motion)? Is a shared hook's timing tested once, in the hook's own test? |
 | Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. Every hard part (maths, a browser quirk, a non-obvious trick) has a short, plain explanation another developer can follow; a missing one, or one full of jargon or derivations, is a finding. The docs page matches the code. |
 | Single responsibility | Each file does one job: one component part, one hook, one helper or one settings table. A file that needs "and" to describe it, or holds a second component, an inline hook, or an unrelated helper, is a finding. The main file only re-exports the other parts. |
@@ -164,6 +189,8 @@ Leave out: <feature, why>
 Looked at: <examples and states, in light, dark and phone size>
 Nicer: <idea, who it helps, what they would see, new prop or not>, best first
 Packages: <none needed, and why> | <package, what it replaces, size, state, what we lose>
+Robust: <each point: what you tried, and what happened>
+Secure: <each point: what you tried, and what happened>
 Can go: <our code the browser or an installed package can replace>
 
 **Should fix** · path/to/file.tsx:58
@@ -179,6 +206,7 @@ Not checked: <what needs a browser, a screen reader or a device>
 - No praise, no summary of what the code does. If there are no findings, say so.
 - **The message to the maintainer must have the end-user part, not only the bugs.** Always say: would you use it and why, must have, nice to have and nicer ideas (best first), and what to leave out. Say which ones you'd build. A review without this part isn't finished, even with no findings or with many.
 - **It must also have the package answer:** the package you'd add and why, or that none is needed.
+- **It must also have the robustness and security answer:** what you tried to break, what broke, and what an app has to do to stay safe.
 - Press every control in the main example and ask if its job is clear there. If two controls seem to do the same, that's a finding.
 - A matter of taste is a nit or nothing.
 

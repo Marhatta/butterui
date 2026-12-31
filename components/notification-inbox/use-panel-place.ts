@@ -1,14 +1,14 @@
 import { type RefObject, useEffect, useState } from "react";
 
 // In pixels: the space to the edge of the screen, and to the bell.
-const EDGE = 16;
-const GAP = 8;
-const WIDTH = 400;
-const HEIGHT = 560;
+const EDGE_GAP = 16;
+const BELL_GAP = 8;
+const PANEL_WIDTH = 400;
+const PANEL_HEIGHT = 560;
 /** Below this width the panel is a sheet at the bottom of the screen. */
 const SHEET_BELOW = 640;
 
-type PanelPlace =
+type PanelPosition =
   | { kind: "sheet" }
   | {
       kind: "panel";
@@ -28,11 +28,11 @@ type PanelPlace =
  * `null` until the bell is measured.
  */
 export function usePanelPlace(bell: RefObject<HTMLElement | null>) {
-  const [place, setPlace] = useState<PanelPlace | null>(null);
+  const [position, setPosition] = useState<PanelPosition | null>(null);
 
   useEffect(() => {
     const update = () => {
-      if (bell.current) setPlace(findPlace(bell.current));
+      if (bell.current) setPosition(findPosition(bell.current));
     };
     update();
     window.addEventListener("resize", update);
@@ -45,37 +45,43 @@ export function usePanelPlace(bell: RefObject<HTMLElement | null>) {
     };
   }, [bell]);
 
-  return place;
+  return position;
 }
 
-function findPlace(bell: HTMLElement): PanelPlace {
+function findPosition(bell: HTMLElement): PanelPosition {
   // Without the page's scrollbar.
   const { clientWidth, clientHeight } = document.documentElement;
   if (clientWidth < SHEET_BELOW) return { kind: "sheet" };
 
-  const box = bell.getBoundingClientRect();
-  const middle = box.left + box.width / 2;
+  const bellBox = bell.getBoundingClientRect();
+  const bellMiddle = bellBox.left + bellBox.width / 2;
 
   // Lines up with the bell on the side that has more room.
-  const onRight = middle > clientWidth / 2;
-  const wanted = onRight ? box.right - WIDTH : box.left;
-  const left = Math.max(EDGE, Math.min(wanted, clientWidth - WIDTH - EDGE));
+  const isOnRight = bellMiddle > clientWidth / 2;
+  const alignedLeft = isOnRight ? bellBox.right - PANEL_WIDTH : bellBox.left;
+  // Moved in from the edge if it would stick out on the right or the left.
+  const left = Math.max(
+    EDGE_GAP,
+    Math.min(alignedLeft, clientWidth - PANEL_WIDTH - EDGE_GAP),
+  );
 
   // Opens up only if it doesn't fit below, and there's more room above.
-  const below = clientHeight - box.bottom - GAP - EDGE;
-  const above = box.top - GAP - EDGE;
-  const opensDown = below >= HEIGHT || below >= above;
+  const spaceBelow = clientHeight - bellBox.bottom - BELL_GAP - EDGE_GAP;
+  const spaceAbove = bellBox.top - BELL_GAP - EDGE_GAP;
+  const opensDown = spaceBelow >= PANEL_HEIGHT || spaceBelow >= spaceAbove;
 
   return {
     kind: "panel",
     style: {
       left,
-      width: WIDTH,
-      height: Math.min(HEIGHT, opensDown ? below : above),
+      width: PANEL_WIDTH,
+      height: Math.min(PANEL_HEIGHT, opensDown ? spaceBelow : spaceAbove),
       ...(opensDown
-        ? { top: box.bottom + GAP }
-        : { bottom: clientHeight - box.top + GAP }),
-      transformOrigin: `${middle - left}px ${opensDown ? "top" : "bottom"}`,
+        ? { top: bellBox.bottom + BELL_GAP }
+        : // `bottom` counts up from the bottom of the screen.
+          { bottom: clientHeight - bellBox.top + BELL_GAP }),
+      // Counted from the panel's own left edge, not the screen's.
+      transformOrigin: `${bellMiddle - left}px ${opensDown ? "top" : "bottom"}`,
     },
   };
 }

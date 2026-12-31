@@ -41,18 +41,18 @@ export function useMatchField(
   fieldRef: RefObject<HTMLInputElement | HTMLTextAreaElement | null>,
 ) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const copyRef = useRef<HTMLSpanElement>(null);
+  const typedCopyRef = useRef<HTMLSpanElement>(null);
 
   // Runs after every render, before the browser paints, so the text never
   // shows in the wrong place first.
   useLayoutEffect(() => {
     const field = fieldRef.current;
     const layer = layerRef.current;
-    const copy = copyRef.current;
-    if (!field || !layer || !copy) return;
+    const typedCopy = typedCopyRef.current;
+    if (!field || !layer || !typedCopy) return;
 
-    function match() {
-      if (!field || !layer || !copy) return;
+    function matchField() {
+      if (!field || !layer || !typedCopy) return;
       const fieldStyle = getComputedStyle(field);
       for (const name of TEXT_STYLES) {
         layer.style.setProperty(name, fieldStyle.getPropertyValue(name));
@@ -61,35 +61,38 @@ export function useMatchField(
       // A textarea's scrollbar takes room from the text. The layer gives up the
       // same room, so lines wrap at the same word. On right-to-left pages the
       // scrollbar is on the left, so the layer also starts later.
-      let scrollbar = 0;
-      let start = 0;
+      let scrollbarWidth = 0;
+      let leftOffset = 0;
       if (field instanceof HTMLTextAreaElement) {
+        // An element's full width is its border, its scrollbar and the rest.
+        // `clientWidth` is only the rest. The layer has no scrollbar, so what's
+        // missing there is the border. In the field, it's both.
         const border = layer.offsetWidth - layer.clientWidth;
-        scrollbar = field.offsetWidth - field.clientWidth - border;
-        start = field.clientLeft - layer.clientLeft;
+        scrollbarWidth = field.offsetWidth - field.clientWidth - border;
+        leftOffset = field.clientLeft - layer.clientLeft;
       }
-      layer.style.left = `${field.offsetLeft + start}px`;
+      layer.style.left = `${field.offsetLeft + leftOffset}px`;
       layer.style.top = `${field.offsetTop}px`;
-      layer.style.width = `${field.offsetWidth - scrollbar}px`;
+      layer.style.width = `${field.offsetWidth - scrollbarWidth}px`;
       layer.style.height = `${field.offsetHeight}px`;
 
-      copy.textContent = field.value;
+      typedCopy.textContent = field.value;
       layer.scrollLeft = field.scrollLeft;
       layer.scrollTop = field.scrollTop;
     }
 
-    match();
-    field.addEventListener("scroll", match);
+    matchField();
+    field.addEventListener("scroll", matchField);
     // Test tools such as jsdom don't have ResizeObserver.
-    const resize =
-      "ResizeObserver" in window ? new ResizeObserver(match) : undefined;
-    resize?.observe(field, { box: "border-box" });
+    const resizeObserver =
+      "ResizeObserver" in window ? new ResizeObserver(matchField) : undefined;
+    resizeObserver?.observe(field, { box: "border-box" });
 
     return () => {
-      field.removeEventListener("scroll", match);
-      resize?.disconnect();
+      field.removeEventListener("scroll", matchField);
+      resizeObserver?.disconnect();
     };
   });
 
-  return { layerRef, copyRef };
+  return { layerRef, typedCopyRef };
 }

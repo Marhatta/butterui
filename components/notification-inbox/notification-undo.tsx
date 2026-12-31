@@ -15,12 +15,12 @@ import type { InboxUndo, useInboxUndo } from "./use-inbox-undo";
  */
 export function NotificationUndo({
   undo,
-  hold,
+  hoverProps,
   onUndo,
 }: {
   undo: InboxUndo | null;
   /** Keeps it while the mouse is on it. */
-  hold: ReturnType<typeof useInboxUndo>["hold"];
+  hoverProps: ReturnType<typeof useInboxUndo>["hoverProps"];
   onUndo: (event: MouseEvent<HTMLElement>) => void;
 }) {
   const reducedMotion = useReducedMotion();
@@ -35,7 +35,7 @@ export function NotificationUndo({
       <AnimatePresence>
         {undo && (
           <motion.div
-            {...hold}
+            {...hoverProps}
             initial={{ opacity: 0, y: reducedMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: reducedMotion ? 0 : 16 }}

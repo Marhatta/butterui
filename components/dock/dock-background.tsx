@@ -35,31 +35,35 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
   // How far each cap slides. The end cap goes as far as the start cap, plus
   // the extra length. The springs keep the panel moving with the icons.
   const startShift = useSpring(
-    useTransform(positions, (p) => p.backgroundStartShift),
+    useTransform(positions, ({ backgroundStartShift }) => backgroundStartShift),
     butterSnappy,
   );
   const endShift = useSpring(
-    useTransform(positions, (p) => p.backgroundStartShift + p.extraLength),
+    useTransform(
+      positions,
+      ({ backgroundStartShift, extraLength }) =>
+        backgroundStartShift + extraLength,
+    ),
     butterSnappy,
   );
   const lengthRatio = useSpring(
-    useTransform(positions, (p) => p.lengthRatio),
+    useTransform(positions, ({ lengthRatio }) => lengthRatio),
     butterSnappy,
   );
   // The strip's normal length is the dock minus both corners. It grows by the
   // whole extra length, so its ratio is bigger than the dock's.
-  const middle = useRef<HTMLDivElement | null>(null);
-  const middleRatio = useSpring(
-    useTransform(positions, (p) => {
+  const middleStrip = useRef<HTMLDivElement | null>(null);
+  const middleLengthRatio = useSpring(
+    useTransform(positions, ({ extraLength }) => {
       const length = vertical
-        ? middle.current?.offsetHeight
-        : middle.current?.offsetWidth;
-      return length ? 1 + p.extraLength / length : 1;
+        ? middleStrip.current?.offsetHeight
+        : middleStrip.current?.offsetWidth;
+      return length ? 1 + extraLength / length : 1;
     }),
     butterSnappy,
   );
   // Slides along the dock: sideways in a row, up and down in a column.
-  const move = (value: MotionValue<number>) =>
+  const slideBy = (value: MotionValue<number>) =>
     vertical ? { y: value } : { x: value };
 
   return (
@@ -69,7 +73,7 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
       <motion.div
         aria-hidden
         style={{
-          ...move(startShift),
+          ...slideBy(startShift),
           [vertical ? "scaleY" : "scaleX"]: lengthRatio,
         }}
         className={cn(
@@ -83,15 +87,15 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
       {/* The middle strip: from the end of the start corners to the start of
           the end corners, with no rounding and no border on its ends. */}
       <motion.div
-        ref={middle}
+        ref={middleStrip}
         aria-hidden
         style={{
-          ...move(startShift),
-          [vertical ? "scaleY" : "scaleX"]: middleRatio,
+          ...slideBy(startShift),
+          [vertical ? "scaleY" : "scaleX"]: middleLengthRatio,
         }}
         className={cn(
           "absolute border-butterui-border bg-butterui-surface",
-          corner,
+          cornerStyles,
           vertical
             ? "inset-x-0 inset-y-(--corner) origin-top border-x"
             : "inset-x-(--corner) inset-y-0 origin-left border-y",
@@ -101,7 +105,7 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
           so only its start corners show. */}
       <motion.div
         aria-hidden
-        style={move(startShift)}
+        style={slideBy(startShift)}
         className={cn(
           backgroundStyles,
           vertical
@@ -113,7 +117,7 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
           so only its end corners show. */}
       <motion.div
         aria-hidden
-        style={move(endShift)}
+        style={slideBy(endShift)}
         className={cn(
           backgroundStyles,
           vertical
@@ -128,11 +132,11 @@ export function DockBackground({ vertical }: { vertical: boolean }) {
 // The corner size, used for the rounding, the clips and the strip, so they all
 // meet. It stops at 30px, half the dock's thickness, because a corner can't be
 // rounder than that.
-const corner = "[--corner:min(calc(var(--butterui-radius)*2.5),30px)]";
+const cornerStyles = "[--corner:min(calc(var(--butterui-radius)*2.5),30px)]";
 
 // Shared by the shadow and the caps: each one exactly covers the dock.
 const backgroundStyles = cn(
   "absolute inset-0",
-  corner,
+  cornerStyles,
   "rounded-(--corner) border border-butterui-border bg-butterui-surface",
 );

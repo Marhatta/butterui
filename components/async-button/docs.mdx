@@ -4,7 +4,7 @@ title: Async button
 description: A button that shows people their action is working, done or failed.
 ---
 
-import { ComponentPreview } from "@/mdx/component-preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { ComponentSource } from "@/mdx/component-source";
 import { UseWhen } from "@/mdx/use-when";
 import AsyncButtonCheckout from "./examples/checkout";
@@ -93,7 +93,7 @@ These files are shared between ButterUI components, such as the autosave field a
 
 Save this as `components/butterui/hooks/use-steady-status.ts`. It keeps a spinner from flashing on a fast task, and keeps one that does show on screen for at least 400ms.
 
-<ComponentSource path="components/shared/hooks/use-steady-status.ts" />
+<ComponentSource path="components/shared/hooks/use-steady-status/use-steady-status.ts" />
 
 </Accordion>
 </Accordions>
@@ -115,9 +115,11 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Keep the status in state. Set it to `pending` when the task starts, then to `success` or `error` when it ends.
+Keep the status in state. Set it to `pending` when the task starts, then to `success` or `error` when it ends. Swap `saveChanges` for your own request.
 
 ```tsx title="save-button.tsx"
+"use client";
+
 import { useState } from "react";
 import {
   AsyncButton,
@@ -148,9 +150,22 @@ export function SaveButton() {
 }
 ```
 
-The button stays on `success` until you change it. To go back to `idle`, set the status again, for example after two seconds.
+The button stays on `success` until you change it. To let people press it again, go back to `idle` after a moment.
 
-If you use a form or data library, you don't need your own state. Pass its pending and error values to `status` instead.
+```tsx
+setStatus("success");
+setTimeout(() => setStatus("idle"), 2000); // [!code highlight]
+```
+
+If you use a data library, you don't need your own state. TanStack Query, for example, has the same four statuses.
+
+```tsx
+const save = useMutation({ mutationFn: saveChanges });
+
+<AsyncButton status={save.status} onClick={() => save.mutate()}>
+  Save
+</AsyncButton>
+```
 
 ## Examples
 
@@ -179,6 +194,18 @@ Use `pendingLabel`, `successLabel` and `errorLabel` to put text beside the icon.
   <AsyncButtonLabels />
 </ComponentPreview>
 
+```tsx
+<AsyncButton
+  status={status}
+  onClick={save}
+  pendingLabel="Saving"
+  successLabel="Saved"
+  errorLabel="Try again"
+>
+  Save
+</AsyncButton>
+```
+
 Without labels, `pending` and `success` show only the icon. Screen readers still hear "Working" and "Done". The error label is "Retry" unless you change it.
 
 ### Icon
@@ -189,13 +216,34 @@ Put any icon before the text, from any icon library or your own SVG. It gets the
   <AsyncButtonIcon />
 </ComponentPreview>
 
+```tsx
+<AsyncButton status={status} onClick={upload}>
+  <UploadIcon />
+  Upload
+</AsyncButton>
+```
+
 ### Form
 
-Inside a form, set `type="submit"`. Your submit handler sets the status, the same way as above.
+Inside a form, set `type="submit"`. Leave out `onClick`: your submit handler sets the status, the same way as above.
 
 <ComponentPreview path="components/async-button/examples/form.tsx">
   <AsyncButtonForm />
 </ComponentPreview>
+
+```tsx
+<form
+  onSubmit={(event) => {
+    event.preventDefault();
+    save();
+  }}
+>
+  <input name="email" type="email" required aria-label="Email" />
+  <AsyncButton type="submit" status={status}>
+    Subscribe
+  </AsyncButton>
+</form>
+```
 
 ## Real-world examples
 
@@ -304,6 +352,13 @@ Each time the status changes, screen readers read the new label, so people know 
 - The button is 36px tall. An invisible area around it makes the tap area 44px tall.
 - Its size does not change between statuses, so nothing around it moves.
 - In high contrast mode (forced colors) it shows a border, because shadows are removed there.
+
+## Security
+
+The button makes no requests and stores nothing. It works with a strict Content Security Policy.
+
+- **Check on your server too.** The button ignores extra presses, but only in the browser. For a payment, your server should also handle the same request twice.
+- **Choose what an error says.** `errorLabel` shows what you pass. Use your own words, not the error from your server.
 
 ## Motion
 

@@ -8,6 +8,7 @@ import {
 } from "@/components/butterui/butter-motion";
 import { cn } from "@/lib/utils";
 import { shortTime } from "./notification-dates";
+import { safeHref } from "./notification-href";
 import { NotificationRowControls } from "./notification-row-controls";
 import { NotificationSwipe } from "./notification-swipe";
 import type { InboxNotification } from "./notification-types";
@@ -30,12 +31,13 @@ export const NotificationRow = forwardRef<HTMLLIElement, NotificationRowProps>(
     const reducedMotion = useReducedMotion();
     const id = useId();
     const isPresent = useIsPresent();
-    const { title, detail, href, icon, actions, read = false } = notification;
+    const { title, detail, icon, actions, read = false } = notification;
+    const href = safeHref(notification.href);
     const date = new Date(notification.date);
     // One broken date from a server should not take the whole panel down.
     const hasDate = !Number.isNaN(date.getTime());
 
-    const main = {
+    const mainProps = {
       id: `${id}title`,
       "aria-describedby": `${id}about ${id}time`,
       "data-row-main": true,
@@ -73,11 +75,11 @@ export const NotificationRow = forwardRef<HTMLLIElement, NotificationRowProps>(
             )}
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
               {href ? (
-                <a href={href} {...main}>
+                <a href={href} {...mainProps}>
                   {title}
                 </a>
               ) : (
-                <button type="button" {...main}>
+                <button type="button" {...mainProps}>
                   {title}
                 </button>
               )}
@@ -112,7 +114,7 @@ export const NotificationRow = forwardRef<HTMLLIElement, NotificationRowProps>(
                   </time>
                 )}
                 <NotificationRowControls
-                  titleId={main.id}
+                  titleId={mainProps.id}
                   read={read}
                   onReadChange={onReadChange}
                   onRemove={onRemove}

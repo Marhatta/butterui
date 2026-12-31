@@ -1,9 +1,9 @@
 import { type RefObject, useRef } from "react";
-import { endOf } from "./follow-tail-position";
+import { scrollEndOf } from "./follow-tail-position";
 import { newestRow } from "./follow-tail-rows";
 
 /** The space above a long row when following stops there, in pixels. */
-const ABOVE = 16;
+const SPACE_ABOVE_ROW = 16;
 
 /**
  * Finds where to stop when the newest row gets taller than the box, so people
@@ -16,32 +16,33 @@ export function useLongRows(
 ) {
   // Long rows that people went to the end of. Following doesn't stop at them
   // again, or the pill would do nothing.
-  const passed = useRef(new WeakSet<HTMLElement>());
+  const passedRows = useRef(new WeakSet<HTMLElement>());
 
   /** The furthest it may scroll. Without a long row, that's the end. */
-  function limit() {
+  function getFurthestPosition() {
     const scroller = scrollerRef.current;
     if (!scroller) return 0;
-    const end = endOf(scroller);
+    const end = scrollEndOf(scroller);
     const row = enabled && content ? newestRow(content) : null;
-    if (!row || !content || passed.current.has(row)) return end;
+    if (!row || !content || passedRows.current.has(row)) return end;
     // The start of a short row is past the end, so the end wins. Once the row is
     // taller than the box, its start comes first.
-    return Math.min(end, startOf(row, content));
+    return Math.min(end, rowStartPosition(row, content));
   }
 
   /** People are at the end now. If the newest row is long, they passed it. */
-  function pass() {
+  function markPassed() {
     const scroller = scrollerRef.current;
     const row = content && newestRow(content);
     if (!scroller || !row) return;
-    if (startOf(row, content) < endOf(scroller)) passed.current.add(row);
+    if (rowStartPosition(row, content) < scrollEndOf(scroller))
+      passedRows.current.add(row);
   }
 
-  return { limit, pass };
+  return { getFurthestPosition, markPassed };
 }
 
 /** The scroll position that shows the start of this row. */
-function startOf(row: HTMLElement, content: HTMLElement) {
-  return Math.max(0, content.offsetTop + row.offsetTop - ABOVE);
+function rowStartPosition(row: HTMLElement, content: HTMLElement) {
+  return Math.max(0, content.offsetTop + row.offsetTop - SPACE_ABOVE_ROW);
 }

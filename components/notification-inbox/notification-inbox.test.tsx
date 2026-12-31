@@ -393,3 +393,89 @@ test("a link in the footer closes the panel, and a button doesn't", async () => 
   await user.click(screen.getByRole("link", { name: "See all" }));
   await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 });
+
+for (const href of [
+  "javascript:alert(1)",
+  " JavaScript:alert(1)",
+  "java\nscript:alert(1)",
+  "data:text/html,<script>alert(1)</script>",
+  "vbscript:alert(1)",
+]) {
+  test(`${JSON.stringify(href)} from a server never becomes a link`, async () => {
+    const onNotificationClick = vi.fn();
+    const first = { id: "a", title: "Win a prize", date: new Date(), href };
+    const user = await openInbox({ start: [first], onNotificationClick });
+
+    expect(screen.queryByRole("link")).toBeNull();
+    await user.click(button("Win a prize"));
+    // Apps pass this one to their router.
+    expect(onNotificationClick.mock.calls[0]?.[0].href).toBeUndefined();
+  });
+}
+
+test("web, mail and app links stay links", async () => {
+  const links = [
+    "/a",
+    "?tab=b",
+    "#c",
+    "https://a.co",
+    "mailto:a@b.co",
+    "app:d",
+  ];
+  await openInbox({
+    start: links.map((href) => ({
+      id: href,
+      title: href,
+      date: new Date(),
+      href,
+    })),
+  });
+
+  for (const href of links)
+    expect(screen.getByRole("link", { name: href }).getAttribute("href")).toBe(
+      href,
+    );
+});
+
+test("broken data from a server leaves the app on the page", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  await openInbox({
+    start: [
+      { id: "a", title: "<img src=x onerror=alert(1)>", date: "not a date" },
+      { id: "a", title: "Same id", date: "" },
+      { id: "", title: "", date: Number.POSITIVE_INFINITY },
+    ],
+  });
+
+  expect(screen.getByText("Same id")).toBeTruthy();
+  expect(document.querySelector("img")).toBeNull();
+});
+
+test("an open panel that isn't on the page yet doesn't fail", () => {
+  // Browsers throw here, as for an app that draws before it's put on the page.
+  HTMLDialogElement.prototype.showModal = function () {
+    if (!this.isConnected) throw new Error("Not on the page");
+    this.open = true;
+  };
+  const container = document.createElement("div");
+
+  render(<App defaultOpen />, { container });
+
+  expect(container.querySelector("dialog")).toBeTruthy();
+});
+
+test("your ref is only called when the bell comes and goes", () => {
+  const ref = vi.fn();
+  const inbox = (status: "pending" | "success") => (
+    <NotificationInbox
+      ref={ref}
+      notifications={LIST}
+      onReadChange={() => {}}
+      status={status}
+    />
+  );
+  const { rerender } = render(inbox("pending"));
+  rerender(inbox("success"));
+
+  expect(ref).toHaveBeenCalledTimes(1);
+});

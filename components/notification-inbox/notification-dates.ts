@@ -7,12 +7,12 @@ const isSameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
 
 /** A short time, such as "5m", "3h", "Yesterday" or "12 Dec". */
 export function shortTime(date: Date, now: Date) {
-  const passed = now.getTime() - date.getTime();
+  const timePassed = now.getTime() - date.getTime();
 
   // Also covers a server clock that runs a little ahead.
-  if (passed < MINUTE) return "Now";
-  if (passed < HOUR) return `${Math.floor(passed / MINUTE)}m`;
-  if (isSameDay(date, now)) return `${Math.floor(passed / HOUR)}h`;
+  if (timePassed < MINUTE) return "Now";
+  if (timePassed < HOUR) return `${Math.floor(timePassed / MINUTE)}m`;
+  if (isSameDay(date, now)) return `${Math.floor(timePassed / HOUR)}h`;
 
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);

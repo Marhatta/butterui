@@ -37,7 +37,7 @@ export function NotificationList({
   loadMoreStatus,
 }: NotificationListProps) {
   const reducedMotion = useReducedMotion();
-  const id = useId();
+  const listId = useId();
   const now = useNow();
   const scroller = useRef<HTMLDivElement>(null);
   const arrivals = useArrivedRows(
@@ -59,8 +59,8 @@ export function NotificationList({
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       <NotificationArrived
-        count={arrivals.arrived}
-        joined={arrivals.joined}
+        newAboveCount={arrivals.newAboveCount}
+        newInViewCount={arrivals.newInViewCount}
         onPress={goToTop}
       />
       <motion.div
@@ -76,7 +76,7 @@ export function NotificationList({
             <motion.section
               key={title}
               layout="position"
-              aria-labelledby={`${id}${title}`}
+              aria-labelledby={`${listId}${title}`}
               // Only the heading fades. The last row closes by itself.
               initial="shown"
               animate="shown"
@@ -85,7 +85,7 @@ export function NotificationList({
             >
               <motion.h3
                 variants={{ shown: { opacity: 1 }, gone: { opacity: 0 } }}
-                id={`${id}${title}`}
+                id={`${listId}${title}`}
                 className="px-6 pt-4 pb-1 font-medium text-butterui-muted text-xs"
               >
                 {title}
