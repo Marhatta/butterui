@@ -5,7 +5,7 @@ import {
   butterSnappy,
   reducedMotionFallback,
 } from "@/components/butterui/butter-motion";
-import { boxPath, WHOLE_SCREEN } from "./tour-shape";
+import { boxOutline, SCREEN_OUTLINE } from "./tour-shape";
 import type { TourSpotlight } from "./use-tour-spotlight";
 
 /** The dark page with a lit area in it, and the gold line around that area. */
@@ -17,8 +17,14 @@ export function TourLight({
   isPageDark: boolean;
 }) {
   const reducedMotion = useReducedMotion();
-  const litArea = useTransform(() => boxPath(spotlight.readAnimated()));
-  const darkArea = useTransform(() => WHOLE_SCREEN + litArea.get());
+  const spotlightOutline = useTransform(() =>
+    boxOutline(spotlight.readAnimated()),
+  );
+  // Two outlines in one path. "evenodd" fills the space between them, so the page
+  // goes dark and the spotlight stays a hole.
+  const screenWithHole = useTransform(
+    () => SCREEN_OUTLINE + spotlightOutline.get(),
+  );
 
   return (
     <motion.svg
@@ -31,14 +37,14 @@ export function TourLight({
     >
       {isPageDark && (
         <motion.path
-          d={darkArea}
+          d={screenWithHole}
           fillRule="evenodd"
           className="fill-black/55"
         />
       )}
       {/* In dark mode, the dark page alone would hardly show where to look. */}
       <motion.path
-        d={litArea}
+        d={spotlightOutline}
         className="fill-none stroke-2 stroke-butterui-accent-fill"
       />
     </motion.svg>

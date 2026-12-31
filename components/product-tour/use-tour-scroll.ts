@@ -3,11 +3,10 @@ import { useRef } from "react";
 import { readBox, type TourScreen } from "./tour-measure";
 import { scrollToTarget } from "./tour-scroll";
 import type { TourBox } from "./tour-types";
+import { useKeyboardChange } from "./use-keyboard-change";
 
 // In milliseconds. After this, a scroll to the target counts as done.
 const MAX_SCROLL_TIME = 1000;
-// In pixels. When the screen gets this much shorter, the keyboard opened.
-const MIN_KEYBOARD_HEIGHT = 80;
 
 type Options = {
   target: Element | null;
@@ -23,28 +22,16 @@ type Options = {
  */
 export function useTourScroll() {
   const reducedMotion = useReducedMotion();
-  const visibleHeight = useRef(0);
+  const readKeyboardChange = useKeyboardChange();
   const scroll = useRef<{ endBox: TourBox; deadline: number } | null>(null);
 
   return ({ target, isNewStep, screen, cardHeight }: Options) => {
-    const { cardArea, visibleArea, isSheet } = screen;
-    const newHeight = visibleArea.bottom - visibleArea.top;
-    // Above zero when the screen got shorter, below zero when it got taller.
-    const lostHeight = visibleHeight.current - newHeight;
-    const hasKeyboardMoved = Math.abs(lostHeight) > MIN_KEYBOARD_HEIGHT;
-    const hasKeyboardOpened = lostHeight > MIN_KEYBOARD_HEIGHT;
-    if (isNewStep || hasKeyboardMoved) visibleHeight.current = newHeight;
+    const keyboardChange = readKeyboardChange(screen.visibleArea, isNewStep);
 
-    if (isNewStep || hasKeyboardOpened) {
-      // On a phone, the sheet covers the bottom, so the free part ends where the
-      // sheet starts.
-      const freeArea = {
-        top: visibleArea.top,
-        bottom: isSheet ? cardArea.bottom - cardHeight : visibleArea.bottom,
-      };
+    if (isNewStep || keyboardChange === "opened") {
       scroll.current = target && {
         endBox: scrollToTarget(target, () => readBox(target), {
-          freeArea,
+          freeArea: freeAreaOf(screen, cardHeight),
           smooth: !reducedMotion,
         }),
         deadline: performance.now() + MAX_SCROLL_TIME,
@@ -60,8 +47,20 @@ export function useTourScroll() {
       /** The same as `box` when nothing scrolls. */
       endBox: scroll.current?.endBox ?? box,
       /** The room or the target just changed, so the card should glide. */
-      hasChanged: hasKeyboardMoved || Boolean(hasArrived),
+      hasChanged: keyboardChange !== null || Boolean(hasArrived),
     };
+  };
+}
+
+/** The part of the screen where people can see the target. */
+function freeAreaOf(
+  { cardArea, visibleArea, isSheet }: TourScreen,
+  cardHeight: number,
+) {
+  // On a phone, the sheet covers the bottom, so it ends where the sheet starts.
+  return {
+    top: visibleArea.top,
+    bottom: isSheet ? cardArea.bottom - cardHeight : visibleArea.bottom,
   };
 }
 
