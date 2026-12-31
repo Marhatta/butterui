@@ -42,7 +42,7 @@ export function TourSession({
     requestedStep,
     isOpen,
   );
-  const { anchor, layer } = useTourLayer(target);
+  const { home, layer } = useTourLayer(target);
 
   // Nothing in it can be pressed from here on, and the page works again.
   useLayoutEffect(() => {
@@ -80,7 +80,7 @@ export function TourSession({
 
   return (
     <TourContext.Provider value={controls}>
-      <span ref={anchor} className="contents" />
+      <span ref={home} className="contents" />
       {layer &&
         stepToDraw &&
         createPortal(

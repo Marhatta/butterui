@@ -1,6 +1,6 @@
 import { useAnimationFrame } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { isVisible } from "./tour-target";
+import { findOpenDialog } from "./tour-dialog";
 
 // Menus and dialogs close when they hear one of these from outside. The card is
 // outside, so without this, pressing Next would close the menu it's about.
@@ -20,39 +20,21 @@ const LAYER_STYLES =
   "pointer-events-none fixed inset-0 z-9999 max-h-none max-w-none overflow-clip " +
   "pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]";
 
-const DIALOG = 'dialog, [role="dialog"], [role="alertdialog"]';
-
 /**
- * The dialog or menu the tour has to be in, if there is one. An open dialog
- * turns off everything outside it, so people couldn't reach the card there.
- */
-function dialogAround(target: Element | null | undefined, anchor: Element) {
-  const container = target?.closest(`${DIALOG}, [role="menu"], [popover]`);
-  // It may have closed since, and taken the target along.
-  if (container?.isConnected)
-    return container.contains(anchor) ? null : container;
-
-  // No target, or one on the page. Browsers know which <dialog> is on top. Other
-  // dialogs, such as the ones in shadcn/ui, hide the page from screen readers.
-  const isHidden = anchor.closest('[aria-hidden="true"], [inert]');
-  const openDialogs = document.querySelectorAll(
-    isHidden ? DIALOG : "dialog:modal",
-  );
-  const topDialog = Array.from(openDialogs).findLast(
-    (dialog) => !dialog.closest("[data-tour-layer]") && isVisible(dialog),
-  );
-  return topDialog && !topDialog.contains(anchor) ? topDialog : null;
-}
-
-/**
- * Makes the box that the tour is drawn in, above everything else on the page.
+ * Makes the empty box that the tour is drawn in, and keeps it in the right place:
+ *
+ * 1. Make the box, once.
+ * 2. On every step, move it into the open dialog, or else to its `home`. That's
+ *    where your app has `<ProductTour>`.
+ * 3. Show it on top of everything.
+ * 4. When the dialog closes and takes the box along, do 2 and 3 again.
  *
  * It's a popover, because the browser puts those on top, whatever `z-index` or
  * `overflow` your page has. Safari 16 has no popovers. There it's a normal
  * fixed box with a high `z-index`.
  */
 export function useTourLayer(target: Element | null | undefined) {
-  const anchor = useRef<HTMLSpanElement>(null);
+  const home = useRef<HTMLSpanElement>(null);
   const [layer, setLayer] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -65,9 +47,9 @@ export function useTourLayer(target: Element | null | undefined) {
     return () => element.remove();
   }, []);
 
-  function attach() {
-    if (!layer || !anchor.current) return;
-    const parent = dialogAround(target, anchor.current) ?? anchor.current;
+  function placeLayer() {
+    if (!layer || !home.current) return;
+    const parent = findOpenDialog(target, home.current) ?? home.current;
     const active = document.activeElement as HTMLElement;
     if (layer.parentElement !== parent) parent.append(layer);
     if ("showPopover" in layer) {
@@ -80,11 +62,11 @@ export function useTourLayer(target: Element | null | undefined) {
     if (layer.contains(active)) active.focus({ preventScroll: true });
   }
 
-  useLayoutEffect(attach, [layer, target]);
+  useLayoutEffect(placeLayer, [layer, target]);
   // The dialog or menu it was in closed, and took the tour along.
   useAnimationFrame(() => {
-    if (layer && !layer.isConnected) attach();
+    if (layer && !layer.isConnected) placeLayer();
   });
 
-  return { anchor, layer };
+  return { home, layer };
 }

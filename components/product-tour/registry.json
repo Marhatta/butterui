@@ -44,6 +44,11 @@
           "target": "components/butterui/product-tour/tour-content.tsx"
         },
         {
+          "path": "tour-dialog.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/tour-dialog.ts"
+        },
+        {
           "path": "tour-focus.ts",
           "type": "registry:file",
           "target": "components/butterui/product-tour/tour-focus.ts"
@@ -132,6 +137,11 @@
           "path": "tour-types.ts",
           "type": "registry:file",
           "target": "components/butterui/product-tour/tour-types.ts"
+        },
+        {
+          "path": "use-keyboard-change.ts",
+          "type": "registry:file",
+          "target": "components/butterui/product-tour/use-keyboard-change.ts"
         },
         {
           "path": "use-latest.ts",
