@@ -15,36 +15,39 @@ components                 the library
 │   ├── registry.json      its files and packages, for the install command
 │   └── examples           live demos on its docs page
 │       ├── demo.tsx       every state, for /lab and check-fresh
-│       └── preview.tsx    the example at the top of the docs page
+│       ├── preview.tsx    the example at the top of the docs page
+│       └── parts          pieces the examples share, such as a made-up app
 └── shared                 copied once per project
     ├── butter-motion.ts   shared springs
     ├── utils.ts           cn()
     ├── registry.json      these files, for the install command
-    ├── hooks              hooks two or more components use, copied to hooks/,
-    │                      each with its own test (use-*.test.ts)
+    ├── hooks              hooks two or more components use, copied to hooks/
+    │   └── use-*          a folder for each hook, with its test
     └── tokens.css         colors and radius
 docs                       pages that aren't about one component
 src                        the website, never copied
 ├── app                    pages and URLs; each page keeps its own code beside it
-│   ├── (home)             the home page at /; _components has one file per section
-│   ├── components         /components; _components has the cards, catalog.ts lists them
+│   ├── (home)             the home page at /; _components has a folder per section
+│   ├── components         /components; _components has the gallery, its search and catalog.ts
 │   ├── changelog          /changelog and its feed; _entries.ts holds the entries
-│   ├── docs               the docs pages; _mdx has the preview, code and file boxes
+│   ├── docs               the docs pages; _mdx has what pages can show, such as previews
 │   ├── preview            examples on a page of their own, for the docs' phone frame
 │   ├── lab                every state of every component, in development only
 │   └── llms               the docs as Markdown for AI tools
 ├── shell                  shared by every page: navigation, footer, headings, links
-└── lib                    loads the docs pages, and builds the Markdown for AI tools
+└── lib                    the docs pages, their Markdown for AI tools, and the site's addresses
 scripts                    check-fresh, check-llms
 tests                      shared test code, never copied
 ├── setup.ts, helpers.ts   setup and helpers for the fast tests
 ├── motion.ts              turns "Reduce Motion" on in any test
 ├── browser                setup, helpers and commands for real-Chrome tests
+├── *.test.ts              checks on the whole repo, such as the registry.json files
 └── react-18               React 18, only to run the component tests on it
 ```
 
 ## Rules
 
+- A file and its test sit together in a folder of their own, such as `gallery/gallery.tsx` and `gallery/gallery.test.tsx`. A page keeps its test beside it. A file without a test doesn't need its own folder.
 - Files in `components/` never import from `src/`. Lint fails if they do.
 - Folders starting with `_` are never pages. `(home)` groups files without adding to the address.
 - A file named `page.dev.tsx` is a page only in development (see `next.config.ts`).
@@ -90,7 +93,7 @@ After that, people copy each component from its docs page. A single-file compone
 
 A hook that one component uses lives in that component's folder, is imported as `./use-*`, and is shown on that component's page. When a second component needs it, it moves to `components/shared/hooks/` (imported as `@/components/butterui/hooks/use-*`) and each component page that uses it shows it, folded, under "Shared hooks". Hooks have no pages of their own, so people don't mistake them for general tools. `pnpm test` fails if a page is missing its command or a file its component imports.
 
-Components import `@/components/butterui/butter-motion`, `@/components/butterui/hooks/use-*` and `@/lib/utils`, the paths they have after copying. Everything ButterUI owns lands in the user's `components/butterui/`; only `cn` stays in `lib/`, where most projects already have it. In this repo, `tsconfig.json` points those paths at `components/shared/` and `components/shared/hooks/`. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
+Components import `@/components/butterui/butter-motion`, `@/components/butterui/hooks/use-*` and `@/lib/utils`, the paths they have after copying. Everything ButterUI owns lands in the user's `components/butterui/`; only `cn` stays in `lib/`, where most projects already have it. In this repo, `tsconfig.json` points those paths at `components/shared/`. Each shared hook has its own line there, and in `tests/react-18/tsconfig.json`, so add one when you add a hook. `@/components/*` points at `components/`, and other `@/` paths point at `src/`.
 
 ## Docs and AI tools
 

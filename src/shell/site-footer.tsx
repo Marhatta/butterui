@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import {
   AI_DOCS_URL,
   CHANGELOG_URL,
@@ -10,7 +9,8 @@ import {
   PRIVACY_URL,
   START_URL,
   THEMING_URL,
-} from "@/shell/links-data";
+} from "@/lib/urls";
+import { cn } from "@/lib/utils";
 import { Logo } from "@/shell/logo";
 import { MailLink } from "@/shell/mail-link";
 import site from "@/shell/site.module.css";

@@ -8,7 +8,15 @@
         "../../components/shared/butter-motion.ts"
       ],
       "@/lib/utils": ["../../components/shared/utils.ts"],
-      "@/components/butterui/hooks/*": ["../../components/shared/hooks/*"],
+      "@/components/butterui/hooks/use-controllable-state": [
+        "../../components/shared/hooks/use-controllable-state/use-controllable-state.ts"
+      ],
+      "@/components/butterui/hooks/use-sheet-scroll-lock": [
+        "../../components/shared/hooks/use-sheet-scroll-lock/use-sheet-scroll-lock.ts"
+      ],
+      "@/components/butterui/hooks/use-steady-status": [
+        "../../components/shared/hooks/use-steady-status/use-steady-status.ts"
+      ],
       "react": ["./node_modules/@types/react"],
       "react/*": ["./node_modules/@types/react/*"],
       "react-dom": ["./node_modules/@types/react-dom"],

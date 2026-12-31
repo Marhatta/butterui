@@ -4,8 +4,8 @@ import {
   FollowTail,
   FollowTailContent,
 } from "@/components/follow-tail/follow-tail";
-import { AgentStep } from "./agent-step";
-import { useFakeRun } from "./use-fake-run";
+import { AgentStep } from "./parts/agent-step";
+import { useFakeRun } from "./parts/use-fake-run";
 
 /** An AI agent at work, with rows of every kind: text, steps and code. */
 export default function FollowTailPreview() {

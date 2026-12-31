@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { GITHUB_URL } from "../lib/urls";
 import { GitHubIcon } from "./github-icon";
-import { GITHUB_URL } from "./links-data";
 
 /** Below this the number looks lonely, so we show only the icon. */
 const MIN_STARS_SHOWN = 50;

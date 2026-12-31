@@ -33,9 +33,22 @@
       "description": "Lets a component keep its own state, or take it from your app.",
       "files": [
         {
-          "path": "hooks/use-controllable-state.ts",
+          "path": "hooks/use-controllable-state/use-controllable-state.ts",
           "type": "registry:file",
           "target": "components/butterui/hooks/use-controllable-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-sheet-scroll-lock",
+      "type": "registry:item",
+      "title": "Sheet scroll lock hook",
+      "description": "Keeps the page still behind a sheet on a phone.",
+      "files": [
+        {
+          "path": "hooks/use-sheet-scroll-lock/use-sheet-scroll-lock.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-sheet-scroll-lock.ts"
         }
       ]
     },
@@ -46,7 +59,7 @@
       "description": "Keeps a spinner from flashing on a fast task.",
       "files": [
         {
-          "path": "hooks/use-steady-status.ts",
+          "path": "hooks/use-steady-status/use-steady-status.ts",
           "type": "registry:file",
           "target": "components/butterui/hooks/use-steady-status.ts"
         }

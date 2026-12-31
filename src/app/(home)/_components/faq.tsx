@@ -1,5 +1,5 @@
 import { questions } from "@/lib/questions";
-import { CONTACT_EMAIL } from "@/shell/links-data";
+import { CONTACT_EMAIL } from "@/lib/urls";
 import { MailLink } from "@/shell/mail-link";
 import styles from "./landing.module.css";
 

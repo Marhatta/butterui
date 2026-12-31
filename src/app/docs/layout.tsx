@@ -1,9 +1,9 @@
 import { DocsLayout } from "fumadocs-ui/layouts/notebook";
 import type { ReactNode } from "react";
+import { TrackCopies } from "@/app/docs/_components/track-copies";
 import { source } from "@/lib/source";
-import { TrackCopies } from "@/mdx/track-copies";
+import { CHANGELOG_URL, COMPONENTS_URL, GITHUB_URL } from "@/lib/urls";
 import { DocsHeader } from "@/shell/docs-header";
-import { CHANGELOG_URL, COMPONENTS_URL, GITHUB_URL } from "@/shell/links-data";
 
 // The links in the docs' phone menu. The gallery is "Gallery" here, because the
 // sidebar right below already has a "Components" group.

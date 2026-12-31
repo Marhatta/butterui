@@ -3,8 +3,8 @@
 import { ImageIcon } from "lucide-react";
 import { useState } from "react";
 import { type TaskCounts, TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** Every prop: a photo gallery uploading pictures. */
 export default function PhotoUploads() {

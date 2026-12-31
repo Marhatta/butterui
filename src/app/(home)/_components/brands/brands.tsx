@@ -12,7 +12,7 @@ import { useCalm } from "../calm";
 import { BrandLayer } from "./brand-layer";
 import styles from "./brands.module.css";
 import { BRANDS } from "./brands-data";
-import { useShop } from "./use-shop";
+import { useShop } from "./shop/use-shop";
 
 /** How far layer `index` has come in. The first is always there. */
 function useWipe(place: MotionValue<number>, index: number) {

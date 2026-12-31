@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { NotificationInbox } from "@/components/notification-inbox/notification-inbox";
-import { ExampleFrame } from "./example-frame";
-import { sampleNotifications } from "./sample-notifications";
-import { useFakeInbox } from "./use-fake-inbox";
+import { ExampleFrame } from "./parts/example-frame";
+import { sampleNotifications } from "./parts/sample-notifications";
+import { useFakeInbox } from "./parts/use-fake-inbox";
 
 /** Links that are always at the bottom of the panel. */
 export default function NotificationWithFooter() {

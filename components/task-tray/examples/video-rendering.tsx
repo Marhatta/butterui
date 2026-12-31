@@ -3,8 +3,8 @@
 import { FileVideoIcon } from "lucide-react";
 import { useState } from "react";
 import { TaskTray } from "@/components/task-tray/task-tray";
-import { DemoButton, ExampleFrame } from "./example-frame";
-import { useFakeWork } from "./use-fake-work";
+import { DemoButton, ExampleFrame } from "./parts/example-frame";
+import { useFakeWork } from "./parts/use-fake-work";
 
 /** Controlled open, pause and resume: a video editor rendering clips. */
 export default function VideoRendering() {
