@@ -18,7 +18,7 @@ const apps = (
   </div>
 );
 
-const mail = page.getByRole("button", { name: "Mail, 3" });
+const mail = page.getByRole("button", { name: /^Mail, (open, )?3$/ });
 const width = (element: Element) => element.getBoundingClientRect().width;
 
 for (const theme of ["light", "dark"]) {

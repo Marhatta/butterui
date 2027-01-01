@@ -1,0 +1,84 @@
+---
+icon: CirclePersonArmsSpread
+title: Accessibility
+description: What every component does for people who use a keyboard, a screen reader or a phone.
+---
+
+import { Listen } from "@/mdx/listen/listen";
+
+Some people use your app without a mouse. Others listen to it, or feel sick when things move. ButterUI components are built for all of them, so you don't have to add this later. We follow [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA, the standard most laws and companies ask for.
+
+## What you get
+
+- **Keyboard.** Everything you can do with a mouse, you can do with keys. The focus outline is always easy to see, and when something closes or goes away, focus moves to a place that makes sense.
+- **Screen readers.** Components are built from native elements, such as `<button>` and `<dialog>`, which screen readers already know. Changes people can't see, such as "Saved" or "1 failed", are read out.
+- **Reduced motion.** When people turn on reduced motion on their device, things change at once or with a short fade. Nothing slides, bounces or shakes.
+- **Touch.** Small buttons have a tap area of at least 44 by 44 pixels, even when they look smaller.
+- **Color.** Text has a contrast of at least 4.5:1 in light and dark, and the focus outline has 3:1. Color is never the only sign of an error. There is always text or an icon too.
+
+## Hear it
+
+Try these three with your mouse or your keyboard, and read what someone who can't see the screen hears.
+
+- **Point at an icon in the dock**, or move to it with `Tab` and the arrow keys. You hear its name, and if the app is open.
+- **Press Publish and wait**, or change the name and stop typing. The news comes by itself.
+
+Turn on the sound to listen.
+
+<Listen />
+
+Each screen reader has its own words and order, so a real one sounds a little different.
+
+## What's left for you
+
+A component can't know everything about your app. These parts are yours:
+
+- **Names.** Some props are only for screen readers, such as `aria-label` on the dock. Say what the thing is for, in a word or two: "Apps", not "Dock".
+- **Your colors.** If you [change the colors](/docs/theming), check that people can still read the text. A contrast checker tells you the number.
+- **Your words.** "Couldn't upload photo.jpg" helps people. "Error 413" doesn't.
+- **The rest of the page.** Headings, links and forms around our components need the same care.
+
+## Check your own page
+
+You can find many problems yourself in about five minutes, without any special tools.
+
+<Steps>
+<Step>
+
+### Put the mouse away [!toc]
+
+Press `Tab` to move through the page, `Enter` or `Space` to press things, and `Escape` to close them. You should always see where you are, and never get stuck.
+
+</Step>
+<Step>
+
+### Make everything bigger [!toc]
+
+Zoom the browser to 200%. Nothing should be cut off or cover something else, and you shouldn't have to scroll sideways to read.
+
+</Step>
+<Step>
+
+### Turn on reduced motion [!toc]
+
+On a Mac it's in System Settings, under Accessibility. On Windows it's in Settings, under Accessibility, called "Animation effects". Your page should still make sense when nothing moves.
+
+</Step>
+<Step>
+
+### Listen to it [!toc]
+
+Turn on the screen reader you already have. On a Mac, press `Command` + `F5` for VoiceOver. On Windows, press `Ctrl` + `Windows` + `Enter` for Narrator. Close your eyes and do one real task, such as sending a form. If you can't tell what happened, something needs a better name or message.
+
+</Step>
+</Steps>
+
+Each component's page has an Accessibility section, with its keys and what screen readers hear, so you know what to expect.
+
+## How we test
+
+Every component is tested in a real Chrome browser, where [axe](https://github.com/dequelabs/axe-core) looks for common mistakes. We also test the focus outline, the size of tap areas, and what happens with reduced motion.
+
+Axe can tell that a button has no name. It can't tell that the name is wrong, or that something is only shown with a color or a small bar. So we also read through what a screen reader gets from each component, and test that.
+
+Even so, we can't find everything. If something doesn't work for you, or for someone who uses your app, please [open an issue](https://github.com/Marhatta/butterui/issues/new?template=bug_report.yml) and tell us which browser and screen reader it was.

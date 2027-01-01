@@ -38,7 +38,7 @@ ButterUI is an open source collection of React components for real products. You
 Pick a component from the [gallery](https://butterui.dev/components) and add it to your project:
 
 ```bash
-npx shadcn@latest add marhatta/butterui/dock
+npx shadcn@latest add https://butterui.dev/r/dock.json
 ```
 
 You need React 18 or 19 and Tailwind CSS 4. The [installation guide](https://butterui.dev/docs/installation) covers the rest, including how to copy the files by hand.

@@ -6,6 +6,7 @@ import {
   NotificationInbox,
 } from "@/components/notification-inbox/notification-inbox";
 import { ExampleButton, ExampleFrame } from "./parts/example-frame";
+import { ProjectTasks } from "./parts/project-tasks";
 import {
   newNotification,
   sampleNotifications,
@@ -31,11 +32,13 @@ export default function NotificationPreview() {
         />
       }
     >
-      {opened && (
+      {opened ? (
         <div>
           <p className="font-medium">{opened.title}</p>
           <p className="text-butterui-muted">{opened.detail}</p>
         </div>
+      ) : (
+        <ProjectTasks />
       )}
       <ExampleButton
         onClick={() =>

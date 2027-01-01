@@ -27,6 +27,45 @@
       "docs": "If this is your first ButterUI component, import components/butterui/tokens.css in your global CSS file. It holds the colors: https://butterui.dev/docs/installation"
     },
     {
+      "name": "panel",
+      "type": "registry:item",
+      "title": "Panel",
+      "description": "A window next to the button that opened it, or a sheet on a phone.",
+      "registryDependencies": [
+        "https://butterui.dev/r/setup.json",
+        "https://butterui.dev/r/use-modal-dialog.json",
+        "https://butterui.dev/r/use-panel-place.json",
+        "https://butterui.dev/r/use-sheet-drag.json",
+        "https://butterui.dev/r/use-sheet-scroll-lock.json"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "panel/panel.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/panel.tsx"
+        },
+        {
+          "path": "panel/panel-header.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/panel-header.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safe-href",
+      "type": "registry:item",
+      "title": "Safe link helper",
+      "description": "Leaves out links that would run code.",
+      "files": [
+        {
+          "path": "safe-href/safe-href.ts",
+          "type": "registry:file",
+          "target": "components/butterui/safe-href.ts"
+        }
+      ]
+    },
+    {
       "name": "use-controllable-state",
       "type": "registry:item",
       "title": "Controllable state hook",
@@ -36,6 +75,45 @@
           "path": "hooks/use-controllable-state/use-controllable-state.ts",
           "type": "registry:file",
           "target": "components/butterui/hooks/use-controllable-state.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-modal-dialog",
+      "type": "registry:item",
+      "title": "Modal dialog hook",
+      "description": "Opens a dialog above the page, and lets go of the page as it closes.",
+      "files": [
+        {
+          "path": "hooks/use-modal-dialog/use-modal-dialog.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-modal-dialog.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-panel-place",
+      "type": "registry:item",
+      "title": "Panel place hook",
+      "description": "Works out where a panel goes: next to its button, or a sheet on a phone.",
+      "files": [
+        {
+          "path": "hooks/use-panel-place/use-panel-place.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-panel-place.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-sheet-drag",
+      "type": "registry:item",
+      "title": "Sheet drag hook",
+      "description": "Lets people pull a sheet down to close it.",
+      "files": [
+        {
+          "path": "hooks/use-sheet-drag/use-sheet-drag.ts",
+          "type": "registry:file",
+          "target": "components/butterui/hooks/use-sheet-drag.ts"
         }
       ]
     },

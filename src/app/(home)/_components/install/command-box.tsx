@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { CopyButton } from "./copy-button";
+import { CopyButton } from "@/shell/copy-button";
 import styles from "./install.module.css";
 
-const ADD = "shadcn@latest add marhatta/butterui/setup";
+const ADD = "shadcn@latest add https://butterui.dev/r/setup.json";
 
 const WAYS = [
   { name: "npm", text: `npx ${ADD}` },

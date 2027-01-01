@@ -6,7 +6,7 @@
       "type": "registry:item",
       "title": "Dock",
       "description": "A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.",
-      "registryDependencies": ["marhatta/butterui/setup"],
+      "registryDependencies": ["https://butterui.dev/r/setup.json"],
       "dependencies": ["motion"],
       "files": [
         {

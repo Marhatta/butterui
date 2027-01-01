@@ -35,9 +35,13 @@ Gold is our main color. It fills the primary button and marks progress, focus ri
 
 Sizes: 14, 16, 18, 20, `text-title` and the hero headline. Weights: 400, 500, 600.
 
-The docs use fewer sizes, so a page stays calm to read: 30 for the title, 20 for sections, 16 for text and smaller headings, 14 for code, tables and navigation, and 12 for sidebar group names and tags. Titles and headings are 600, navigation and labels are 500, text is 400.
+The docs use fewer sizes, so a page stays calm to read: 30 for the title, 20 for sections, 16 for smaller headings, 15 for text, 14 for code, tables and navigation, 13 for sidebar group names, and 12 for tags. Titles and headings are 600, group names and labels are 500, text and links in the sidebar are 400. Text is a little softer than the headings. The page sits on a light sheet (surface), and the top bar and sidebar on the page color around it.
 
 Components use `font-sans`, so they inherit the host app's fonts. ButterUI's fonts are only used on the website.
+
+## Header
+
+On the home page the header is a small pill on top of the butter. It is solid: near black in dark, like the app under it, and white in light. A see-through dark bar turns brown on gold. The site starts in the theme of the person's device. One button switches it, remembers the choice, and shows a sun in light and a moon in dark. Every other page has the same links in a bar across the top.
 
 ## Tokens
 

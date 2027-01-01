@@ -5,15 +5,23 @@ description: Components that make your React app feel finished. Ready to use, an
 ---
 
 import { Compass, MessageSquareMore, MousePointerClick, TextCursorInput } from "lucide-react";
+import NotificationPreview from "@/components/notification-inbox/examples/preview";
+import { ComponentPreview } from "@/mdx/preview/component-preview";
 import { Questions } from "@/mdx/questions";
 
-Most apps start with a UI kit, and it covers the buttons, inputs and dialogs. Then the product needs something the kit doesn't have, such as an inbox for notifications or a chat that follows a live answer. ButterUI is a collection of those components.
+Most apps start with a UI kit, and it covers the buttons, inputs and dialogs. Then you need something the kit doesn't have, such as an inbox for notifications, or a chat that follows an answer while it's being written. You can build it yourself, but it takes weeks to get right. ButterUI is a collection of those components.
 
-We only add one when real products need it, it's hard to build well, and it's difficult to find a finished one. **It is not a set of building blocks.** Keep the kit you have, and add ButterUI next to it.
+We add a component only when real products need it and it's hard to build well. **ButterUI is not a set of building blocks**, so keep the kit you have and use the two side by side.
+
+Here's one of them, the [notification inbox](/docs/components/notification-inbox). Send a notification, then open the bell.
+
+<ComponentPreview path="components/notification-inbox/examples/preview.tsx">
+  <NotificationPreview />
+</ComponentPreview>
 
 ## Find a component
 
-Start with what you need. Each group opens the gallery, where every component is live and you can search.
+Start with what you need. Each group opens the gallery, where you can try every component.
 
 <Cards>
   <Card icon={<MousePointerClick />} title="Buttons" href="/components#buttons">
@@ -32,36 +40,29 @@ Start with what you need. Each group opens the gallery, where every component is
 
 Not sure yet? [See all components](/components).
 
-## Why ButterUI
-
-These components look simple, and the details take weeks. The keyboard, screen readers, phones, very long content, and motion that never gets in the way. They get cut when a deadline is close, and they are what make an app feel finished. Here they're done.
-
 ## Principles
 
-- **Complete.** Each one solves a whole problem, including errors, empty and very long content, fast and slow networks, and people who click twice.
-- **Your app stays in charge.** Components handle the interface and its states. Your app keeps its data and requests, so they work with `fetch`, server actions, React Query or anything else.
-- **Yours to change.** There's no package to install. Copy a few small files into your project, and edit them as you like.
-- **Accessible.** Native HTML elements, [WAI-ARIA](https://www.w3.org/WAI/ARIA/apg/) patterns, keyboard support, a clear focus ring, 44px tap areas and WCAG 2.2 AA contrast. Screen readers hear each change without losing their place.
-- **Motion with a purpose.** Springs show what changed, and an interrupted animation turns back from where it is. Movement uses `transform` and `opacity`, with small paint-only touches such as a progress ring. With reduced motion on, things change at once.
-- **Themeable.** Set a short list of CSS variables once, and every component matches. See [Theming](/docs/theming).
-- **Tested.** Each state is tested on React 18 and 19 and in a real browser, with accessibility checks. Before a release, each component is copied into a new Next.js app and built.
+- **Complete.** Each component solves a whole problem. That includes the parts people forget, such as errors, empty lists, very long names, slow networks, phones, and people who click twice.
+- **Your app stays in charge.** Components handle what people see. Your app keeps its own data and requests, so it doesn't matter if you use `fetch`, server actions or React Query.
+- **Yours to change.** There's no package to install. You copy a few small files into your project and edit them as you like. Your colors are set [in one place](/docs/theming).
+- **Made for everyone.** Components work with a keyboard, a screen reader and reduced motion, and follow WCAG 2.2 AA. We test them in a real browser, on React 18 and 19. See [Accessibility](/docs/accessibility).
 
 ## Ready for AI tools
 
-Every page is also Markdown with the full code, so Cursor, Claude Code or Copilot can add a component for you. Use "Copy page" at the top of a page, or start from [/llms.txt](/llms.txt).
+Every page is also plain text with the full code, so tools such as Cursor, Claude Code or Copilot can add a component for you. [Use with AI](/docs/use-with-ai) shows what to paste.
 
 ## Requirements
 
 - React 18 or 19.
 - Tailwind CSS 4.
 
-ButterUI works in any React setup that uses Tailwind CSS, such as Next.js or Vite.
+ButterUI works in any React setup that uses Tailwind CSS, such as Next.js or Vite. On something else, such as Vue or Tailwind CSS 3, an AI tool can [write your own version](/docs/use-with-ai#use-it-without-react-or-tailwind-css-4) from our code.
 
 ## Questions
 
 <Questions />
 
-Something else on your mind? Email [hello@butterui.dev](mailto:hello@butterui.dev).
+Something else on your mind? Email [hello@butterui.dev](mailto:hello@butterui.dev). If you found a security problem, please [tell us privately](https://github.com/Marhatta/butterui/security/advisories/new) instead of opening an issue.
 
 ## Next steps
 

@@ -7,9 +7,14 @@
       "title": "Notification inbox",
       "description": "A bell with an unread count, and a panel where people read, filter and clear their notifications.",
       "registryDependencies": [
-        "marhatta/butterui/setup",
-        "marhatta/butterui/use-controllable-state",
-        "marhatta/butterui/use-sheet-scroll-lock"
+        "https://butterui.dev/r/setup.json",
+        "https://butterui.dev/r/panel.json",
+        "https://butterui.dev/r/safe-href.json",
+        "https://butterui.dev/r/use-controllable-state.json",
+        "https://butterui.dev/r/use-modal-dialog.json",
+        "https://butterui.dev/r/use-panel-place.json",
+        "https://butterui.dev/r/use-sheet-drag.json",
+        "https://butterui.dev/r/use-sheet-scroll-lock.json"
       ],
       "dependencies": ["motion", "lucide-react"],
       "files": [
@@ -67,11 +72,6 @@
           "path": "notification-header.tsx",
           "type": "registry:file",
           "target": "components/butterui/notification-inbox/notification-header.tsx"
-        },
-        {
-          "path": "notification-href.ts",
-          "type": "registry:file",
-          "target": "components/butterui/notification-inbox/notification-href.ts"
         },
         {
           "path": "notification-inbox.tsx",
@@ -164,29 +164,14 @@
           "target": "components/butterui/notification-inbox/use-keep-focus.ts"
         },
         {
-          "path": "use-modal-dialog.ts",
-          "type": "registry:file",
-          "target": "components/butterui/notification-inbox/use-modal-dialog.ts"
-        },
-        {
           "path": "use-now.ts",
           "type": "registry:file",
           "target": "components/butterui/notification-inbox/use-now.ts"
         },
         {
-          "path": "use-panel-place.ts",
-          "type": "registry:file",
-          "target": "components/butterui/notification-inbox/use-panel-place.ts"
-        },
-        {
           "path": "use-row-swipe.ts",
           "type": "registry:file",
           "target": "components/butterui/notification-inbox/use-row-swipe.ts"
-        },
-        {
-          "path": "use-sheet-drag.ts",
-          "type": "registry:file",
-          "target": "components/butterui/notification-inbox/use-sheet-drag.ts"
         }
       ],
       "docs": "How to use it: https://butterui.dev/docs/components/notification-inbox"

@@ -4,75 +4,141 @@ title: Theming
 description: Set your colors and corners once. Every component follows.
 ---
 
-ButterUI components never use fixed colors. They read a short list of CSS variables, called tokens, that you add once during [Installation](/docs/installation). Change a token, and every component in your app updates. You don't need to edit component files or pass class names.
+All components take their colors and corners from CSS variables. Change a variable, and every component in your app follows.
 
-## Change the brand color
+## Use your own color
 
-Open your global CSS file and set these tokens to your brand color.
+Open your global CSS file and add this below the `tokens.css` import. It turns everything gold into blue:
 
-```css
+```css title="app/globals.css"
+@import "tailwindcss";
+@import "../components/butterui/tokens.css";
+
 :root {
-  --butterui-primary: #2563eb; /* Fill of the main action */
-  --butterui-primary-foreground: #ffffff; /* Text on top of it */
-  --butterui-accent-fill: #2563eb; /* Spinners, ticks and progress */
-  --butterui-accent: #1d4ed8; /* Small text and links */
-  --butterui-ring: #2563eb; /* Focus outline */
+  --butterui-primary: #2f5bea; /* Main buttons */
+  --butterui-primary-foreground: #ffffff; /* Text on main buttons */
+  --butterui-accent: #2f5bea; /* Small text and links */
+  --butterui-accent-fill: #2f5bea; /* Spinners, ticks and progress */
+  --butterui-ring: #2f5bea; /* Keyboard focus outline */
 }
 ```
 
-Every component now uses your color.
+Pick a color that people can read. Small text needs a contrast of at least 4.5:1 with the color behind it, and the focus outline needs 3:1.
 
-## Change the corners
+## Use your own corners
 
-`--butterui-radius` sets how round corners are. Use `0` for square corners.
+One variable sets how round the corners are. A bigger number is rounder, and `0rem` is square.
 
 ```css
 :root {
-  --butterui-radius: 0.75rem;
+  --butterui-radius: 0.25rem;
 }
 ```
 
 ## Dark mode
 
-Dark values live in the `.dark` block. Add the `dark` class to `<html>`, or to any element, and everything inside switches. If you already use a theme library that sets `.dark`, it works as is.
+Components use their dark colors when `<html>` has the `dark` class. Most theme libraries, such as `next-themes`, can set it for you. Put your dark colors under `.dark`, and make them lighter so they stand out:
 
 ```css
 .dark {
-  --butterui-primary: #60a5fa;
-  --butterui-primary-foreground: #0b1220;
-  --butterui-accent-fill: #60a5fa;
-  --butterui-accent: #93c5fd;
-  --butterui-ring: #60a5fa;
+  --butterui-primary: #8ba6ff;
+  --butterui-primary-foreground: #0c0c0b;
+  --butterui-accent: #8ba6ff;
+  --butterui-accent-fill: #8ba6ff;
+  --butterui-ring: #8ba6ff;
 }
 ```
 
-## Tokens
+## All the variables
 
-| Token                           | Used for                                         |
-| ------------------------------- | ------------------------------------------------ |
-| `--butterui-background`         | The page, behind everything else.                |
-| `--butterui-surface`            | Cards, popovers and dialogs.                     |
-| `--butterui-raised`             | Hover states, tracks and chips.                  |
-| `--butterui-foreground`         | Default text and icons.                          |
-| `--butterui-primary`            | The main action, such as a Save button.          |
-| `--butterui-primary-foreground` | Text and icons on top of primary.                |
-| `--butterui-danger`             | Errors and failed actions.                       |
-| `--butterui-success`            | Finished and successful actions.                 |
-| `--butterui-muted`              | Secondary text, such as hints and descriptions.  |
-| `--butterui-border`             | Dividers and decorative borders.                 |
-| `--butterui-accent`             | Small highlighted text and links.                |
-| `--butterui-accent-fill`        | Progress bars and other large accents.           |
-| `--butterui-ring`               | The keyboard focus outline.                      |
-| `--butterui-radius`             | Corner radius.                                   |
+These are our own values. Copy the lines you want to change, and leave out the rest.
 
-Text tokens should keep at least 4.5:1 contrast with the background they sit on, and the ring at least 3:1. Check your colors with a contrast checker when you change them.
+```css
+:root {
+  --butterui-background: #f7f5f0; /* The page */
+  --butterui-surface: #fffefb; /* Cards, popovers and dialogs */
+  --butterui-raised: #efece4; /* Hover states, tracks and chips */
+  --butterui-foreground: #1c1a16; /* Text and icons */
+  --butterui-primary: #e6ad14; /* The main action, such as a Save button */
+  --butterui-primary-foreground: #1c1a16; /* Text on top of primary */
+  --butterui-danger: #8f2414; /* Errors */
+  --butterui-success: #2e7d32; /* Finished actions */
+  --butterui-muted: #6b675e; /* Hints and descriptions */
+  --butterui-border: rgb(60 45 10 / 0.09); /* Dividers */
+  --butterui-accent: #8f6000; /* Small text and links */
+  --butterui-accent-fill: #e6ad14; /* Spinners, ticks and progress */
+  --butterui-ring: #a67800; /* The keyboard focus outline */
+  --butterui-radius: 0.5rem; /* Corners */
+}
+
+.dark {
+  --butterui-background: #0c0c0b;
+  --butterui-surface: #131312;
+  --butterui-raised: #1d1d1a;
+  --butterui-foreground: #f3f1ec;
+  --butterui-primary: #efcb68;
+  --butterui-primary-foreground: #0c0c0b;
+  --butterui-danger: #ffb4a5;
+  --butterui-success: #86d98f;
+  --butterui-muted: #938f86;
+  --butterui-border: rgb(255 248 230 / 0.08);
+  --butterui-accent: #efcb68;
+  --butterui-accent-fill: #efcb68;
+  --butterui-ring: #efcb68;
+}
+```
+
+Check that people can still read the text when you change a color. Text needs a contrast of at least 4.5:1 with the color behind it, and the focus outline needs 3:1.
+
+## Change one part of a component
+
+Tokens change every component. Sometimes you want to change only one small thing, such as the gold dot on the changelog button. Pieces like that are small components too. Import the dot, give it your own classes, and pass it back:
+
+```tsx
+import {
+  ChangelogDot,
+  ChangelogWidget,
+} from "@/components/butterui/changelog-widget/changelog-widget";
+
+<ChangelogWidget
+  entries={entries}
+  dot={<ChangelogDot className="bg-blue-600" />} // [!code highlight]
+/>
+```
+
+Your classes win over ours, so you only write what's different. Each component's page lists its parts under Styling.
+
+If you want that dot to be blue everywhere, open `changelog-dot.tsx` and change it there. The file is in your project, and it's yours.
+
+## Match your shadcn/ui theme
+
+If you use shadcn/ui, you already have colors. Point our tokens at yours, and ButterUI follows your theme in light and dark.
+
+```css
+:root,
+.dark {
+  --butterui-background: var(--background);
+  --butterui-surface: var(--card);
+  --butterui-raised: var(--muted);
+  --butterui-foreground: var(--foreground);
+  --butterui-primary: var(--primary);
+  --butterui-primary-foreground: var(--primary-foreground);
+  --butterui-danger: var(--destructive);
+  --butterui-muted: var(--muted-foreground);
+  --butterui-border: var(--border);
+  --butterui-accent: var(--primary);
+  --butterui-accent-fill: var(--primary);
+  --butterui-ring: var(--ring);
+  --butterui-radius: var(--radius);
+}
+```
+
+`--butterui-accent` is the color of small text. If your primary color is light, pick a darker one there, so people can read it.
 
 ## Icons
 
-Components use icons from [Lucide](https://lucide.dev), through the `lucide-react` package you install during [Installation](/docs/installation). Icons take their color from the text around them.
-
-To use another icon set, change the icon imports at the top of the component file. Most components use two or three icons.
+Icons come from [Lucide](https://lucide.dev), and take their color from the text around them. To use another icon set, change the imports at the top of the component's file. Most components use only two or three.
 
 ## Tailwind classes
 
-The tokens also create Tailwind classes, such as `bg-butterui-primary` and `text-butterui-muted`. Use them in your own code to match the components.
+The tokens are also Tailwind classes, such as `bg-butterui-primary` and `text-butterui-muted`. Use them in your own code when something should match.

@@ -23,10 +23,10 @@ End with the fails and not-checked items as a short list of what to do next.
 
 ## Items
 
-1. **Docs match.** The docs page describes what the code does: props, states, keys, motion. Check by hand.
+1. **Docs match.** The docs page describes what the code does: props, states, keys, motion. Check by hand. Then read it aloud, as the `docs-voice` skill says, and quote any line that sounds like a list of facts.
 2. **All states.** Every status has a test in `<name>.test.tsx`. Run `pnpm test` and quote the result. Then force slow (5 s+) and failing paths in `/lab/<name>` and screenshot each.
 3. **Async states** (if async). The component shows each status the app passes in and blocks presses while busy.
-4. **Keyboard and screen reader.** Walk the key map in the browser. `<name>.browser.test.tsx` runs axe in light and dark; quote the result. Check live-region announcements with VoiceOver or the accessibility tree.
+4. **Keyboard and screen reader.** Walk the key map in the browser. `<name>.browser.test.tsx` runs axe in light and dark; quote the result. Axe can't tell that a meaning is missing, so read the accessibility tree too, in every state, and quote it: each control has a name, and everything people see (a bar, a color, an icon) is also said in words. Read those words as someone who doesn't know the code. "Pressed" for an app that is open is wrong, "open" is right. Check live-region announcements with VoiceOver or the accessibility tree.
 5. **Targets and focus.** Interactive targets at least 44px. Focus ring visible in both themes. The browser test covers both; quote it.
 6. **Reduced motion.** Fast tests and the browser test cover it. Also run through every transition with the OS setting on and screenshot one. Nothing essential lost.
 7. **Light and dark at 320, 768 and 1280.** Six screenshots.
@@ -35,9 +35,9 @@ End with the fails and not-checked items as a short list of what to do next.
 10. **Throttled CPU.** 4x throttle in DevTools, run the main transitions, note any dropped frames.
 11. **Types and lint.** `pnpm typecheck` and `pnpm lint` clean. No `any`, no unexplained `as`.
 12. **React 18 and 19.** `pnpm test` runs both; `pnpm typecheck` checks React 18's types.
-13. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
-14. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token.
-15. **Docs and index.** Docs page exists, with `<UseWhen>` after the preview, and the component is listed in the docs navigation. If it changes shape on a phone, the docs preview has the Desktop / Phone switch: open "Phone", use it, and take a screenshot.
+13. **Fresh-app copy.** `pnpm check:fresh` copies the files into a clean Next.js app and builds it. It adds all items together, so if the component has more than one, `tests/registry.test.ts` is what shows that each comes with everything it imports. `pnpm check:llms` checks the AI Markdown. CI runs both; run them yourself before saying done.
+14. **Theming.** Override only `--butterui-*` in the demo and confirm it looks right. The browser test checks one token. If the component has parts, paste the "Restyle one part" code from its page and take a screenshot, so you know the classes win.
+15. **Docs and index.** Docs page exists, with `<UseWhen>` after the preview, and the component is listed in the docs navigation. Its tile on `/components` is easy to read in light, dark and at phone size. If it changes shape on a phone, the docs preview has the Desktop / Phone switch: open "Phone", use it, and take a screenshot. The changelog has an entry, and its picture shows the whole component, as the `new-component` skill says.
 16. **Useful enough.** The "Is it useful enough?" part of the `library-review` skill was answered for this version. Quote the answer. Every must-have feature is built, or the maintainer chose to leave it out.
 17. **Looked at and used.** The "Did you look at it and use it?" part of the `library-review` skill was done for this version, and its must-haves are built.
 18. **Explainable.** List the files and offer to walk the person you're working with through any they want. They mark this one, not you.

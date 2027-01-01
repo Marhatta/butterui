@@ -11,6 +11,24 @@
       "@/components/butterui/hooks/use-controllable-state": [
         "../../components/shared/hooks/use-controllable-state/use-controllable-state.ts"
       ],
+      "@/components/butterui/hooks/use-modal-dialog": [
+        "../../components/shared/hooks/use-modal-dialog/use-modal-dialog.ts"
+      ],
+      "@/components/butterui/hooks/use-panel-place": [
+        "../../components/shared/hooks/use-panel-place/use-panel-place.ts"
+      ],
+      "@/components/butterui/hooks/use-sheet-drag": [
+        "../../components/shared/hooks/use-sheet-drag/use-sheet-drag.ts"
+      ],
+      "@/components/butterui/panel": [
+        "../../components/shared/panel/panel.tsx"
+      ],
+      "@/components/butterui/panel-header": [
+        "../../components/shared/panel/panel-header.tsx"
+      ],
+      "@/components/butterui/safe-href": [
+        "../../components/shared/safe-href/safe-href.ts"
+      ],
       "@/components/butterui/hooks/use-sheet-scroll-lock": [
         "../../components/shared/hooks/use-sheet-scroll-lock/use-sheet-scroll-lock.ts"
       ],

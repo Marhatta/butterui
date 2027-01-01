@@ -1,15 +1,8 @@
 import { asMarkdown } from "fumadocs-core/server";
-import {
-  CodeBlockTab,
-  CodeBlockTabs,
-  CodeBlockTabsList,
-  CodeBlockTabsTrigger,
-} from "fumadocs-ui/components/codeblock";
 import { ServerCodeBlock } from "fumadocs-ui/components/codeblock.rsc";
 import type { ReactNode } from "react";
 import { readSource, readSourceAsMarkdown } from "@/lib/read-source";
-import { DevicePreview } from "./device-preview";
-import { PreviewStage } from "./preview-stage";
+import { PreviewBox } from "./preview-box";
 
 /**
  * A live example with Preview and Code tabs. `path` is the example file, and
@@ -36,29 +29,19 @@ export async function ComponentPreview({
   if (asMarkdown()) return readSourceAsMarkdown(path);
 
   const { code, lang } = await readSource(path);
-  // "components/dock/examples/preview.tsx" becomes "/preview/dock".
-  const phoneUrl = `/preview/${path.split("/")[1]}`;
+  // "dock" in "components/dock/examples/preview.tsx".
+  const component = path.split("/")[1];
 
   return (
-    <CodeBlockTabs defaultValue="preview" className="not-prose my-6">
-      <CodeBlockTabsList>
-        <CodeBlockTabsTrigger value="preview">Preview</CodeBlockTabsTrigger>
-        <CodeBlockTabsTrigger value="code">Code</CodeBlockTabsTrigger>
-      </CodeBlockTabsList>
-      <CodeBlockTab value="preview">
-        <PreviewStage className={className}>
-          {phone ? (
-            <DevicePreview phoneUrl={phoneUrl} phoneNote={phoneNote}>
-              {children}
-            </DevicePreview>
-          ) : (
-            children
-          )}
-        </PreviewStage>
-      </CodeBlockTab>
-      <CodeBlockTab value="code">
-        <ServerCodeBlock code={code} lang={lang} />
-      </CodeBlockTab>
-    </CodeBlockTabs>
+    <PreviewBox
+      code={<ServerCodeBlock code={code} lang={lang} />}
+      phoneUrl={phone ? `/preview/${component}` : undefined}
+      phoneNote={phoneNote}
+      // A tour draws over the whole page, so it can't have colors of its own.
+      hasThemeSwitch={component !== "product-tour"}
+      className={className}
+    >
+      {children}
+    </PreviewBox>
   );
 }

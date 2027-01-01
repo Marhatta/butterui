@@ -8,6 +8,8 @@ import { z } from "zod";
 
 const schema = pageSchema.extend({
   status: z.literal("new").optional(),
+  // Components to show at the end of the page, by folder name.
+  related: z.array(z.string()).optional(),
 });
 
 // Remembers the package manager someone picks, across code blocks and pages.

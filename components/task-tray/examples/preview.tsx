@@ -1,26 +1,47 @@
 "use client";
 
+import { FileTextIcon, FilmIcon, ImageIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { type Task, TaskTray } from "@/components/task-tray/task-tray";
 
-/** One upload running and one that failed, so two states show at once. */
+// In MB.
+const VIDEO_SIZE = 42;
+
+/** Three uploads, each in another state. */
 function startTasks(): Task[] {
   return [
     {
-      id: "brand-kit.zip",
-      name: "brand-kit.zip",
+      id: "launch-video",
+      name: "Launch.mp4",
+      icon: <FilmIcon />,
       status: "pending",
       progress: 40,
     },
     {
-      id: "invoice.pdf",
-      name: "invoice.pdf",
+      id: "press-kit",
+      name: "Press kit.pdf",
+      icon: <FileTextIcon />,
       status: "error",
       progress: 18,
-      error: "Upload failed",
+      error: "Offline",
+    },
+    {
+      id: "team-photo",
+      name: "Team photo.jpg",
+      icon: <ImageIcon />,
+      status: "success",
     },
   ];
 }
+
+/** Such as "18 of 42 MB". Only the video is ever on its way for long. */
+const withSize = (task: Task): Task =>
+  task.status === "pending" || task.status === "paused"
+    ? {
+        ...task,
+        detail: `${Math.round(((task.progress ?? 0) / 100) * VIDEO_SIZE)} of ${VIDEO_SIZE} MB`,
+      }
+    : task;
 
 const isWorking = (task: Task) =>
   task.status === "pending" || task.status === "paused";
@@ -61,7 +82,7 @@ export default function TaskTrayPreview() {
   return (
     <div className="w-full max-w-sm">
       <TaskTray
-        tasks={tasks}
+        tasks={tasks.map(withSize)}
         onPause={(task) => change(task.id, { status: "paused" })}
         onResume={(task) => change(task.id, { status: "pending" })}
         onCancel={(task) => change(task.id, { status: "canceled" })}
@@ -71,7 +92,7 @@ export default function TaskTrayPreview() {
         }
         autoCollapse={false}
         // The list scrolls past this height.
-        maxHeight={150}
+        maxHeight={190}
       />
     </div>
   );

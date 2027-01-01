@@ -33,6 +33,9 @@ export function useGhostSuggestion(
     // Plain JavaScript and JSON often send null for "none".
     suggestion ?? undefined,
   );
+  // What was just added, so screen readers can say it. The browser stays quiet
+  // when words land in a field that nobody typed.
+  const [justAdded, setJustAdded] = useState("");
   const shownSuggestion = canSuggest && !isLocked ? remainingText : "";
 
   function checkField(event: SyntheticEvent) {
@@ -59,6 +62,7 @@ export function useGhostSuggestion(
   function acceptWords(words: string) {
     if (!fieldRef.current) return;
     const addedText = insertAtEnd(fieldRef.current, words);
+    setJustAdded(addedText ? addedText.trim() : "");
     if (addedText) onAccept?.(addedText);
   }
 
@@ -74,6 +78,7 @@ export function useGhostSuggestion(
 
   function handleKeyDown(event: KeyboardEvent) {
     const field = fieldRef.current;
+    setJustAdded("");
     if (!shownSuggestion || !field || event.target !== field) return;
     const action = ghostActionFor(event, field);
     if (!action) return;
@@ -92,6 +97,7 @@ export function useGhostSuggestion(
   return {
     shownSuggestion,
     spokenSuggestion,
+    justAdded,
     acceptAll,
     // For the element around the field, so the field's own handlers run first.
     handlers: {

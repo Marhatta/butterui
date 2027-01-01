@@ -101,7 +101,7 @@ export default function ProductTourWaitForApp() {
           <p className="font-semibold text-2xl tracking-tight">
             Slow mornings, good coffee.
           </p>
-          <p className="text-butterui-muted">Open every day from 7 to 4.</p>
+          <p>Open every day from 7 to 4.</p>
           <span className="mt-2 rounded-full bg-butterui-foreground px-4 py-1.5 font-medium text-butterui-surface text-xs">
             See the menu
           </span>

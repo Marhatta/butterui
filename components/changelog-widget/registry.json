@@ -1,0 +1,169 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "changelog-entry",
+      "type": "registry:item",
+      "title": "Changelog entry",
+      "description": "The pieces the changelog widget and the changelog feed share: entry types, dates, links, images and tags.",
+      "registryDependencies": [
+        "https://butterui.dev/r/setup.json",
+        "https://butterui.dev/r/safe-href.json"
+      ],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "changelog-dates.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-dates.ts"
+        },
+        {
+          "path": "changelog-empty.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-empty.tsx"
+        },
+        {
+          "path": "changelog-entry-content.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-entry-content.tsx"
+        },
+        {
+          "path": "changelog-image.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-image.tsx"
+        },
+        {
+          "path": "changelog-link.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-link.tsx"
+        },
+        {
+          "path": "changelog-styles.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-styles.ts"
+        },
+        {
+          "path": "changelog-tag.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-tag.tsx"
+        },
+        {
+          "path": "changelog-types.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-types.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/changelog-widget"
+    },
+    {
+      "name": "changelog-widget",
+      "type": "registry:item",
+      "title": "Changelog widget",
+      "description": "A \"What's new\" button with a dot when something is new, and a panel with the latest updates.",
+      "registryDependencies": [
+        "https://butterui.dev/r/changelog-entry.json",
+        "https://butterui.dev/r/panel.json",
+        "https://butterui.dev/r/use-controllable-state.json",
+        "https://butterui.dev/r/use-modal-dialog.json",
+        "https://butterui.dev/r/use-panel-place.json",
+        "https://butterui.dev/r/use-sheet-drag.json",
+        "https://butterui.dev/r/use-sheet-scroll-lock.json"
+      ],
+      "dependencies": ["motion", "lucide-react"],
+      "files": [
+        {
+          "path": "changelog-button.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-button.tsx"
+        },
+        {
+          "path": "changelog-content.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-content.tsx"
+        },
+        {
+          "path": "changelog-dot.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-dot.tsx"
+        },
+        {
+          "path": "changelog-error.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-error.tsx"
+        },
+        {
+          "path": "changelog-footer.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-footer.tsx"
+        },
+        {
+          "path": "changelog-header.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-header.tsx"
+        },
+        {
+          "path": "changelog-item.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-item.tsx"
+        },
+        {
+          "path": "changelog-list.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-list.tsx"
+        },
+        {
+          "path": "changelog-new.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-new.ts"
+        },
+        {
+          "path": "changelog-skeleton.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-skeleton.tsx"
+        },
+        {
+          "path": "changelog-widget.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-widget.tsx"
+        },
+        {
+          "path": "use-auto-open.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/use-auto-open.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/changelog-widget"
+    },
+    {
+      "name": "changelog-feed",
+      "type": "registry:item",
+      "title": "Changelog feed",
+      "description": "A full page for your changelog: entries grouped by month, in cards that match the changelog widget panel.",
+      "registryDependencies": ["https://butterui.dev/r/changelog-entry.json"],
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "changelog-feed.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-feed.tsx"
+        },
+        {
+          "path": "changelog-feed-item.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-feed-item.tsx"
+        },
+        {
+          "path": "changelog-month.tsx",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-month.tsx"
+        },
+        {
+          "path": "changelog-months.ts",
+          "type": "registry:file",
+          "target": "components/butterui/changelog-widget/changelog-months.ts"
+        }
+      ],
+      "docs": "How to use it: https://butterui.dev/docs/components/changelog-widget"
+    }
+  ]
+}

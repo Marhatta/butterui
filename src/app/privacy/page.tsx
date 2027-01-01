@@ -71,7 +71,8 @@ export default function PrivacyPage() {
         <h2 className={headingClass}>Stored in your browser</h2>
         <p className={textClass}>
           If you switch between light and dark, your browser remembers the
-          choice. It stays on your device.
+          choice. It also remembers the newest update you saw under "What's
+          new". Both stay on your device.
         </p>
 
         <h2 className={headingClass}>Search</h2>

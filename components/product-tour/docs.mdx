@@ -3,6 +3,7 @@ icon: Route
 title: Product tour
 description: Shows people around your app, one lit part at a time, with steps they do themselves.
 status: new
+related: [changelog-widget, dock]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -16,10 +17,10 @@ import ProductTourInADialog from "./examples/in-a-dialog";
 import ProductTourLongReport from "./examples/long-report";
 import ProductTourPageStaysUsable from "./examples/page-stays-usable";
 import ProductTourPrepare from "./examples/prepare";
-import ProductTourWaitForApp from "./examples/wait-for-app";
 import ProductTourResume from "./examples/resume";
-import ProductTourSkip from "./examples/skip";
 import ProductTourRichContent from "./examples/rich-content";
+import ProductTourSkip from "./examples/skip";
+import ProductTourWaitForApp from "./examples/wait-for-app";
 import ProductTourWhatsNew from "./examples/whats-new";
 
 <ComponentPreview path="components/product-tour/examples/preview.tsx" phone phoneNote="On a small screen the card is a sheet. Open this page on your phone to try it.">
@@ -28,20 +29,29 @@ import ProductTourWhatsNew from "./examples/whats-new";
 
 <UseWhen
   use="People need to do a few things in a row before your app is useful, or a new feature is easy to miss."
-  avoid="One label or hint would do, or the page only makes sense with a tour. Make the page clearer first."
+  avoid={[
+    "You only want to say that something is new.",
+    "One label or hint would do.",
+    "The page only makes sense with a tour.",
+  ]}
 />
 
-The light moves from one part of the page to the next, and a card says what each part is for. A step can wait until people press the button or fill in the field themselves. It can also open a menu or a tab first. On a phone the card is a sheet.
+## Features
 
-The component shows the tour. Your app decides when to start it, and remembers who has seen it.
+- A light moves from part to part, and a card says what each one is for.
+- Steps can wait until people press the button or fill in the field themselves.
+- Can open a menu or a tab before a step.
+- Takes pictures, videos and your own buttons.
+- Works on top of dialogs, and turns into a sheet on a phone.
+- Your app decides when to start it, and remembers who has seen it.
 
-## Get the code
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/product-tour
+npx shadcn@latest add https://butterui.dev/r/product-tour.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -58,7 +68,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -69,7 +79,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -433,7 +443,7 @@ Save this as `components/butterui/product-tour/use-latest.ts`. It keeps the newe
 </Step>
 <Step>
 
-### Shared hooks
+### Shared hooks [!toc]
 
 These files are shared between ButterUI components, such as the notification inbox. If you already copied one for another component, skip it.
 
@@ -471,14 +481,14 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-You mark parts of your page, write a step for each one, and add a button that opens the tour.
+There are three steps. You mark the parts of your page you want to show, write a tour step for each one, and add a button that starts it.
 
 <Steps>
 <Step>
 
-### Mark the parts of your page
+### Mark the parts of your page [!toc]
 
-Give each element you want to show an `id`. These are your own elements, wherever they already are.
+Give each of those elements an `id`. They are your own elements, and they stay where they are.
 
 ```tsx title="app/invoices/page.tsx"
 <button id="new-invoice">New invoice</button>
@@ -489,9 +499,9 @@ Give each element you want to show an `id`. These are your own elements, whereve
 </Step>
 <Step>
 
-### Write the steps and a button
+### Write the steps and a button [!toc]
 
-Make one file for your tour. Each step has a `target`, which is the `id` from above with a `#` in front.
+Make a file for your tour, with the steps and the button. Each step has a `target`, which is the `id` from above with a `#` in front.
 
 ```tsx title="components/app-tour.tsx"
 "use client";
@@ -536,14 +546,14 @@ export function AppTour() {
 }
 ```
 
-The first step has no `target`, so it shows in the middle of the screen.
+The first step has no `target`, because it only says hello. It shows in the middle of the screen.
 
 </Step>
 <Step>
 
-### Add it to the page
+### Add it to the page [!toc]
 
-Put `AppTour` where you want the button, on the page with the marked elements.
+Put `AppTour` where you want the button. It has to be on the page that has the marked elements.
 
 ```tsx title="app/invoices/page.tsx"
 import { AppTour } from "@/components/app-tour";
@@ -554,14 +564,14 @@ import { AppTour } from "@/components/app-tour";
 </header>
 ```
 
-Press "Take the tour". The welcome shows first, then the light moves to your button and your list.
+Now press "Take the tour". You see the welcome first, and then the light moves to your button and your list.
 
 </Step>
 <Step>
 
-### Open it by itself for new people
+### Open it by itself for new people [!toc]
 
-The tour doesn't remember who has seen it, so your app does. This opens it on the first visit, and saves in the browser that it was closed.
+You probably want new people to see the tour without looking for the button. The tour doesn't remember who has seen it, so your app has to. This version opens on the first visit, and saves in the browser that it was closed.
 
 ```tsx title="components/app-tour.tsx"
 "use client";
@@ -602,16 +612,16 @@ export function AppTour() {
 }
 ```
 
-Another browser or phone shows the tour again. If people sign in, save it in their account instead: start with `useState(!user.hasSeenTour)`, and send your own request in `changeOpen`.
+Because it's saved in the browser, people see the tour again on their phone. If they sign in, save it in their account instead. Start with `useState(!user.hasSeenTour)`, and send your own request in `changeOpen`.
 
 </Step>
 </Steps>
 
-If a target isn't on the page yet, its step shows in the middle of the screen, and moves to the target when it appears. If a selector matches several elements, such as a phone menu and a desktop menu, the tour takes the first one people can see.
+Don't worry if a target isn't on the page yet. Its step shows in the middle of the screen, and moves to the target when it appears. If a selector matches several elements, such as a phone menu and a desktop menu, the tour takes the first one people can see.
 
 ## Examples
 
-That's a complete tour. Each example below adds one thing to it: try it first, then copy the lines under it into your own steps.
+You now have a complete tour. Each example below adds one thing to it, so pick what you need.
 
 | You want to | Use |
 | --- | --- |
@@ -619,23 +629,23 @@ That's a complete tour. Each example below adds one thing to it: try it first, t
 | Let people press or fill in something themselves | [`waitFor`](#steps-people-do-themselves) |
 | Go on when something in your app is done | [`waitFor` with a function](#wait-for-your-app) |
 | Open a menu or a tab before a step | [`prepare`](#get-the-page-ready) |
-| Go to another page during the tour | [`prepare` with your router](#another-page) |
+| Go to another page during the tour | [`prepare` with your router](#go-to-another-page) |
 | Show a video or a picture | [`media`](#video-pictures-and-links) |
 | Ask a question with your own buttons | [`actions` and `useTour`](#your-own-buttons) |
-| Let people go on where they left | [`step` and `onStepChange`](#go-on-later) |
-| Show where the tour is after Skip | [`onFinish`](#when-people-skip-it) |
+| Let people go on where they left | [`step` and `onStepChange`](#let-people-go-on-later) |
+| Show where the tour is after Skip | [`onFinish`](#show-where-the-tour-is-after-skip) |
 | Point out one new thing on a page people keep using | [One step with `focusMode={false}`](#keep-the-page-usable) |
 | Let people use the page during the tour | [`focusMode={false}`](#keep-the-page-usable) |
 
 ### In the middle of the screen
 
-Some news isn't about one place on the page, such as a welcome or "What's new". Leave out `target`, and the card stays in the middle. On a phone it's a sheet at the bottom.
+Some things aren't about one place on the page, such as a welcome or "What's new". Leave out `target`, and the card stays in the middle. On a phone it's a sheet at the bottom.
 
 <ComponentPreview path="components/product-tour/examples/whats-new.tsx">
   <ProductTourWhatsNew />
 </ComponentPreview>
 
-For a short message, use one step. The dots and "Skip tour" then go away by themselves.
+A short message needs only one step. The dots and "Skip tour" are hidden then, because there's nothing to skip.
 
 ```tsx
 <ProductTour
@@ -652,15 +662,21 @@ For a short message, use one step. The dots and "Skip tour" then go away by them
 />
 ```
 
-You can mix both kinds. A tour often starts in the middle, and then goes to the first target. For a question, such as "Delete this project?", use a dialog.
+You can mix both kinds in one tour. For a question, such as "Delete this project?", use a normal dialog instead.
 
 ### Steps people do themselves
 
-People remember what they did better than what they read. With `waitFor: "click"` the tour goes on when they press the target. Next works too: it presses the target for them, so nobody gets stuck. With `waitFor: "value"` Next stays locked until the field in the target is filled in. It uses the field's own rules, such as `type="email"` or `minLength`.
+People remember what they do better than what they read. With `waitFor`, a step stays until people press the button or fill in the field themselves.
 
-For a button that pays, deletes or sends something, use `waitFor: "click-only"`. The tour waits for a press, and Next never presses it for people. It only shows them where to press.
+| `waitFor` | The tour goes on when | Next |
+| --- | --- | --- |
+| `"click"` | People press the target | Presses the target for them |
+| `"click-only"` | People press the target | Shows them where to press |
+| `"value"` | People fill in the field, then press Next | Stays locked until the field is filled in |
 
-The card says what to do. Set `hint` to use your own words.
+<Callout type="warn" title="Buttons that pay, delete or send">
+  Use `"click-only"` for these, so Next never presses them for people. And write your steps in your code, not in text that other people can edit, because a step decides what Next presses.
+</Callout>
 
 <ComponentPreview path="components/product-tour/examples/do-it-yourself.tsx">
   <ProductTourDoItYourself />
@@ -684,17 +700,17 @@ const steps: TourStep[] = [
 ];
 ```
 
-Only the target can be pressed during these steps. The rest of the page waits. On the last step, Done only closes the tour, and doesn't press anything.
+With `"value"`, the field decides when it's filled in, by its own rules such as `type="email"` or `minLength`. Use `hint` to tell people what to do in your own words. On the last step, the Done button only closes the tour.
 
 ### Wait for your app
 
-Some steps are done when your app says so, such as when an invoice is sent. Give `waitFor` a function. Next stays locked until it returns `true`, and then the tour goes on by itself. Return `"pending"` while your app is working, and the card shows a spinner with "Working on it…".
+Sometimes a step is done when something happens in your app, such as an invoice that was sent. Give `waitFor` a function for that. The tour goes on when it returns `true`. While your app is still working, return `"pending"`, and the card shows a spinner.
 
 <ComponentPreview path="components/product-tour/examples/wait-for-app.tsx">
   <ProductTourWaitForApp />
 </ComponentPreview>
 
-Write these steps inside your component, so the function can read its state.
+Write these steps inside your component, so that the function can read its state.
 
 ```tsx
 // Your app changes this to "sending", and then to "sent".
@@ -711,13 +727,13 @@ const steps: TourStep[] = [
 ];
 ```
 
-The function runs on every frame, so only read a value in it. If the work fails, return `false`. The hint comes back, so people can try again. They can always skip the tour.
+The tour calls this function many times a second, so only read a value in it. If the work fails, return `false`. The hint comes back, and people can try again or skip the tour.
 
 ### Get the page ready
 
-Use `prepare` to change the page before a step, such as opening a menu or a tab. Return a function and it runs when people leave the step, in either direction.
+The part you want to show may be in a closed menu or another tab. Open it in `prepare`, which runs before the step. If you return a function, it runs when people leave the step, so you can close the menu again.
 
-If it takes time, such as loading data, return a promise. The card stays where it is, and the button that people pressed shows a spinner. On the first step, a small loading card shows. Go to "Your team" in this example to see it.
+If it takes a while, such as loading data, return a promise and the tour waits for it. The card stays where it is, and the button people pressed shows a spinner. Go to "Your team" in this example to see it.
 
 <ComponentPreview path="components/product-tour/examples/prepare.tsx">
   <ProductTourPrepare />
@@ -747,11 +763,11 @@ If it takes time, such as loading data, return a promise. The card stays where i
 }
 ```
 
-Nothing shows if it's done within 0.15 seconds, so a spinner never flashes. If the promise fails, the step shows anyway. A promise that never ends keeps loading, so give your request a time limit.
+If the promise fails, the step shows anyway. If it never ends, the card keeps loading, so give your request a time limit.
 
-### Another page
+### Go to another page
 
-Put the tour in a layout that stays when the page changes, such as `app/layout.tsx`, not in one of the pages. Go to the page in `prepare`. The card shows a spinner until the target is there, for up to 3 seconds.
+A tour can go from page to page. Put it in a layout that stays when the page changes, such as `app/layout.tsx`, and go to the next page in `prepare`. The card shows a spinner until the target is there, for up to 3 seconds.
 
 ```tsx
 const router = useRouter(); // From next/navigation, or your own router.
@@ -768,7 +784,7 @@ const steps: TourStep[] = [
 
 ### Video, pictures and links
 
-`media` goes above the title: a video, a picture, or anything else you can draw. `content` can hold links, a list or your own controls. A small video is hard to watch, so give that step more room with `className`. The email app at the top of this page has all of them.
+Use `media` for a video or a picture above the title. `content` can hold more than text, such as links, a list or your own controls. A small video is hard to watch, so make that step wider with `className`. The email app at the top of this page uses all of them.
 
 ```tsx
 {
@@ -783,21 +799,21 @@ const steps: TourStep[] = [
 }
 ```
 
-- Give a video or a picture its `width` and `height`. The card then has the right size before the file is there. To have a large picture ready in time, load it when the tour opens, such as with `new Image().src = "/large.webp"`.
+- Give a video or a picture its `width` and `height`, so the card has the right size before the file is there. A large picture can be ready in time if you load it when the tour opens, with `new Image().src = "/large.webp"`.
 - Give a video `controls` and captions, and let people start it. `preload="none"` with a `poster` loads nothing until they do.
-- A clip that starts by itself should have no sound, play once and take less than five seconds. Don't start it for people who asked for less motion.
+- If a clip has to start by itself, leave out the sound, play it once and keep it under five seconds. Don't start it for people who asked for less motion.
 
 ### Your own buttons
 
-Most steps have Back and Next. Sometimes you want to ask a question instead, such as "Light or dark?". Put your own buttons in `actions`, and they show in place of Back and Next.
+Most steps have Back and Next. Sometimes you want to ask something instead, such as "Light or dark?". Put your own buttons in `actions`, and they take the place of Back and Next.
 
-In this example, each button changes the look of the app, then goes to the next step.
+Here, each button changes the look of the app and then goes to the next step.
 
 <ComponentPreview path="components/product-tour/examples/rich-content.tsx">
   <ProductTourRichContent />
 </ComponentPreview>
 
-Your buttons need a way to move the tour. That's what the `useTour` hook is for. Call it in the component that holds your buttons, and it gives you functions such as `next`, `back`, `goTo` and `close`.
+Your buttons need a way to move the tour, and that's what the `useTour` hook is for. Call it in the component that holds your buttons. It gives you functions such as `next`, `back`, `goTo` and `close`.
 
 ```tsx
 import { TourButton, useTour } from "@/components/butterui/product-tour/product-tour";
@@ -824,11 +840,11 @@ const steps: TourStep[] = [
 ];
 ```
 
-`useTour` only works in a component that you put in a step's `actions`, `content` or `media`. Anywhere else, such as in the page that shows the tour, it throws an error. To open or move the tour from there, use the `open` and `step` props.
+`useTour` only works inside a step, in a component you put in `actions`, `content` or `media`. Anywhere else it throws an error. To open or move the tour from your page, use the `open` and `step` props.
 
-### Go on later
+### Let people go on later
 
-Every step has an `id`. Save it in `onStepChange`, and pass it as `step` or `defaultStep` to start there next time, on this page or another one. If that step is gone by then, the tour starts at the first one.
+People may stop halfway and come back tomorrow. Every step has an `id`, so save it in `onStepChange`, and pass it back as `step` the next time. If you've removed that step since, the tour starts at the first one.
 
 <ComponentPreview path="components/product-tour/examples/resume.tsx">
   <ProductTourResume />
@@ -853,9 +869,9 @@ const [step, setStep] = useState(user.tourStep ?? "welcome");
 />
 ```
 
-### When people skip it
+### Show where the tour is after Skip
 
-Most people who skip are only busy. Show them once where the tour is, with a second tour of one step. `onFinish` runs only when people get to the end, so those who saw it all don't get the tip.
+People who skip the tour may want it later. Show them once where to find it, with a second tour of only one step. `onFinish` runs when people get to the end, so those who saw everything don't get the tip.
 
 <ComponentPreview path="components/product-tour/examples/skip.tsx">
   <ProductTourSkip />
@@ -893,7 +909,7 @@ const [knowsTour, setKnowsTour] = useState(false); // Save this for each person.
 
 ### Keep the page usable
 
-Set `focusMode` to `false` to leave the page as it is: no dark layer, and everything can be pressed. The gold line still shows where to look.
+Normally the page goes dark and people can't press it. Set `focusMode` to `false` and the page stays as it is. The gold line still shows people where to look.
 
 <ComponentPreview path="components/product-tour/examples/page-stays-usable.tsx">
   <ProductTourPageStaysUsable />
@@ -905,12 +921,12 @@ Set `focusMode` to `false` to leave the page as it is: no dark layer, and everyt
 
 ## Real-world examples
 
-Each example is a small app that works.
+Each of these is a small app that works.
 
 <Tabs items={["First invoice", "New in a calendar", "Share dialog", "Weekly report"]}>
 <Tab value="First invoice">
 
-Someone's first day in an invoice app. They do every step themselves, and at the end they have sent an invoice.
+Someone's first day in an invoice app. They do every step themselves, and by the end they've sent an invoice.
 
 <ComponentPreview path="components/product-tour/examples/first-invoice.tsx">
   <ProductTourFirstInvoice />
@@ -919,7 +935,7 @@ Someone's first day in an invoice app. They do every step themselves, and at the
 </Tab>
 <Tab value="New in a calendar">
 
-A short tour for people who already know the app. They try the new part, and see at once what it does.
+A short tour for people who already know the app. They try the new part and see right away what it does.
 
 <ComponentPreview path="components/product-tour/examples/calendar.tsx">
   <ProductTourCalendar />
@@ -928,7 +944,7 @@ A short tour for people who already know the app. They try the new part, and see
 </Tab>
 <Tab value="Share dialog">
 
-The first time people press Share, the tour helps them inside the dialog. Escape closes the tour, and the dialog stays.
+The first time people press Share, a tour helps them inside the dialog. Escape closes the tour, and the dialog stays open.
 
 <ComponentPreview path="components/product-tour/examples/in-a-dialog.tsx">
   <ProductTourInADialog />
@@ -937,7 +953,7 @@ The first time people press Share, the tour helps them inside the dialog. Escape
 </Tab>
 <Tab value="Weekly report">
 
-Only the required props. The tour scrolls the report and the page to each part.
+The smallest version, with only the required props. The tour scrolls the report and the page to each part.
 
 <ComponentPreview path="components/product-tour/examples/long-report.tsx">
   <ProductTourLongReport />
@@ -1071,7 +1087,9 @@ A hook for your own buttons in a step. It works in a component that you put in `
 
 The card is a dialog. In focus mode, `Tab` stays inside it. On a step people do themselves, focus goes to the target, and `Tab` moves between the target and the card. When the tour closes, focus goes back to where it was.
 
-### Keyboard Interactions
+With reduced motion on, the light, the card and the page jump to their new place at once.
+
+### Keyboard Interactions [!toc]
 
 | Key                | Description                                                   |
 | ------------------ | ------------------------------------------------------------- |
@@ -1082,55 +1100,20 @@ The card is a dialog. In focus mode, `Tab` stays inside it. On a step people do 
 
 The arrow keys do nothing in a text field or on a video, or while Next is locked. Holding a key down goes one step, not to the end.
 
-### Screen readers
+### Screen readers [!toc]
 
 - Each step is read out when it shows: "Step 2 of 4", the title and the text.
 - A slow step is read as "Loading…", and work in your app as "Working on it…".
 - The dark layer, the gold line and the progress dots are hidden from them.
 
-### Size and contrast
+## Styling
 
-- Every button has a tap area of at least 44px.
-- The target has a line around it as well as light, so it's easy to find in dark mode.
+The light takes its corners from the element it's on, so there's nothing to set for it. Use `className` on the tour to style the card, or on one step to change only that one.
 
-## Security
-
-The tour makes no requests, stores nothing, and shows `title` and `content` as plain text unless you pass elements. It works with a strict Content Security Policy.
-
-- **It isn't a lock.** The dark page only stops presses by accident. Check on your server who may do what.
-- **Next can press your button.** With `waitFor: "click"`, Next presses the target for people. For a button that pays, deletes or gives someone access, use `waitFor: "click-only"`.
-- **Write the steps in your code.** If they come from a server or a URL, allow only targets you know. Someone who can change a `target` can choose what Next presses.
-- **Keep ids out of people's own content.** If people can post HTML with their own `id`, use a function as `target`, so the tour can't pick their element.
-
-## Motion
-
-The light starts as big as the screen, and closes in on the first target. After that it glides from part to part, and takes the shape of each one. While the page scrolls, it sticks to its target.
-
-| With a mouse                       | On a phone                              |
-| ---------------------------------- | --------------------------------------- |
-| The card moves next to each target | The sheet stays at the bottom, or moves to the top if it would cover the target |
-| Press Next or Back                 | The same                                |
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
 <Accordions type="single">
-<Accordion title="What moves, and what reduced motion does">
-
-| Moment                      | Motion                                      | With reduced motion |
-| --------------------------- | ------------------------------------------- | ------------------- |
-| The tour opens              | The page goes dark, the light closes in, the card grows, `butterSpring` | Shows at once |
-| The next step               | The light and the card glide, the text slides in, `butterSpring` | Changes at once |
-| A step is slow              | A spinner turns on the button people pressed | It fades in and out |
-| The target is off the screen | The page scrolls smoothly                  | Jumps there         |
-| A step people do themselves | Three soft waves around the target. Again when they press Next too early | Only the line |
-| People press the dark page  | The card grows a little and comes back, `butterSpring` | Nothing moves |
-| A button is pressed         | Gets a little smaller                       | Fades a little      |
-| The tour closes             | Fades out, `butterSnappy`                   | Goes at once        |
-
-</Accordion>
-</Accordions>
-
-## Customization
-
-It takes its colors from the ButterUI tokens. See [Theming](/docs/theming).
+<Accordion title="The colors it uses">
 
 | Token                           | Used for                                   |
 | ------------------------------- | ------------------------------------------ |
@@ -1146,11 +1129,7 @@ It takes its colors from the ButterUI tokens. See [Theming](/docs/theming).
 | `--butterui-ring`               | Focus outline                              |
 | `--butterui-radius`             | Corners of the card and buttons            |
 
-The corners of the light come from the target itself.
-
-### Text
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text                       | Set it with                         |
@@ -1170,12 +1149,35 @@ If your app has several languages, call your translation function in these files
 </Accordion>
 </Accordions>
 
+### Restyle one part
+
+Import the part, add your own classes, and pass it back. The buttons in the card are `TourButton`s, so a step can have its own.
+
+```tsx
+import { TourButton, useTour } from "@/components/butterui/product-tour/product-tour";
+
+function StartButton() {
+  const { next } = useTour();
+  return (
+    <TourButton primary className="bg-blue-600 text-white" onClick={next}>
+      Show me
+    </TourButton>
+  );
+}
+
+const steps: TourStep[] = [
+  { id: "welcome", title: "Welcome", actions: <StartButton /> },
+];
+```
+
+To change it everywhere at once, edit its file in your project.
+
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="A step is in the middle of the screen, not at its target">
 
-The tour can't find the target, or it's hidden. Check the selector. If the target is in a closed menu or tab, open it in `prepare`.
+The tour can't find the target, or it's hidden. Check that the selector is right. If the target is in a closed menu or tab, open that in `prepare`.
 
 </Accordion>
 <Accordion title="Nothing happens when I open the tour">
@@ -1202,7 +1204,7 @@ With `waitFor: "value"`, the field in the target has to be filled in and pass it
 </Accordion>
 <Accordion title="The card keeps loading">
 
-The promise from `prepare` never ends. Check the request it waits for, and give it a time limit.
+The promise you return from `prepare` never ends. Check the request it waits for, and give it a time limit.
 
 </Accordion>
 <Accordion title="The tour is behind something in Safari 16">

@@ -3,6 +3,7 @@
 import { useNotebookLayout } from "fumadocs-ui/layouts/notebook";
 import { PanelLeft } from "lucide-react";
 import { SiteNav } from "./site-nav";
+import { WhatsNew } from "./whats-new";
 
 /** The website's top bar in the docs, with the docs' search and phone menu. */
 export function DocsHeader() {
@@ -21,6 +22,7 @@ export function DocsHeader() {
           </>
         )
       }
+      whatsNew={<WhatsNew className="font-normal max-sm:px-1.5" />}
       menu={
         Sidebar && (
           <Sidebar.trigger aria-label="Open menu" className="p-2 md:hidden">

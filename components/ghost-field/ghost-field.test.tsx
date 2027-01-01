@@ -43,6 +43,17 @@ for (const multiline of [false, true]) {
   });
 }
 
+test("says what was added, until the next key", async () => {
+  const user = userEvent.setup();
+  render(<GhostField label="Note" suggestion="Hi there" />);
+  await user.type(screen.getByRole("textbox"), "Hi");
+  await user.keyboard("{Tab}");
+  expect(screen.getByRole("status").textContent).toBe("Added: there");
+
+  await user.keyboard("!");
+  expect(screen.getByRole("status").textContent).toBe("");
+});
+
 test("with no suggestion, Tab moves on as usual", async () => {
   render(<GhostField label="Note" />);
 

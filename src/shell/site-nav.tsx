@@ -20,14 +20,17 @@ const links = [
 export function SiteNav({
   floating = false,
   search,
+  whatsNew,
   menu,
   className,
   ...props
 }: ComponentProps<"header"> & {
-  /** A small frosted pill for the home page. On phones it has no links. */
+  /** A small solid pill for the home page. On phones it has no links. */
   floating?: boolean;
   /** The docs' search button. */
   search?: ReactNode;
+  /** The docs' "What's new" button. It takes the place of the Changelog link. */
+  whatsNew?: ReactNode;
   /** The docs' phone menu. It holds the links and theme switch there. */
   menu?: ReactNode;
 }) {
@@ -38,7 +41,8 @@ export function SiteNav({
       className={cn(
         "flex items-center gap-2 text-butterui-foreground transition-colors duration-300 sm:gap-5",
         floating
-          ? "fixed inset-x-3 top-4 z-40 mx-auto h-12 max-w-150 justify-between rounded-full border border-white/40 bg-butterui-surface/85 pr-1.5 pl-5 max-sm:w-fit max-sm:gap-6 shadow-[0_10px_30px_-14px_rgb(60_40_0/0.45)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/15 dark:bg-butterui-background/75"
+          ? // Solid, because the gold behind it would turn a see-through dark bar brown.
+            "fixed inset-x-3 top-4 z-40 mx-auto h-13 w-fit gap-6 rounded-full bg-butterui-surface pr-2 pl-6 shadow-[0_0_0_1px_rgb(60_40_0/0.06),0_1px_2px_rgb(60_40_0/0.12),0_16px_32px_-16px_rgb(60_40_0/0.5)] sm:gap-8 dark:shadow-[0_0_0_1px_rgb(0_0_0/0.6),inset_0_1px_0_rgb(255_255_255/0.1),0_16px_32px_-12px_rgb(40_26_0/0.6)]"
           : "h-14 border-butterui-border border-b bg-butterui-background px-4 md:px-6",
         className,
       )}
@@ -62,19 +66,36 @@ export function SiteNav({
             aria-current={pathname?.startsWith(link.href) ? "page" : undefined}
             className={cn(
               "inline-flex h-11 items-center rounded-full px-2 text-butterui-muted text-sm transition-colors hover:text-butterui-foreground aria-[current]:text-butterui-foreground sm:px-3",
-              // Darker on the frost, to stay easy to read.
-              floating && "text-butterui-foreground/85",
+              floating &&
+                "h-9 pointer-coarse:h-11 text-butterui-foreground/75 hover:bg-butterui-raised sm:px-3.5",
               link.className,
+              whatsNew && link.href === CHANGELOG_URL && "hidden",
             )}
           >
             {link.label}
           </Link>
         ))}
       </nav>
-      <div className={cn("flex items-center gap-1", !floating && "ml-auto")}>
+      <div
+        className={cn(
+          "flex items-center",
+          floating
+            ? "sm:before:mr-2 sm:before:h-5 sm:before:border-butterui-border sm:before:border-l"
+            : "ml-auto gap-1",
+        )}
+      >
         {search}
+        {whatsNew}
         <GitHubButton className={cn(menu && "max-md:hidden")} />
-        <ThemeSwitch className={cn("shrink-0", menu && "max-md:hidden")} />
+        <ThemeSwitch
+          className={cn(
+            // One button with one icon: the sun in light, the moon in dark.
+            "size-11 shrink-0 cursor-pointer justify-center border-0 p-0 text-butterui-muted transition-colors hover:text-butterui-foreground",
+            "[&_svg]:size-8 [&_svg]:bg-transparent [&_svg]:text-current",
+            "[&_svg:last-child]:hidden dark:[&_svg:first-child]:hidden dark:[&_svg:last-child]:block",
+            menu && "max-md:hidden",
+          )}
+        />
         {menu}
       </div>
     </header>

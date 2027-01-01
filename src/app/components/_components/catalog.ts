@@ -1,13 +1,25 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 // The same live examples as the top of each docs page. One file for both.
 import ButtonPreview from "@/components/async-button/examples/preview";
 import AutosavePreview from "@/components/autosave-field/examples/preview";
+import ChangelogPreview from "@/components/changelog-widget/examples/preview";
 import DockPreview from "@/components/dock/examples/preview";
 import FollowTailPreview from "@/components/follow-tail/examples/preview";
 import GhostPreview from "@/components/ghost-field/examples/preview";
 import NotificationPreview from "@/components/notification-inbox/examples/preview";
 import TourPreview from "@/components/product-tour/examples/preview";
 import TrayPreview from "@/components/task-tray/examples/preview";
+import {
+  AgentScene,
+  DesktopScene,
+  NewTaskScene,
+  NotesScene,
+  PublishScene,
+  SettingsScene,
+  TeamScene,
+  TourScene,
+  UploadScene,
+} from "./gallery/scenes";
 
 /** The groups, in the order the gallery shows them. */
 export const categories = [
@@ -25,10 +37,10 @@ export type Entry = {
   keywords: string[];
   category: (typeof categories)[number];
   Preview: ComponentType;
-  /** Shrinks a preview that is too big for its tile. 1 if left out. */
+  /** Where the component sits in its tile, such as the bottom of a screen. */
+  Scene: ComponentType<{ children: ReactNode }>;
+  /** Shrinks the whole scene. 1 if left out. */
   scale?: number;
-  /** Shows the top of a preview that is taller than the tile, not the middle. */
-  isTall?: boolean;
 };
 
 /** Every component in the gallery. A new one only needs a line here. */
@@ -40,7 +52,7 @@ export const catalog: Entry[] = [
     keywords: ["loading", "spinner", "submit", "save", "pending"],
     category: "Buttons",
     Preview: ButtonPreview,
-    scale: 1,
+    Scene: PublishScene,
   },
   {
     name: "Autosave field",
@@ -49,7 +61,7 @@ export const catalog: Entry[] = [
     keywords: ["input", "text", "draft", "form", "debounce"],
     category: "Forms",
     Preview: AutosavePreview,
-    scale: 0.8,
+    Scene: SettingsScene,
   },
   {
     name: "Task tray",
@@ -58,7 +70,8 @@ export const catalog: Entry[] = [
     keywords: ["upload", "download", "progress", "queue", "toast", "jobs"],
     category: "Feedback",
     Preview: TrayPreview,
-    scale: 0.66,
+    Scene: UploadScene,
+    scale: 0.8,
   },
   {
     name: "Dock",
@@ -67,7 +80,7 @@ export const catalog: Entry[] = [
     keywords: ["menu", "toolbar", "macos", "launcher", "icons", "magnify"],
     category: "Navigation",
     Preview: DockPreview,
-    scale: 0.8,
+    Scene: DesktopScene,
   },
   {
     name: "Ghost field",
@@ -83,7 +96,7 @@ export const catalog: Entry[] = [
     ],
     category: "Forms",
     Preview: GhostPreview,
-    scale: 0.8,
+    Scene: NewTaskScene,
   },
   {
     name: "Follow tail",
@@ -92,7 +105,8 @@ export const catalog: Entry[] = [
     keywords: ["scroll", "log", "chat", "stream", "ai", "live", "feed"],
     category: "Feedback",
     Preview: FollowTailPreview,
-    scale: 0.45,
+    Scene: AgentScene,
+    scale: 0.68,
   },
   {
     name: "Notification inbox",
@@ -101,7 +115,23 @@ export const catalog: Entry[] = [
     keywords: ["bell", "alerts", "unread", "badge", "popover", "activity"],
     category: "Feedback",
     Preview: NotificationPreview,
-    scale: 0.8,
+    Scene: TeamScene,
+  },
+  {
+    name: "Changelog widget",
+    href: "/docs/components/changelog-widget",
+    line: "What's new, in a small panel.",
+    keywords: [
+      "what's new",
+      "release notes",
+      "updates",
+      "news",
+      "announcement",
+      "popover",
+    ],
+    category: "Feedback",
+    Preview: ChangelogPreview,
+    Scene: NotesScene,
   },
   {
     name: "Product tour",
@@ -118,7 +148,7 @@ export const catalog: Entry[] = [
     ],
     category: "Navigation",
     Preview: TourPreview,
-    scale: 0.5,
-    isTall: true,
+    Scene: TourScene,
+    scale: 0.53,
   },
 ];

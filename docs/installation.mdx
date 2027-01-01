@@ -6,7 +6,7 @@ description: Set up your project once. Then add any component.
 
 import { ComponentSource } from "@/mdx/component-source";
 
-In a hurry? Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot. Or follow the steps below.
+In a hurry? Paste this into your AI coding tool, such as Cursor, Claude Code or Copilot, and let it do the setup. Or follow the steps below. It takes a few minutes, and you only do it once.
 
 ```txt
 Set up ButterUI in my project.
@@ -16,7 +16,7 @@ Follow https://butterui.dev/docs/installation.md
 You need a React project with Tailwind CSS 4.
 
 <Callout type="warn" title="Tailwind CSS 3 is not supported">
-  ButterUI uses Tailwind CSS 4 features. Upgrade first, then come back here.
+  ButterUI uses Tailwind CSS 4 features. Upgrade first, or let an AI tool [write a version for your setup](/docs/use-with-ai#use-it-without-react-or-tailwind-css-4).
 </Callout>
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
@@ -28,19 +28,19 @@ You need a React project with Tailwind CSS 4.
 ### Set up ButterUI
 
 ```npm
-npx shadcn@latest add marhatta/butterui/setup
+npx shadcn@latest add https://butterui.dev/r/setup.json
 ```
 
-This adds the three files every component shares: the springs and colors in `components/butterui/`, and the `cn` helper in `lib/utils.ts`.
+This adds three files that every component shares. The springs and colors go in `components/butterui/`, and a small helper called `cn` goes in `lib/utils.ts`.
 
-The command uses the shadcn tool to copy the files from our GitHub repo. The tool isn't added to your project, and you don't need to use shadcn/ui.
+The command borrows the shadcn tool to copy the files from butterui.dev. It isn't added to your project, and you don't need to use shadcn/ui.
 
 </Step>
 <Step>
 
 ### Import the colors
 
-Add this to your global CSS file, below `@import "tailwindcss"`. You do this once. The path starts from your CSS file, so change it if yours is in another place.
+Add this line to your global CSS file, below `@import "tailwindcss"`. The path starts from your CSS file, so change it if yours is in another folder.
 
 ```css
 @import "../components/butterui/tokens.css";
@@ -55,7 +55,7 @@ That's the setup. Now pick a [component](/components). Its page has the command 
 
 ### If a file already exists
 
-The tool skips a file that is the same as ours, and asks before it replaces one that is different. If it asks about `lib/utils.ts` and yours already has a `cn` helper, press Enter to keep yours.
+Files that are the same as ours are skipped. If one is different, the tool asks before it replaces it. When it asks about `lib/utils.ts` and yours already has a `cn` helper, press Enter to keep yours.
 
 </Tab>
 <Tab value="Manual">
@@ -78,7 +78,7 @@ npm install motion lucide-react clsx tailwind-merge
 
 ### Add the helpers [!toc]
 
-Everything that belongs to ButterUI goes in one folder, `components/butterui/`. Create the springs file there, as `components/butterui/butter-motion.ts`. It holds the shared springs, so every component moves the same way.
+Everything from ButterUI goes in one folder, `components/butterui/`. Create `components/butterui/butter-motion.ts` there. It holds the springs, so every component moves the same way.
 
 <ComponentSource path="components/shared/butter-motion.ts" />
 
@@ -97,7 +97,7 @@ Paste this into your global CSS file, below `@import "tailwindcss"`.
 
 <ComponentSource path="components/shared/tokens.css" />
 
-These variables set every color in ButterUI. Change them to match your brand, so you never edit component files to restyle them. See [Theming](/docs/theming).
+Every color in ButterUI comes from these variables. Change them to match your brand, and you never have to edit a component for its colors. See [Theming](/docs/theming).
 
 </Step>
 </Steps>
@@ -115,7 +115,40 @@ Your project now has these files:
   </Folder>
 </Files>
 
-That's the setup. Now pick a [component](/components). Its page lists the files to copy under Get the code.
+That's the setup. Now pick a [component](/components). Its page lists the files to copy under Install, in the Manual tab.
 
 </Tab>
 </Tabs>
+
+## Check that it works
+
+Add a component, such as the [dock](/docs/components/dock).
+
+```npm
+npx shadcn@latest add https://butterui.dev/r/dock.json
+```
+
+Then paste this into a page.
+
+```tsx
+"use client";
+
+import { HouseIcon, MailIcon } from "lucide-react";
+import { Dock, DockItem } from "@/components/butterui/dock/dock";
+
+export default function Page() {
+  return (
+    <div className="flex h-60 items-center justify-center">
+      <Dock aria-label="Apps">
+        <DockItem label="Home" icon={<HouseIcon />} />
+        <DockItem label="Mail" icon={<MailIcon />} />
+      </Dock>
+    </div>
+  );
+}
+```
+
+You should see two icons that grow under the pointer. If something looks wrong, it's usually one of these:
+
+- **It has no colors or background.** The `tokens.css` import is missing from your global CSS file, or its path is wrong.
+- **"Can't resolve @/components".** Your project has no `@/` alias. Next.js sets it up for you. For Vite, follow [shadcn's Vite guide](https://ui.shadcn.com/docs/installation/vite).

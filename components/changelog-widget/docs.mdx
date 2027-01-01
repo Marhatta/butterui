@@ -1,0 +1,968 @@
+---
+icon: Sparkles
+title: Changelog widget
+description: A "What's new" button with a dot when something is new, and a panel with the latest updates.
+status: new
+related: [notification-inbox, product-tour]
+---
+
+import { ComponentPreview } from "@/mdx/preview/component-preview";
+import { ComponentSource } from "@/mdx/component-source";
+import { UseWhen } from "@/mdx/use-when";
+import ChangelogPreview from "./examples/preview";
+import ChangelogAutoOpen from "./examples/auto-open";
+import ChangelogBookingApp from "./examples/booking-app";
+import ChangelogButtonAndDot from "./examples/button-and-dot";
+import ChangelogDeveloperTool from "./examples/developer-tool";
+import ChangelogFullPage from "./examples/full-page";
+import ChangelogOpenFromApp from "./examples/open-from-app";
+import ChangelogRemember from "./examples/remember";
+import ChangelogStatuses from "./examples/statuses";
+import ChangelogTags from "./examples/tags";
+
+<ComponentPreview path="components/changelog-widget/examples/preview.tsx" phone phoneNote="You can also pull the sheet down to close it. Open this page on your phone to try it.">
+  <ChangelogPreview />
+</ComponentPreview>
+
+<UseWhen
+  use="You ship often and want people to notice, without stopping them in the middle of their work."
+  avoid={[
+    "The news is about one person, such as a reply or an order.",
+    "You want to show how a new feature works.",
+    "People must act on it now.",
+  ]}
+/>
+
+There are two parts, and both read the same list of updates:
+
+- [The button and its panel](#usage), for your header or sidebar.
+- [The full page](#the-full-page), for your changelog.
+
+## Features
+
+- Shows a dot when something is new, and removes it once people have looked.
+- Takes pictures, links and tags.
+- Can open by itself for big news, once.
+- Turns into a sheet on a phone.
+- Your app keeps the updates, and remembers the last one each person saw.
+
+## Install
+
+<Tabs items={["CLI", "Manual"]} groupId="install" persist>
+<Tab value="CLI">
+
+The changelog has two parts, and you can add one or both. This one is the button with its panel:
+
+```npm
+npx shadcn@latest add https://butterui.dev/r/changelog-widget.json
+```
+
+And this one is the list for a full page:
+
+```npm
+npx shadcn@latest add https://butterui.dev/r/changelog-feed.json
+```
+
+You can start with one and add the other later. They share a few files, and those come with either one.
+
+This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
+
+If this is your first ButterUI component, also [import the colors](/docs/installation#import-the-colors). It's one line of CSS, once.
+
+</Tab>
+<Tab value="Manual">
+
+<Callout title="First ButterUI component?">
+  Follow [Installation](/docs/installation) once. It sets up the packages, colors and helpers that every component uses. Then add the packages and files below.
+</Callout>
+
+<Steps>
+<Step>
+
+### Packages [!toc]
+
+```npm
+npm install motion lucide-react clsx tailwind-merge
+```
+
+If Installation is done, you already have these.
+
+</Step>
+<Step>
+
+### Files [!toc]
+
+You don't need every file if you want only one part:
+
+- **Only the button and panel.** Leave out `changelog-feed.tsx`, `changelog-feed-item.tsx`, `changelog-month.tsx` and `changelog-months.ts`.
+- **Only the full page.** Copy those four, the eight files below, and `safe-href.ts` from the shared files. Leave out the rest. The eight are `changelog-entry-content.tsx`, `changelog-image.tsx`, `changelog-tag.tsx`, `changelog-link.tsx`, `changelog-empty.tsx`, `changelog-dates.ts`, `changelog-styles.ts` and `changelog-types.ts`.
+
+<Files>
+  <Folder name="components" defaultOpen>
+    <Folder name="butterui" defaultOpen>
+      <Folder name="changelog-widget" defaultOpen>
+        <File name="changelog-widget.tsx" />
+        <File name="changelog-feed.tsx" />
+        <File name="changelog-feed-item.tsx" />
+        <File name="changelog-month.tsx" />
+        <File name="changelog-months.ts" />
+        <File name="changelog-button.tsx" />
+        <File name="changelog-dot.tsx" />
+        <File name="changelog-content.tsx" />
+        <File name="changelog-header.tsx" />
+        <File name="changelog-list.tsx" />
+        <File name="changelog-item.tsx" />
+        <File name="changelog-entry-content.tsx" />
+        <File name="changelog-image.tsx" />
+        <File name="changelog-tag.tsx" />
+        <File name="changelog-link.tsx" />
+        <File name="changelog-footer.tsx" />
+        <File name="changelog-empty.tsx" />
+        <File name="changelog-skeleton.tsx" />
+        <File name="changelog-error.tsx" />
+        <File name="use-auto-open.ts" />
+        <File name="changelog-new.ts" />
+        <File name="changelog-dates.ts" />
+        <File name="changelog-styles.ts" />
+        <File name="changelog-types.ts" />
+      </Folder>
+      <Folder name="hooks">
+        <File name="use-controllable-state.ts" />
+        <File name="use-modal-dialog.ts" />
+        <File name="use-panel-place.ts" />
+        <File name="use-sheet-drag.ts" />
+        <File name="use-sheet-scroll-lock.ts" />
+      </Folder>
+      <File name="panel.tsx" />
+      <File name="panel-header.tsx" />
+      <File name="safe-href.ts" />
+    </Folder>
+  </Folder>
+</Files>
+
+Save this as `components/butterui/changelog-widget/changelog-widget.tsx`.
+
+<ComponentSource path="components/changelog-widget/changelog-widget.tsx" />
+
+These files sit next to it. Open each one to copy it.
+
+<Accordions type="multiple">
+<Accordion title="changelog-feed.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-feed.tsx`. It's the list for a full page.
+
+<ComponentSource path="components/changelog-widget/changelog-feed.tsx" />
+
+</Accordion>
+<Accordion title="changelog-feed-item.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-feed-item.tsx`. It's one entry on the full page.
+
+<ComponentSource path="components/changelog-widget/changelog-feed-item.tsx" />
+
+</Accordion>
+<Accordion title="changelog-month.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-month.tsx`. It's a month on the full page, with its entries.
+
+<ComponentSource path="components/changelog-widget/changelog-month.tsx" />
+
+</Accordion>
+<Accordion title="changelog-months.ts">
+
+Save this as `components/butterui/changelog-widget/changelog-months.ts`. It groups the entries by month.
+
+<ComponentSource path="components/changelog-widget/changelog-months.ts" />
+
+</Accordion>
+<Accordion title="changelog-button.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-button.tsx`. It's the button, with the dot.
+
+<ComponentSource path="components/changelog-widget/changelog-button.tsx" />
+
+</Accordion>
+<Accordion title="changelog-dot.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-dot.tsx`. It's the dot. Change its look for every widget here.
+
+<ComponentSource path="components/changelog-widget/changelog-dot.tsx" />
+
+</Accordion>
+<Accordion title="changelog-content.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-content.tsx`. It holds what's inside the panel.
+
+<ComponentSource path="components/changelog-widget/changelog-content.tsx" />
+
+</Accordion>
+<Accordion title="changelog-header.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-header.tsx`. It's the title of the panel.
+
+<ComponentSource path="components/changelog-widget/changelog-header.tsx" />
+
+</Accordion>
+<Accordion title="changelog-list.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-list.tsx`. It's the list. It remembers which entries were new when the panel opened.
+
+<ComponentSource path="components/changelog-widget/changelog-list.tsx" />
+
+</Accordion>
+<Accordion title="changelog-item.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-item.tsx`. It's one entry in the panel.
+
+<ComponentSource path="components/changelog-widget/changelog-item.tsx" />
+
+</Accordion>
+<Accordion title="changelog-entry-content.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-entry-content.tsx`. It's what's in an entry. The panel and the full page share it, so change the look of both here.
+
+<ComponentSource path="components/changelog-widget/changelog-entry-content.tsx" />
+
+</Accordion>
+<Accordion title="changelog-image.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-image.tsx`. It's an entry's picture.
+
+<ComponentSource path="components/changelog-widget/changelog-image.tsx" />
+
+</Accordion>
+<Accordion title="changelog-tag.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-tag.tsx`. It's the label beside the date. Change its look for every tag here.
+
+<ComponentSource path="components/changelog-widget/changelog-tag.tsx" />
+
+</Accordion>
+<Accordion title="changelog-link.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-link.tsx`. It's a link in an entry.
+
+<ComponentSource path="components/changelog-widget/changelog-link.tsx" />
+
+</Accordion>
+<Accordion title="changelog-footer.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-footer.tsx`. It's the "See the full changelog" link.
+
+<ComponentSource path="components/changelog-widget/changelog-footer.tsx" />
+
+</Accordion>
+<Accordion title="changelog-empty.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-empty.tsx`. It shows when there are no entries.
+
+<ComponentSource path="components/changelog-widget/changelog-empty.tsx" />
+
+</Accordion>
+<Accordion title="changelog-skeleton.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-skeleton.tsx`. It's the gray rows that show while the entries load.
+
+<ComponentSource path="components/changelog-widget/changelog-skeleton.tsx" />
+
+</Accordion>
+<Accordion title="changelog-error.tsx">
+
+Save this as `components/butterui/changelog-widget/changelog-error.tsx`. It shows when loading failed. Change its words here.
+
+<ComponentSource path="components/changelog-widget/changelog-error.tsx" />
+
+</Accordion>
+<Accordion title="use-auto-open.ts">
+
+Save this as `components/butterui/changelog-widget/use-auto-open.ts`. It opens the panel by itself for big news.
+
+<ComponentSource path="components/changelog-widget/use-auto-open.ts" />
+
+</Accordion>
+<Accordion title="changelog-new.ts">
+
+Save this as `components/butterui/changelog-widget/changelog-new.ts`. It counts the new entries.
+
+<ComponentSource path="components/changelog-widget/changelog-new.ts" />
+
+</Accordion>
+<Accordion title="changelog-dates.ts">
+
+Save this as `components/butterui/changelog-widget/changelog-dates.ts`. It writes the dates.
+
+<ComponentSource path="components/changelog-widget/changelog-dates.ts" />
+
+</Accordion>
+<Accordion title="changelog-styles.ts">
+
+Save this as `components/butterui/changelog-widget/changelog-styles.ts`. It holds the press and focus styles the buttons and links share.
+
+<ComponentSource path="components/changelog-widget/changelog-styles.ts" />
+
+</Accordion>
+<Accordion title="changelog-types.ts">
+
+Save this as `components/butterui/changelog-widget/changelog-types.ts`. It holds the type of an entry.
+
+<ComponentSource path="components/changelog-widget/changelog-types.ts" />
+
+</Accordion>
+</Accordions>
+
+</Step>
+<Step>
+
+### Shared hooks [!toc]
+
+These files are shared between ButterUI components, such as the notification inbox. If you already copied one for another component, skip it.
+
+<Accordions type="multiple">
+<Accordion title="panel.tsx">
+
+Save this as `components/butterui/panel.tsx`. It's the window: next to the button, or a sheet on a phone. Change it here, and every component that uses it follows.
+
+<ComponentSource path="components/shared/panel/panel.tsx" />
+
+</Accordion>
+<Accordion title="panel-header.tsx">
+
+Save this as `components/butterui/panel-header.tsx`. It's the title of the panel, and the close button on a phone.
+
+<ComponentSource path="components/shared/panel/panel-header.tsx" />
+
+</Accordion>
+<Accordion title="use-controllable-state.ts">
+
+Save this as `components/butterui/hooks/use-controllable-state.ts`. It lets `open` work both ways: you can control it, or let the component keep it.
+
+<ComponentSource path="components/shared/hooks/use-controllable-state/use-controllable-state.ts" />
+
+</Accordion>
+<Accordion title="use-modal-dialog.ts">
+
+Save this as `components/butterui/hooks/use-modal-dialog.ts`. It opens the panel above the page, and gives the page back as soon as the panel starts to close.
+
+<ComponentSource path="components/shared/hooks/use-modal-dialog/use-modal-dialog.ts" />
+
+</Accordion>
+<Accordion title="use-panel-place.ts">
+
+Save this as `components/butterui/hooks/use-panel-place.ts`. It works out where the panel goes. The panel's size is at the top.
+
+<ComponentSource path="components/shared/hooks/use-panel-place/use-panel-place.ts" />
+
+</Accordion>
+<Accordion title="use-sheet-drag.ts">
+
+Save this as `components/butterui/hooks/use-sheet-drag.ts`. It lets people pull the sheet down to close it.
+
+<ComponentSource path="components/shared/hooks/use-sheet-drag/use-sheet-drag.ts" />
+
+</Accordion>
+<Accordion title="use-sheet-scroll-lock.ts">
+
+Save this as `components/butterui/hooks/use-sheet-scroll-lock.ts`. It keeps the page behind the sheet still.
+
+<ComponentSource path="components/shared/hooks/use-sheet-scroll-lock/use-sheet-scroll-lock.ts" />
+
+</Accordion>
+<Accordion title="safe-href.ts">
+
+Save this as `components/butterui/safe-href.ts`. It isn't a hook, but it's shared too. It leaves out links that would run code.
+
+<ComponentSource path="components/shared/safe-href/safe-href.ts" />
+
+</Accordion>
+</Accordions>
+
+</Step>
+</Steps>
+
+</Tab>
+</Tabs>
+
+Using an AI coding tool, such as Cursor, Claude Code or Copilot? Paste this instead.
+
+```txt
+Add the ButterUI changelog widget to my project.
+Follow https://butterui.dev/docs/components/changelog-widget.md
+```
+
+The link is this page as Markdown, with the full code. If ButterUI isn't set up in your project yet, the tool follows the Installation page first.
+
+## Usage
+
+<Steps>
+<Step>
+
+### Add the button [!toc]
+
+This is a complete file you can paste. It remembers in the browser what people saw, so you can try it without a server.
+
+```tsx title="whats-new.tsx"
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  type ChangelogEntry,
+  ChangelogWidget,
+} from "@/components/butterui/changelog-widget/changelog-widget";
+
+// Newest first. Add a new one at the top each time you ship.
+const entries: ChangelogEntry[] = [
+  {
+    id: "dark-mode",
+    date: "2026-12-28",
+    title: "Dark mode",
+    body: "It follows your computer's setting.",
+  },
+  {
+    id: "faster-search",
+    date: "2026-12-05",
+    title: "Faster search",
+    body: "Results show up while you type.",
+  },
+];
+
+export function WhatsNew() {
+  // No dot until the browser has been asked, so it never flashes.
+  const [lastSeenId, setLastSeenId] = useState(entries[0]?.id);
+
+  useEffect(() => {
+    try {
+      setLastSeenId(localStorage.getItem("last-seen-update") ?? undefined);
+    } catch {
+      // Storage is turned off, so there's no dot.
+    }
+  }, []);
+
+  function markSeen(id: string) {
+    setLastSeenId(id);
+    try {
+      localStorage.setItem("last-seen-update", id);
+    } catch {
+      // The dot comes back on the next visit.
+    }
+  }
+
+  return (
+    <ChangelogWidget
+      entries={entries}
+      lastSeenId={lastSeenId}
+      onSeen={markSeen}
+    />
+  );
+}
+```
+
+</Step>
+<Step>
+
+### Put it on the page [!toc]
+
+Add `<WhatsNew />` to your header, or to the bottom of your sidebar. The panel opens towards the side that has room.
+
+</Step>
+</Steps>
+
+The widget compares your list with `lastSeenId`, the newest entry this person has seen. Everything above it counts as new. When they close the panel, `onSeen` gives you the `id` of the top entry. Save it, and pass it back as `lastSeenId` next time.
+
+## Examples
+
+### Remember what people saw
+
+If people sign in, save the `id` with their account. Then the dot is also gone on their phone once they've looked on their laptop. Without accounts, save it in the browser, as in [Usage](#usage). Open and close the panel here, then reload this page.
+
+<ComponentPreview path="components/changelog-widget/examples/remember.tsx">
+  <ChangelogRemember />
+</ComponentPreview>
+
+```tsx
+<ChangelogWidget
+  entries={entries}
+  lastSeenId={user.lastSeenUpdate}
+  onSeen={(id) => saveLastSeenUpdate(id)} // Your own request.
+/>
+```
+
+Think of people who just signed up, too. Without a `lastSeenId`, every entry is new, but nothing is really news to them yet. Save the newest `id` together with their new account.
+
+Your app may need a moment to find out who someone is. Until then, pass the newest `id` as `lastSeenId`, such as `user ? user.lastSeenId : entries[0]?.id`. Otherwise the dot shows for a moment, and old news could open by itself.
+
+### The full page
+
+The panel has a link at the bottom, "See the full changelog". `ChangelogFeed` is the list for the page it leads to. Give it the same entries as the widget, and it shows them as cards, grouped by month.
+
+<ComponentPreview path="components/changelog-widget/examples/full-page.tsx">
+  <ChangelogFullPage />
+</ComponentPreview>
+
+This is a complete page for Next.js. Move your entries to a file of their own, so that the button and the page both read the same list.
+
+```tsx title="app/changelog/page.tsx"
+import { ChangelogFeed } from "@/components/butterui/changelog-widget/changelog-feed";
+import { entries } from "@/lib/updates"; // Your own list.
+
+export default function ChangelogPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-5 py-12">
+      <h1 className="mb-6 font-semibold text-3xl">Changelog</h1>
+      <ChangelogFeed entries={entries} changelogHref="/changelog" />
+    </main>
+  );
+}
+```
+
+- **Longer text.** Put it in `details`. The page shows it below `body`, and the panel leaves it out.
+- **A link to one entry.** Each title links to itself, such as `/changelog#dark-mode`. If you use that as the entry's `href`, "Read more" in the panel leads right to it. Pass the page's address as `changelogHref` here too, and the page leaves that link out, because people are already there.
+- **The title and the width.** The feed has no title, so you can write your own above it. It fills the width you give it. In a wide space the months sit next to the cards, and in a narrow one above them.
+- **A header that stays on top.** It would cover the entry a link leads to. Add `scroll-padding-top: 5rem` to `html` in your CSS to leave room for it.
+
+If your entries come from a CMS, load them before you show the page. Text stays plain text. If you turn HTML into elements for `body` or `details` yourself, clean it first.
+
+### Pictures
+
+Add `image` when a change is easier to show than to describe. The box is 16 by 9, and the whole picture always fits in it. A picture of another shape gets plain bars at the sides or above and below. Show one thing, in the middle, with some free space around it, because in the panel the picture is small. In `alt`, write what the picture shows, for people who can't see it. If your site has a Content Security Policy, allow the site your pictures come from under `img-src`.
+
+```tsx
+{
+  id: "dark-mode",
+  date: "2026-12-28",
+  title: "Dark mode",
+  image: {
+    src: "/changelog/dark-mode.png",
+    alt: "The app, half in light colors and half in dark.",
+  },
+}
+```
+
+The same picture shows small in the panel and large on the page. A big file that is shrunk a lot looks rough on some screens, so save a few sizes and list them in `srcSet`. The browser picks the one that fits.
+
+```tsx
+image: {
+  src: "/changelog/dark-mode.png",
+  srcSet: "/changelog/dark-mode-400.png 400w, /changelog/dark-mode-800.png 800w, /changelog/dark-mode.png 1600w",
+  alt: "The app, half in light colors and half in dark.",
+}
+```
+
+### Links
+
+Add `href` to an entry and it gets a "Read more" link. Leave it out when you have no page about that change. `changelogHref` is the link to the page with everything. These are normal links, so to use your own router, call `event.preventDefault()` in `onLinkClick`.
+
+`ChangelogFeed` takes `onLinkClick` too. In Next.js, a page runs on the server and can't pass a function, so put the feed in a small file of its own that starts with `"use client"`.
+
+```tsx
+<ChangelogWidget
+  entries={entries}
+  lastSeenId={lastSeenId}
+  onSeen={markSeen}
+  changelogHref="/changelog"
+  onLinkClick={(href, event) => {
+    // Leaves "open in a new tab" to the browser.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    router.push(href);
+  }}
+/>
+```
+
+### Tags
+
+Add `tag` to say what kind of change it is, such as "Fixed". Text gets our gray label. For another color, pass a `ChangelogTag` with a text color, and its dot and border follow. Or pass anything of your own, such as a badge from your app. Don't use the word "New", because the widget already puts that on entries people haven't seen.
+
+<ComponentPreview path="components/changelog-widget/examples/tags.tsx">
+  <ChangelogTags />
+</ComponentPreview>
+
+```tsx
+{ id: "undo", date: "2026-12-14", title: "Undo works in tables", tag: "Fixed" }
+
+{
+  id: "offline",
+  date: "2026-12-30",
+  title: "Write without internet",
+  tag: <ChangelogTag className="text-blue-700">Feature</ChangelogTag>,
+}
+
+{
+  id: "photos",
+  date: "2026-12-22",
+  title: "Photos open twice as fast",
+  tag: <YourBadge>Faster</YourBadge>,
+}
+```
+
+### Open by itself for big news
+
+For big news, the panel can open by itself. Add `autoOpen` to the entry, and the panel opens one second after the page does. Once people close it, the entry counts as seen, so it doesn't come back.
+
+<ComponentPreview path="components/changelog-widget/examples/auto-open.tsx">
+  <ChangelogAutoOpen />
+</ComponentPreview>
+
+```tsx
+{
+  id: "templates",
+  date: "2027-01-01",
+  title: "Start from a template",
+  autoOpen: true,
+}
+```
+
+Use this a few times a year, for news that most people want. It never opens while people are typing, or while another dialog is open.
+
+Your app has to remember that they saw it, so this needs `onSeen`. And save the newest `id` for people who just signed up, or the panel opens on their very first visit.
+
+### The button, its icon and the dot
+
+Whatever you put inside the widget replaces "What's new", and `className` styles the button. If the sparkle doesn't suit your app, pass another `icon`, or `null` for no icon at all. To change the dot, pass a `ChangelogDot` with your own classes, or put a number in it. If you want only the icon, keep the words for screen readers, as in the last example.
+
+If your Content Security Policy blocks inline styles, the browser reports one for the dot. You can ignore that, because the dot works without it.
+
+<ComponentPreview path="components/changelog-widget/examples/button-and-dot.tsx">
+  <ChangelogButtonAndDot />
+</ComponentPreview>
+
+```tsx
+<ChangelogWidget entries={entries} icon={<GiftIcon />} className="border">
+  Updates
+</ChangelogWidget>
+
+<ChangelogWidget
+  entries={entries}
+  dot={<ChangelogDot className="bg-blue-600" />}
+/>
+
+<ChangelogWidget entries={entries}>
+  <span className="sr-only">What's new</span>
+</ChangelogWidget>
+```
+
+### Open it from your app
+
+Keep `open` in your own state, and you can open the panel from anywhere, such as a banner or a help menu.
+
+<ComponentPreview path="components/changelog-widget/examples/open-from-app.tsx">
+  <ChangelogOpenFromApp />
+</ComponentPreview>
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<ChangelogWidget
+  entries={entries}
+  lastSeenId={lastSeenId}
+  onSeen={markSeen}
+  open={open}
+  onOpenChange={setOpen}
+/>
+```
+
+`onSeen` runs only when people close the panel themselves. If your app closes it by setting `open` to `false`, save the newest `id` there too.
+
+### Loading and errors
+
+If you load the entries from your server, tell the widget how that's going. Set `status` to `pending` while they load, and to `error` when it failed. Entries that are already there stay, and the message shows above them.
+
+<ComponentPreview path="components/changelog-widget/examples/statuses.tsx">
+  <ChangelogStatuses />
+</ComponentPreview>
+
+```tsx
+<ChangelogWidget
+  entries={entries}
+  lastSeenId={lastSeenId}
+  onSeen={markSeen}
+  status={status} // "pending", "success" or "error"
+  onRetry={load} // Your own request, again.
+/>
+```
+
+Five to ten entries are enough for the panel. People who want more can follow `changelogHref`.
+
+## Real-world examples
+
+Each of these is a small part of a real app. The notes app is at the top of this page.
+
+<Tabs items={["Developer tool", "Booking app"]}>
+<Tab value="Developer tool">
+
+Release notes for a tool, with the button at the bottom of a sidebar, so the panel opens upwards. `body` takes any element, so these entries have code and lists in them.
+
+<ComponentPreview path="components/changelog-widget/examples/developer-tool.tsx">
+  <ChangelogDeveloperTool />
+</ComponentPreview>
+
+</Tab>
+<Tab value="Booking app">
+
+A few short lines, with no pictures or links.
+
+<ComponentPreview path="components/changelog-widget/examples/booking-app.tsx">
+  <ChangelogBookingApp />
+</ComponentPreview>
+
+</Tab>
+</Tabs>
+
+## API Reference
+
+### ChangelogWidget
+
+The button and its panel. Every other `<button>` prop, including `ref` and `className`, goes to the button. `children` replaces "What's new" on it.
+
+<TypeTable
+  type={{
+    entries: {
+      description: "The entries, newest first.",
+      type: "ChangelogEntry[]",
+      required: true,
+    },
+    lastSeenId: {
+      description: "The id of the newest entry people have seen. Everything above it is new. Without it, or if it isn't in the list, every entry is new.",
+      type: "string",
+    },
+    onSeen: {
+      description: "Called with the newest entry's id when people close the panel after seeing something new.",
+      type: "(newestId: string) => void",
+    },
+    status: {
+      description: "Where loading the entries stands.",
+      type: "\"pending\" | \"success\" | \"error\"",
+      default: "\"success\"",
+    },
+    onRetry: {
+      description: "Shows a Retry button when status is error.",
+      type: "() => void",
+    },
+    changelogHref: {
+      description: "Where \"See the full changelog\" goes. Leave it out to hide the link.",
+      type: "string",
+    },
+    onLinkClick: {
+      description: "Called when people press a link. Call event.preventDefault() to use your own router.",
+      type: "(href: string, event: MouseEvent) => void",
+    },
+    icon: {
+      description: "Replaces the sparkle on the button. Pass any icon, or null for none.",
+      type: "ReactNode",
+      default: "A sparkle",
+    },
+    dot: {
+      description: "Replaces the dot on the button. Use a ChangelogDot.",
+      type: "ReactNode",
+    },
+    open: {
+      description: "Whether the panel is showing. Pass it to control the panel yourself.",
+      type: "boolean",
+    },
+    defaultOpen: {
+      description: "Whether the panel starts open, when you don't control it.",
+      type: "boolean",
+      default: "false",
+    },
+    onOpenChange: {
+      description: "Called when the panel opens or closes.",
+      type: "(open: boolean) => void",
+    },
+  }}
+/>
+
+### ChangelogFeed
+
+The list for a full page. Every other `<div>` prop, including `ref` and `className`, goes to the box around it. Import it from `changelog-feed`.
+
+<TypeTable
+  type={{
+    entries: {
+      description: "The entries, newest first. It can be the same list as the widget's.",
+      type: "ChangelogEntry[]",
+      required: true,
+    },
+    headingLevel: {
+      description: "The level of the months' headings. Entries are one level below. Use 3 if the feed sits under an h2.",
+      type: "2 | 3",
+      default: "2",
+    },
+    changelogHref: {
+      description: "The address of this page, such as \"/changelog\". Leaves out \"Read more\" on an entry that it would only lead back to.",
+      type: "string",
+    },
+    onLinkClick: {
+      description: "Called when people press \"Read more\". Call event.preventDefault() to use your own router.",
+      type: "(href: string, event: MouseEvent) => void",
+    },
+  }}
+/>
+
+### ChangelogEntry
+
+<TypeTable
+  type={{
+    id: {
+      description: "Unique in the list, and always the same for one entry.",
+      type: "string",
+      required: true,
+    },
+    title: {
+      description: "What changed.",
+      type: "string",
+      required: true,
+    },
+    date: {
+      description: "When it shipped. Shown in UTC, so it's the same day for everyone. Text such as \"2026-12-28\" is the easiest.",
+      type: "Date | string | number",
+      required: true,
+    },
+    body: {
+      description: "A line or two about it.",
+      type: "ReactNode",
+    },
+    details: {
+      description: "The rest of the story. Only the full page shows it.",
+      type: "ReactNode",
+    },
+    image: {
+      description: "A picture, and what it shows.",
+      type: "{ src: string; alt: string; srcSet?: string }",
+    },
+    href: {
+      description: "Where \"Read more\" goes.",
+      type: "string",
+    },
+    tag: {
+      description: "What kind of change it is, such as \"Fixed\". Text gets our label. Pass a ChangelogTag for another color, or any element of your own.",
+      type: "ReactNode",
+    },
+    autoOpen: {
+      description: "Opens the panel by itself, once, while this entry is new. The full page ignores it.",
+      type: "boolean",
+      default: "false",
+    },
+  }}
+/>
+
+### ChangelogDot
+
+The dot on the button. It accepts every `<span>` prop.
+
+### ChangelogTag
+
+The label beside an entry's date. It accepts every `<span>` prop.
+
+## Accessibility
+
+The panel is a native `<dialog>`, so focus stays inside while it's open. When it closes, focus goes back to the button.
+
+With reduced motion on, the panel and the dot show and go at once.
+
+### Keyboard Interactions [!toc]
+
+| Key                | Description                                              |
+| ------------------ | -------------------------------------------------------- |
+| `Enter` or `Space` | On the button, opens the panel.                          |
+| `Tab`              | Moves from the list to the links in it.                  |
+| `Down` and `Up`    | Scrolls the list, right after it opens too.              |
+| `Enter`            | On a link, opens it.                                     |
+| `Escape`           | Closes the panel.                                        |
+
+### Screen readers [!toc]
+
+- The button's name says how many are new: "What's new, 2 new".
+- The entries are a list with a heading for each, and new ones start with "New".
+- Loading and errors are read out. After Retry, focus stays in the panel.
+- On the full page, each month and each entry has a heading, so people can jump from one to the next.
+- When the panel opens by itself, it takes focus like any dialog, and its title is read out.
+- Each link says what it's about, such as "Read more about Dark mode".
+
+## Styling
+
+The button takes `className`, as any button does. To change the size of the panel, edit the numbers at the top of your copy of `use-panel-place.ts`. The notification inbox uses the same file.
+
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
+
+<Accordions type="single">
+<Accordion title="The colors it uses">
+
+| Token                    | Used for                                 |
+| ------------------------ | ---------------------------------------- |
+| `--butterui-surface`     | Panel and full page                      |
+| `--butterui-raised`      | Tags, gray rows, behind a loading picture |
+| `--butterui-foreground`  | Titles, button on hover                  |
+| `--butterui-muted`       | Button, dates and text                   |
+| `--butterui-border`      | Edges and lines                          |
+| `--butterui-accent`      | "New", links, and the icon on hover       |
+| `--butterui-accent-fill` | Dots                                     |
+| `--butterui-danger`      | The error message                        |
+| `--butterui-ring`        | Focus outline                            |
+| `--butterui-radius`      | Corners of the panel and the full page   |
+
+</Accordion>
+<Accordion title="Change the words">
+
+| Text                                | Set it with                            |
+| ----------------------------------- | -------------------------------------- |
+| Title, text, details, picture and tag of an entry | `entries`                         |
+| "What's new" on the button          | `children`                             |
+| "2 new", for screen readers         | Your copy of `changelog-button.tsx`    |
+| "What's new" in the panel           | Your copy of `changelog-header.tsx`    |
+| "New", "Read more"                  | Your copy of `changelog-entry-content.tsx` |
+| "See the full changelog"            | Your copy of `changelog-footer.tsx`    |
+| "Nothing new yet"                   | Your copy of `changelog-empty.tsx`     |
+| "Loading updates", for screen readers | Your copy of `changelog-skeleton.tsx` |
+| "Couldn't load the updates", "Retry" | Your copy of `changelog-error.tsx`    |
+
+Dates in the panel follow the language of the browser, and dates on the full page follow your server's. If your app has several languages, call your translation function in these files, and pass your language in `changelog-dates.ts`.
+
+</Accordion>
+</Accordions>
+
+### Restyle one part
+
+Import the part, add your own classes, and pass it back. This dot is blue instead of gold.
+
+```tsx
+import {
+  ChangelogDot,
+  ChangelogWidget,
+} from "@/components/butterui/changelog-widget/changelog-widget";
+
+<ChangelogWidget
+  entries={entries}
+  dot={<ChangelogDot className="bg-blue-600" />}
+/>
+```
+
+The label on an entry works the same way, with [`ChangelogTag`](#tags). To change it everywhere at once, edit its file in your project.
+
+## Troubleshooting
+
+<Accordions type="single">
+<Accordion title="The dot never goes away">
+
+Your app keeps the last seen entry. Save the `id` from `onSeen` and pass it back as `lastSeenId`, as in [Usage](#usage).
+
+</Accordion>
+<Accordion title="Everything is new again">
+
+The entry in `lastSeenId` isn't in the list any more, or its `id` changed. Keep each `id` the same for good, also when you change the title.
+
+</Accordion>
+<Accordion title="A new entry has no dot">
+
+New entries go at the top. The widget doesn't sort the list, so sort it by date if your data comes in another order.
+
+</Accordion>
+<Accordion title="It doesn't open by itself">
+
+The entry has to be new, so it must be above `lastSeenId` in the list. The panel also stays closed if people were typing, another dialog was open, or the button is hidden. It tries again the next time the page loads.
+
+</Accordion>
+<Accordion title="A link reloads the whole page">
+
+They are normal links. Use your router in `onLinkClick`, as in [Links](#links).
+
+</Accordion>
+</Accordions>

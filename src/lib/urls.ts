@@ -2,8 +2,8 @@
 export const DOCS_URL = "/docs";
 export const START_URL = "/docs/installation";
 export const THEMING_URL = "/docs/theming";
-/** The "Ready for AI tools" section of the introduction. */
-export const AI_DOCS_URL = "/docs#ready-for-ai-tools";
+export const ACCESSIBILITY_URL = "/docs/accessibility";
+export const AI_DOCS_URL = "/docs/use-with-ai";
 export const COMPONENTS_URL = "/components";
 export const CHANGELOG_URL = "/changelog";
 export const PRIVACY_URL = "/privacy";

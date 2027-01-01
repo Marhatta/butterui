@@ -281,7 +281,7 @@ export const TaskTray = forwardRef<HTMLElement, TaskTrayProps>(
 );
 
 const surfaceStyles = cn(
-  "overflow-hidden border border-butterui-border bg-butterui-surface text-butterui-foreground shadow-md",
+  "overflow-hidden border border-butterui-border bg-butterui-surface text-butterui-foreground shadow-sm",
   // The tray itself takes focus after Dismiss. Its ring shows on the surface.
   "group-focus-visible/tray:outline-2 group-focus-visible/tray:outline-butterui-ring group-focus-visible/tray:outline-offset-2",
 );

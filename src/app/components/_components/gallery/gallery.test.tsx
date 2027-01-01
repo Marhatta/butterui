@@ -20,7 +20,7 @@ beforeEach(() => window.history.replaceState(null, "", "/components"));
 const names = () =>
   screen
     .getAllByRole("heading", { level: 2 })
-    // The first span in the link is the name. The next is the category tag.
+    // The first span in the link is the name.
     .map((heading) => heading.querySelector("a > span")?.textContent);
 
 test("shows every component, with a count on each filter", () => {

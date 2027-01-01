@@ -3,6 +3,7 @@ icon: ArrowDownToLine
 title: Follow tail
 description: A scroll area that stays at the newest content, and leaves people alone when they scroll up.
 status: new
+related: [task-tray, ghost-field]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -12,6 +13,9 @@ import FollowTailPreview from "./examples/preview";
 import FollowTailAiAnswer from "./examples/ai-answer";
 import FollowTailBuildLog from "./examples/build-log";
 import FollowTailChat from "./examples/chat";
+import FollowTailWithDivider from "./examples/divider";
+import FollowTailImportantRows from "./examples/important-rows";
+import FollowTailSkipCount from "./examples/skip-count";
 import FollowTailOwnPill from "./examples/pill";
 
 <ComponentPreview path="components/follow-tail/examples/preview.tsx" className="min-h-112">
@@ -20,22 +24,28 @@ import FollowTailOwnPill from "./examples/pill";
 
 <UseWhen
   use="New content keeps arriving at the end, such as a log, a chat, an AI answer or a live feed."
-  avoid="The whole page scrolls, the newest item is at the top, or the list is virtualized (only the rows in view are on the page)."
+  avoid={[
+    "People only need to know how far a job is, not read its output.",
+    "The newest item is at the top.",
+    "The whole page scrolls, or the list is virtualized (only the rows in view are on the page).",
+  ]}
 />
 
-An AI agent at work. Scroll up and it stops moving, so you can read. A button then says how many rows are new, and if one of them is an error. Press it, or scroll back to the end, to follow again.
+## Features
 
-The step cards and the made-up run are in files of their own. See [the full example on GitHub](https://github.com/Marhatta/butterui/tree/main/components/follow-tail/examples).
+- Stays at the newest row while content arrives.
+- Stops when people scroll up, so they can read.
+- Shows how many rows are new, and if one is an error.
+- Can mark where people left off, and stop at the start of a long answer.
+- Keeps people's place when older rows load above.
 
-The name comes from `tail -f`, the command that shows a log file as it grows.
-
-## Get the code
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/follow-tail
+npx shadcn@latest add https://butterui.dev/r/follow-tail.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -52,7 +62,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -63,7 +73,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -242,7 +252,7 @@ Save this as `components/butterui/follow-tail/use-content-size.ts`. It notices w
 </Step>
 <Step>
 
-### Shared hooks
+### Shared hooks [!toc]
 
 This file is shared between ButterUI components, such as the task tray. If you already copied it for another component, skip it.
 
@@ -273,7 +283,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Give `FollowTail` a name, a height and a background color. The rows fade out into that color behind the pill. Put the rows directly inside `FollowTailContent`, each with a `key` that stays the same. Styles for the space around and between rows go there too.
+Give `FollowTail` a name for screen readers, a height so it can scroll, and a background color. Then put your rows directly inside `FollowTailContent`. Each row needs a `key` that stays the same, such as its id.
 
 ```tsx title="job-log.tsx"
 import {
@@ -294,25 +304,32 @@ export function JobLog({ lines }: { lines: { id: string; text: string }[] }) {
 }
 ```
 
-When a new line arrives, add it to the end of `lines`. The scroller does the rest: it follows, stops when people scroll up, and shows the pill.
+When a new line arrives, add it to the end of `lines`. That's all you do. The scroller sees the new row and follows it.
 
-The pill counts down as people scroll through the new rows. A row can be any component of yours. It needs one outer element, because each element directly inside `FollowTailContent` counts as one row.
+A row can be any component of yours, as long as it has one outer element, because each element directly inside `FollowTailContent` counts as one row.
 
-```tsx
-{messages.map((message) => (
-  <ChatMessage key={message.id} message={message} />
-))}
-```
+<Callout title="Logs and AI answers">
+  Every row stays on the page, so a log that never ends gets slow. Remove the oldest rows now and then, and people still keep their place. If an AI writes Markdown and you turn it into HTML yourself, clean it first.
+</Callout>
 
-It follows anything that makes the content taller: new rows, text that grows, and images that load.
+## When it stops and starts
+
+| What happens | What it does |
+| --- | --- |
+| People scroll up, even a little | Stops following |
+| They scroll back to the end, or press the pill | Follows again |
+| A new row gets taller than the box, with `stopAtLongRows` | Stops at the start of that row |
+| They select text | Stays still when new content arrives, so they can copy |
+| They hold the mouse button or a finger on it | Waits, then catches up |
+| Rows are added or removed above | Keeps what they see in the same spot |
+| The box changes size, such as when a phone's keyboard opens | Stays at the end if it was following |
+| The rows are cleared | Follows again |
 
 ## Examples
 
-### Pill
+### Change the button
 
-The button is an arrow, and says "3 new" once rows arrive. Text added to the last row shows as "New content". Pass your own text as `pill`, or a `FollowTailPill` with a `className` to restyle it. `pill={false}` hides it.
-
-Here the corners are less round. Add a few notes to see it. To change the gold color, use `data-new:` classes, such as `data-new:bg-blue-600 data-new:text-white`.
+When people scroll up, a small button shows that takes them back to the end. We call it the pill. At first it's an arrow, and once new rows arrive it says "3 new". Pass your own text as `pill`, or a `FollowTailPill` if you want to change how it looks. Add a few notes here to see it.
 
 <ComponentPreview path="components/follow-tail/examples/pill.tsx">
   <FollowTailOwnPill />
@@ -325,49 +342,67 @@ Here the corners are less round. Add a few notes to see it. To change the gold c
 >
 ```
 
-### New line
+The pill turns gold while something is new. To change that color, use `data-new:` classes, such as `data-new:bg-blue-600 data-new:text-white`. If you don't want the button at all, pass `pill={false}`.
 
-Add `divider` to show a line above the first new row, so people can find where they left off. The pill goes to that line first, and to the end when they press it again. With only a few new rows, it goes straight to the end, where the line is in view too. The line goes away when more arrives after that. It also marks what arrived while people were on another browser tab.
+### Mark where people left off
 
-The line comes ready to use. Pass your own word, such as `divider="Unread"`, or a `FollowTailDivider` with a `className` to restyle it. The space around the line opens up by itself. To change it, give `FollowTailContent` another margin, such as `*:data-first-new:mt-12`.
+Add `divider` and a line shows above the first new row, like in a chat app. Scroll up, add some messages, then press the pill.
+
+<ComponentPreview path="components/follow-tail/examples/divider.tsx">
+  <FollowTailWithDivider />
+</ComponentPreview>
 
 ```tsx
 <FollowTail aria-label="Messages" divider>
 ```
 
-### Long answers
+The pill takes people to the line first, and to the end on the next press. The line says "New". Pass your own word, such as `divider="Unread"`, or a `FollowTailDivider` to change how it looks.
 
-Add `stopAtLongRows` when a new row can get taller than the box, such as an AI answer. It stops at the start of that row, so people can read from the top while the rest is written. The pill, or scrolling to the end, follows the last words again.
+### Stop at a long answer
+
+A long AI answer can push its own first lines out of view while people are still reading them. Add `stopAtLongRows`, and it stops at the start of a row that gets taller than the box.
+
+<ComponentPreview path="components/follow-tail/examples/ai-answer.tsx" className="min-h-80">
+  <FollowTailAiAnswer />
+</ComponentPreview>
 
 ```tsx
 <FollowTail aria-label="Conversation" stopAtLongRows>
 ```
 
-Without it, the scroller always stays with the last line, which suits logs.
+Press the pill to go on following.
 
-### Important rows
+### Point out errors
 
-Add `data-important` to a row that people shouldn't miss, and say what it is. The pill then says "12 new, 1 error" and goes to the error first. The word is up to you, such as `warning` or `mention`. With more than one, the pill adds an "s".
+An error in a busy log is easy to miss. Add `data-important` to that row, with a word for what it is. Scroll up here and add lines, and the pill says "4 new, 1 error" and goes to the error first.
+
+<ComponentPreview path="components/follow-tail/examples/important-rows.tsx">
+  <FollowTailImportantRows />
+</ComponentPreview>
 
 ```tsx
 <p data-important={line.failed ? "error" : undefined}>{line.text}</p>
 ```
 
-If new rows have different words, the pill shows the first one, and the others after that.
+You can use any word, such as `warning` or `mention`.
 
-### Rows that don't count
+### Leave rows out of the count
 
-Add `data-skip-count` to a row that isn't news, such as a date or "Alex is typing…".
+Some rows aren't news, such as a date or "Alex is typing…". Add `data-skip-count` and they're left out of the number. Scroll up, then add a day, and only its two messages count.
+
+<ComponentPreview path="components/follow-tail/examples/skip-count.tsx">
+  <FollowTailSkipCount />
+</ComponentPreview>
 
 ```tsx
-<p data-skip-count>Alex is typing…</p>
+<p data-skip-count>Tuesday</p>
 ```
 
-With your own component, pass the attribute on to its outer element.
+If the row is a component of your own, pass the attribute on to its outer element.
 
 ### Go to the end from your app
 
-Control `following` to decide this yourself. Setting it to `true` goes to the end. A chat does this when people send a message, even if they had scrolled up.
+Keep `following` in your own state, and set it to `true` when you want to go to the end. A chat does this when people send a message.
 
 ```tsx
 const [following, setFollowing] = useState(true);
@@ -386,7 +421,7 @@ function send(text: string) {
 
 ### Start at the top
 
-Use `defaultFollowing={false}` for something people read from the start, such as the log of a finished job. It follows once they reach the end.
+Some things are read from the start, such as the log of a job that's already done. Use `defaultFollowing={false}` for those. It starts following once people reach the end.
 
 ```tsx
 <FollowTail aria-label="Job log" defaultFollowing={false}>
@@ -394,7 +429,7 @@ Use `defaultFollowing={false}` for something people read from the start, such as
 
 ### Load older rows
 
-`FollowTail` takes every normal prop, so use `onScroll` to load more near the top. Add the older rows before the others, and people stay where they are.
+Use `onScroll` to load older rows when people get near the top, and add them before the others. The row people are reading stays where it is.
 
 ```tsx
 <FollowTail
@@ -405,11 +440,11 @@ Use `defaultFollowing={false}` for something people read from the start, such as
 >
 ```
 
-`loadOlder` should do nothing while it's already loading.
+`onScroll` runs many times, so `loadOlder` should do nothing while it's already loading.
 
 ### Your own count
 
-To count something other than rows, reset your own number in `onFollowingChange` and pass it as the pill's text.
+The pill counts rows. If you'd rather show a number of your own, such as unread messages, keep it in state. Set it back to 0 in `onFollowingChange`, and pass it as the pill's text.
 
 ```tsx
 <FollowTail
@@ -421,12 +456,12 @@ To count something other than rows, reset your own number in `onFollowingChange`
 
 ## Real-world examples
 
-Each example is a small part of a real app. Scroll up in one while it runs.
+Each of these is a small part of a real app. Scroll up while one runs.
 
-<Tabs items={["Build log", "Chat", "AI answer"]}>
+<Tabs items={["Build log", "Chat"]}>
 <Tab value="Build log">
 
-Prints several lines a second and keeps only the newest 100. The pill says when there was a warning, and goes there first. Scroll up and the line you're reading stays where it is, even while old lines are removed. The header uses `onFollowingChange` to show whether it's live.
+A build log that prints several lines a second and keeps only the newest 100. Scroll up, and the line you're reading stays where it is. The header uses `onFollowingChange` to show whether it's live.
 
 <ComponentPreview path="components/follow-tail/examples/build-log.tsx" className="min-h-80">
   <FollowTailBuildLog />
@@ -435,36 +470,14 @@ Prints several lines a second and keeps only the newest 100. The pill says when 
 </Tab>
 <Tab value="Chat">
 
-Sending a message goes to the end. Scroll up and get 8 messages to see the line and the pill. "Alex is typing…" doesn't count, and older messages load above without moving the ones people see. Each row is a `ChatMessage` component.
+A chat. Sending a message takes you to the end, and older messages load above without moving the ones you see. Each row is a `ChatMessage` component.
 
 <ComponentPreview path="components/follow-tail/examples/chat.tsx" className="min-h-96">
   <FollowTailChat />
 </ComponentPreview>
 
 </Tab>
-<Tab value="AI answer">
-
-One row that grows word by word. It stops when the start of the answer reaches the top of the box. Press the pill to stay with the last words instead.
-
-<ComponentPreview path="components/follow-tail/examples/ai-answer.tsx" className="min-h-80">
-  <FollowTailAiAnswer />
-</ComponentPreview>
-
-</Tab>
 </Tabs>
-
-## When it stops and starts
-
-| What happens | What it does |
-| --- | --- |
-| People scroll up, even a little | Stops following |
-| They scroll back to the end, or press the pill | Follows again |
-| A new row gets taller than the box, with `stopAtLongRows` | Stops at the start of that row |
-| They select text | Stays still when new content arrives, so they can copy |
-| They hold the mouse button or a finger on it | Waits, then catches up |
-| Rows are added or removed above | Keeps what they see in the same spot |
-| The box changes size, such as when a phone's keyboard opens | Stays at the end if it was following |
-| The rows are cleared | Follows again |
 
 ## API Reference
 
@@ -522,7 +535,7 @@ The button. It accepts every `<button>` prop. Pass children to use your own text
 
 The line. It accepts every `<div>` prop. Pass children to use your own word.
 
-### Data attributes
+### Data attributes [!toc]
 
 | Attribute        | Values                                            |
 | ---------------- | ------------------------------------------------- |
@@ -536,7 +549,9 @@ The line. It accepts every `<div>` prop. Pass children to use your own word.
 
 The scroll area is a named region, and the rows are in an element with `role="log"`.
 
-### Keyboard Interactions
+With reduced motion on, it goes to new content at once, and rows don't fade in.
+
+### Keyboard Interactions [!toc]
 
 | Key                        | Description                                         |
 | -------------------------- | --------------------------------------------------- |
@@ -547,7 +562,7 @@ The scroll area is a named region, and the rows are in an element with `role="lo
 
 After the pill goes away, focus moves to the scroll area, so people don't lose their place.
 
-### Screen readers
+### Screen readers [!toc]
 
 - New rows are read out politely. Words added to a row that's already there are not.
 - For an answer that's written word by word, set `aria-busy` on `FollowTailContent` until it's done. Support differs between screen readers.
@@ -555,46 +570,18 @@ After the pill goes away, focus moves to the scroll area, so people don't lose t
 - The pill's name includes what to expect: "3 new, jump to latest", "jump to first new one" with a line, or "jump to error" with an important row.
 - The line is hidden from screen readers. New rows are already read out as they arrive.
 
-### Moving content
+### Moving content [!toc]
 
 Content that moves by itself for more than five seconds needs a way to pause it ([WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)). Scrolling up does that here.
 
-### Size and contrast
+## Styling
 
-- The pill is 36px tall, with a tap area of at least 44px.
-- In high contrast mode, the pill has a visible border.
+The scroll area comes without a look of its own, apart from a thin scrollbar. Give it a border, a background and a height with `className`.
 
-## Security
-
-The scroller makes no requests and stores nothing. It works with a strict Content Security Policy.
-
-- **Show rows as text.** Logs and AI answers can hold HTML from other people. React shows it as plain text. If you turn Markdown into HTML yourself, clean it first.
-- **Keep the list short.** Every row stays on the page. For a log that never ends, remove the oldest rows. People keep their place.
-
-## Motion
-
-New content glides into view, quickly at first and slower near the end. If more arrives on the way, the glide heads for the new end. Scrolling up stops it at once. From far away, only the last screen glides.
-
-One to three new rows fade in as they arrive. Bigger groups, fast logs and older rows added above just appear. A row with a CSS animation of its own keeps it.
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
 <Accordions type="single">
-<Accordion title="What moves, and what reduced motion does">
-
-| Moment                | Motion                  | With reduced motion |
-| --------------------- | ----------------------- | ------------------- |
-| New content arrives   | Scrolls, and slows down near the end | Goes there at once  |
-| The pill is pressed   | Scrolls, and slows down near the end | Goes there at once  |
-| A new row arrives at the end | Fades in, 250ms | Shows at once |
-| The "New" line comes or goes | None             | None                |
-| The pill comes or goes | Fades and moves, `butterSpring` | Changes at once |
-| The fade behind it comes or goes | Fades, `butterSpring` | Changes at once |
-
-</Accordion>
-</Accordions>
-
-## Customization
-
-The scroll area has no look of its own, except a thin scrollbar. Give it a border, a background and a height with `className`. The pill takes its colors from the ButterUI tokens. See [Theming](/docs/theming).
+<Accordion title="The colors it uses">
 
 | Token                           | Used for                             |
 | ------------------------------- | ------------------------------------ |
@@ -608,9 +595,7 @@ The scroll area has no look of its own, except a thin scrollbar. Give it a borde
 | `--butterui-ring`               | Focus outline                        |
 | `--butterui-muted`              | Scrollbar                            |
 
-### Text
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text                       | Set it with                         | Default              |
@@ -625,37 +610,61 @@ If your app has several languages, call your translation function in your copy o
 </Accordion>
 </Accordions>
 
+### Restyle one part
+
+Import the part, add your own classes, and pass it back. Here both the button and the line are blue.
+
+```tsx
+import {
+  FollowTail,
+  FollowTailDivider,
+  FollowTailPill,
+} from "@/components/butterui/follow-tail/follow-tail";
+
+<FollowTail
+  aria-label="Messages"
+  pill={<FollowTailPill className="data-new:bg-blue-600 data-new:text-white" />}
+  divider={
+    <FollowTailDivider className="text-blue-600 before:border-blue-600" />
+  }
+>
+```
+
+To change it everywhere at once, edit its file in your project.
+
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="It doesn't scroll">
 
-It needs a height, such as `h-80` or `max-h-80`. In a flex column, use `flex-1`, and give the column a height.
+It has no height yet, so it grows with its rows instead of scrolling. Give it one, such as `h-80` or `max-h-80`. In a flex column, use `flex-1`, and give the column a height.
 
 </Accordion>
 <Accordion title="People lose their place when older rows load">
 
-Give each row a `key` that belongs to its data, not its index. With an index, React reuses the rows for other content, so there's nothing to hold on to. The rows also need to be direct children of `FollowTailContent`.
+Check the `key` of your rows. It should belong to the data, such as a message id, and not be the index. With an index, React puts other content in the same rows, so there's nothing to hold on to. The rows also have to be directly inside `FollowTailContent`.
 
 </Accordion>
 <Accordion title="The pill counts too much, or always says 1">
 
-Each direct child of `FollowTailContent` is one row. Remove a wrapper around the rows. For dates and other extra rows, see [Rows that don't count](#rows-that-dont-count).
+There's probably an element around your rows, which then counts as one row. Remove it, so the rows are directly inside `FollowTailContent`. For dates and other extra rows, see [Leave rows out of the count](#leave-rows-out-of-the-count).
 
 </Accordion>
 <Accordion title="Text shows sharply behind the pill">
 
-The fade uses the background color of `FollowTail` itself, not of an element around it. Add one, such as `className="bg-butterui-surface"`.
+The rows fade into the background color of `FollowTail` itself, not of an element around it. Give it one, such as `className="bg-butterui-surface"`.
 
 </Accordion>
 <Accordion title="It goes to the end while people are reading">
 
-Your app controls `following` and keeps it `true`. Update it in `onFollowingChange`.
+Your app controls `following` and never sets it to `false`. Update it in `onFollowingChange`.
 
 </Accordion>
 <Accordion title="Thousands of rows are slow">
 
-Keep only the newest ones, as the build log example does. The scroller keeps people's place when you remove old rows. It doesn't work with virtualized lists.
+Keep only the newest ones, as the build log example does. People don't lose their place when you remove old rows. Virtualized lists don't work here.
 
 </Accordion>
 </Accordions>
+
+The name comes from `tail -f`, the command that shows a log file as it grows. The code of the example at the top of this page is [on GitHub](https://github.com/Marhatta/butterui/tree/main/components/follow-tail/examples).

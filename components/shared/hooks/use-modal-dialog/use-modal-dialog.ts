@@ -8,7 +8,7 @@ import { type RefObject, useLayoutEffect } from "react";
  */
 export function useModalDialog(
   dialog: RefObject<HTMLDialogElement | null>,
-  bell: RefObject<HTMLElement | null>,
+  opener: RefObject<HTMLElement | null>,
 ) {
   // False while it animates out. True again if people reopen it halfway.
   const isPresent = useIsPresent();
@@ -23,8 +23,8 @@ export function useModalDialog(
 
     if (isPresent) {
       // Safari doesn't focus a button on click. The dialog gives focus back to
-      // whatever had it before, so that has to be the bell.
-      if (document.activeElement === document.body) bell.current?.focus();
+      // whatever had it before, so that has to be the button that opened it.
+      if (document.activeElement === document.body) opener.current?.focus();
       element.showModal();
       return () => element.close();
     }
@@ -42,5 +42,5 @@ export function useModalDialog(
       element.removeAttribute("popover");
       element.inert = false;
     };
-  }, [dialog, bell, isPresent]);
+  }, [dialog, opener, isPresent]);
 }

@@ -44,7 +44,7 @@ export default function DockPreview() {
           icon={icon}
           active={open.includes(name)}
           onClick={() => toggle(name)}
-          // Screen readers hear "Mail, 3 unread".
+          // Screen readers hear "Mail, open, 3 unread".
           badge={
             name === "Mail" ? (
               <DockBadge>

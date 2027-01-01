@@ -6,7 +6,7 @@
       "type": "registry:item",
       "title": "Ghost field",
       "description": "A text field that offers the next words in faint text after the caret. Tab adds them.",
-      "registryDependencies": ["marhatta/butterui/setup"],
+      "registryDependencies": ["https://butterui.dev/r/setup.json"],
       "files": [
         {
           "path": "ghost-field.tsx",

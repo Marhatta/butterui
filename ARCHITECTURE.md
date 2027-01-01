@@ -36,7 +36,7 @@ src                        the website, never copied
 │   └── llms               the docs as Markdown for AI tools
 ├── shell                  shared by every page: navigation, footer, headings, links
 └── lib                    the docs pages, their Markdown for AI tools, and the site's addresses
-scripts                    check-fresh, check-llms
+scripts                    check-fresh, check-llms, changelog-pictures
 tests                      shared test code, never copied
 ├── setup.ts, helpers.ts   setup and helpers for the fast tests
 ├── motion.ts              turns "Reduce Motion" on in any test
@@ -72,14 +72,16 @@ People add a component with a command, or copy it by hand from its docs page. Bo
 
 ### With the CLI
 
-`npx shadcn@latest add marhatta/butterui/<name>` reads `registry.json` at the root of this repo, on the `main` branch. That file points to a `registry.json` in each component's folder, which lists the component's files, where to save them and the packages they need. This is shadcn's [GitHub registry](https://ui.shadcn.com/docs/registry/github) format, so there is nothing to build or host. We use the shadcn tool because many projects already know it. It isn't a dependency, and people don't need shadcn/ui.
+`npx shadcn@latest add https://butterui.dev/r/<name>.json` reads one file from the website, with the code of a component, where to save it and the packages it needs. `pnpm build` makes these files in `public/r/`, with the `shadcn build` command, from the `registry.json` at the root of this repo. That file points to a `registry.json` in each component's folder, which lists the component's files. A new component can be added once the website with it is live. We use the shadcn tool because many projects already know it. It's a dev dependency here, only to build these files. People don't need shadcn/ui.
+
+The lists are in shadcn's [registry](https://ui.shadcn.com/docs/registry/getting-started) format. They name each other by their website address. The older command, `npx shadcn@latest add marhatta/butterui/<name>`, still works. `https://butterui.dev/r/registry.json` lists every item, for `npx shadcn@latest list` and `search`.
 
 - Every component depends on `setup`: the springs, the colors and `cn`. The tool skips files that are already there.
 - A list can only name files in its own folder. So `setup` and each shared hook are items in `components/shared/registry.json`, and a component names the ones it needs in `registryDependencies`.
 - Items use the types `registry:item` and `registry:file`. They keep our code exactly as written. Other types set up shadcn/ui first and rewrite imports.
 - `components/shared/utils.ts` has the same text as the one shadcn/ui adds, so the tool doesn't ask to replace it. That's why Biome doesn't format it.
 
-`pnpm test` fails when a `registry.json` is missing a component, file or package. `pnpm check:fresh` checks them with shadcn's own validator, then adds every component to a new Next.js app and builds it.
+`pnpm test` fails when a `registry.json` is missing a component, file or package. `pnpm check:fresh` checks them with shadcn's own validator, then adds every component to a new Next.js app with the real install command and builds it.
 
 ### By hand
 

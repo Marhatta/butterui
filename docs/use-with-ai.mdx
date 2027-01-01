@@ -1,0 +1,202 @@
+---
+icon: Bot
+title: Use with AI
+description: Prompts that help Cursor, Claude Code, Copilot and other AI tools use ButterUI well.
+---
+
+Your AI tool can install ButterUI components, put them to work in your app, and change them later. Give it the address of a component's page, and it reads the real code and props instead of guessing.
+
+The prompts below are for tools that can edit your files and run commands, such as Cursor, Claude Code or Copilot. They all use the [dock](/docs/components/dock) as the example. For another component, change its name and the address, such as `task-tray.md`.
+
+## Set up ButterUI
+
+Do this once per project, before your first component.
+
+```txt
+Set up ButterUI in this project.
+
+Read https://butterui.dev/docs/installation.md first, and follow its steps.
+
+Before you change anything, check that:
+- the project uses React 18 or 19
+- it uses Tailwind CSS 4. If it's version 3, stop and tell me
+- the "@/" import alias works. If there is none, set it up
+
+Then:
+1. Run the setup command from that page.
+2. Import tokens.css in the global CSS file, below the Tailwind import. Work out the path from where that CSS file is.
+3. If lib/utils.ts already has a "cn" helper, keep mine.
+
+When you're done, run the type check and the build, and fix what fails. Then list the files you added or changed.
+```
+
+## Find the right component
+
+Not sure what fits? Let the tool look at your app first. It doesn't change any code.
+
+```txt
+Read https://butterui.dev/llms.txt, then look at my app.
+
+Which ButterUI components would help the people who use it, and on which page?
+
+For each one you suggest:
+- read its page first, and check "Avoid it when"
+- name the file where it would go
+- say in one sentence what gets better for people
+
+Suggest three at most, the most useful one first. If what I have is already fine, say so. Don't change any code yet.
+```
+
+## Add a component
+
+The more you say about where it goes and what it should do, the less the tool has to guess. Replace the two lines in brackets, or delete them and let it ask you.
+
+```txt
+Add the ButterUI dock to my app.
+
+Where: [the page or file, such as src/app/dashboard/page.tsx]
+What it should do: [such as "open Home, Inbox and Settings, and show the number of unread messages on Inbox"]
+
+Read https://butterui.dev/docs/components/dock.md first. It has the install command, the props, examples and the full code.
+
+1. Install it with the command on that page. Don't write the component from memory.
+2. Look at how my app loads data, handles errors and names things, and do it the same way.
+3. Connect it to my real data and actions. If you can't find them, ask me. Don't make up sample data.
+4. If it has props for loading, success and errors, connect those too, with words that tell people what happened.
+
+Rules:
+- Use only props that are on that page.
+- Write my code in my own files. Leave the component's files as they are.
+- Give it the names screen readers need, such as aria-label.
+
+When you're done:
+- run the type check and the linter, and fix what fails
+- try it with only the keyboard, in dark mode and at phone width, if you can open a browser
+- tell me what you changed, how to try it, and what you couldn't check
+```
+
+## Change how it looks or works
+
+Say what you want to see, not how to code it. "Smaller, and without the bounce" is a good start.
+
+```txt
+Change the ButterUI dock in my app.
+
+What I want: [such as "smaller icons, and our blue for the badge"]
+
+Read https://butterui.dev/docs/components/dock.md first, and use the first of these that works:
+1. a prop
+2. a className, on the component or on one of its parts
+3. a --butterui-* variable, if it should change in every component
+4. a change in the component's own files
+
+If you edit the component's files:
+- make the smallest change that works
+- keep the keyboard support, the focus outline and the screen reader text
+- keep it still when reduced motion is on
+- keep the --butterui-* colors, and don't add a package
+
+Tell me what you changed and why, so I can do it again after an update.
+```
+
+For your own colors in the whole app you don't need a prompt. Copy the CSS from [Theming](/docs/theming).
+
+## Fix a problem
+
+Say what you did, what happened, and what you expected. If there is an error in the browser's console, paste it too.
+
+```txt
+The ButterUI dock doesn't work as expected in my app.
+
+What I did: [such as "pressed Inbox"]
+What happened: [such as "the page didn't change"]
+What I expected: [such as "the inbox opens"]
+Error, if there is one: [paste it here]
+
+Read https://butterui.dev/docs/components/dock.md, and start with "Troubleshooting". Compare the example under "Usage" with my code.
+
+Find the cause before you change anything, and explain it in a sentence or two. Look in this order:
+1. my code that uses the component
+2. the setup: the tokens.css import, the Tailwind version and the "use client" line
+3. the component's own files, and if I changed them
+
+Then fix the cause, not only what it looks like. Don't turn off a type or lint error to make it go away.
+```
+
+## Update to a newer version
+
+The files are yours, so nothing updates by itself. Commit your work first, so you can see what changes and go back. The [changelog](/changelog) says what's new.
+
+```txt
+Update the ButterUI dock in my app to the newest version.
+
+1. Find its files in components/butterui/dock, or in src/components/butterui/dock.
+2. List what I changed in them since they were added. Use git if you can.
+3. Read https://butterui.dev/docs/components/dock.md for the new code.
+4. Bring in the new version, with every file it needs, and put my changes back on top.
+5. If a change of mine no longer fits, stop and ask me.
+
+Run the type check. Then tell me what's different for the people who use my app, and if I have to change how I use the component.
+```
+
+## Use it without React or Tailwind CSS 4
+
+On Vue, Svelte, Tailwind CSS 3 or plain CSS, your AI tool can write its own version from our code. The MIT license allows that. We don't test those versions, and our updates don't reach them, so plan some time to try yours.
+
+```txt
+Build my own version of the ButterUI dock for this project.
+
+It's made for React and Tailwind CSS 4, and my project uses something else. Check what I use, and write it the way a developer who knows it well would.
+
+Read these first:
+- https://butterui.dev/docs/components/dock.md for the code and how it behaves
+- https://butterui.dev/docs/installation.md for the shared files it uses
+
+Before you write code, list everything the component does: each state, key, touch action and screen reader message. Show me the list.
+
+Then build it:
+- Keep the colors as CSS variables, with the same --butterui-* names, in light and dark.
+- For the animation, use a package I already have, or plain CSS. Ask me before you add one.
+- With reduced motion on, nothing should slide or bounce.
+
+When you're done, go through your list. Tell me what works, what doesn't, and what you couldn't check.
+```
+
+## Save the rules in your project
+
+To skip the explaining next time, add this to your project's `AGENTS.md` or `CLAUDE.md`. Many AI tools read one of them in every chat.
+
+```md title="AGENTS.md"
+## ButterUI
+
+ButterUI components are in `components/butterui/`, or in
+`src/components/butterui/` if the project has a `src` folder. They are copied
+from https://butterui.dev, so the files are ours.
+
+- Before you build a new UI part, check that folder and
+  https://butterui.dev/llms.txt for one that fits.
+- Before you use a component, read its page:
+  `https://butterui.dev/docs/components/<name>.md`. Don't guess its props.
+- To add one, run `npx shadcn@latest add https://butterui.dev/r/<name>.json`.
+- Change the look with the `--butterui-*` variables or `className`. Edit the
+  component's files only when I ask.
+- Components only show things. Loading, saving and retrying is the app's job.
+- Keep keyboard support, focus outlines and reduced motion when you edit one.
+```
+
+## Check the result
+
+AI tools make mistakes, and some are easy to miss. Before you ship, take a minute to:
+
+- press every button, and try it with only the keyboard
+- look at it in dark mode and on a phone
+- turn off your internet, and see what people see when something fails
+- search the changes for made-up data, such as "John Doe"
+
+## In a chat that can't see your files
+
+Press "Copy page" at the top of a component's page, and paste it into ChatGPT or Claude. Add your own code below it, and ask.
+
+## Pages as plain text
+
+Add `.md` to the address of any page, as in [/docs/components/dock.md](/docs/components/dock.md). There is also a [list of all pages](/llms.txt), and [everything in one file](/llms-full.txt).

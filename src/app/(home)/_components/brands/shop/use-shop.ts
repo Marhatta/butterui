@@ -5,6 +5,7 @@ import { useFakeInbox } from "@/components/notification-inbox/examples/parts/use
 import type { Task } from "@/components/task-tray/task-tray";
 import { COFFEE, type Coffee, PHOTOS } from "./shop-data";
 import { shopNews } from "./shop-news";
+import { SHOP_UPDATES } from "./shop-updates";
 
 export type ShopState = ReturnType<typeof useShop>;
 
@@ -22,6 +23,7 @@ export function useShop() {
   const [photos, setPhotos] = useState(PHOTOS);
   const [trayOpen, setTrayOpen] = useState(true);
   const inbox = useFakeInbox(shopNews);
+  const [lastSeenUpdate, setLastSeenUpdate] = useState(SHOP_UPDATES[1]?.id);
   const [touring, setTouring] = useState(false);
   const [tourStep, setTourStep] = useState<string>();
 
@@ -57,6 +59,8 @@ export function useShop() {
     trayOpen,
     setTrayOpen,
     inbox,
+    lastSeenUpdate,
+    setLastSeenUpdate,
     touring,
     setTouring: (open: boolean) => {
       // Starts over each time.

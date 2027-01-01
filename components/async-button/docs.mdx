@@ -2,6 +2,7 @@
 icon: MousePointerClick
 title: Async button
 description: A button that shows people their action is working, done or failed.
+related: [task-tray, autosave-field]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -23,20 +24,28 @@ import AsyncButtonStatuses from "./examples/statuses";
 
 <UseWhen
   use="A press starts a task that takes time and can fail, such as saving or uploading."
-  avoid="The action is instant (use a normal button), or it opens another page (use a link)."
+  avoid={[
+    "The action is instant.",
+    "It opens another page.",
+    "Many tasks run at once, such as a batch of uploads.",
+  ]}
 />
 
-Use it for any action that takes a moment, such as saving a form or uploading a file. While the task runs, the button shows a spinner. When it's done, it shows a tick. If it fails, it turns red and offers a retry.
+## Features
 
-The button doesn't run the task itself. Your app does the work and tells the button what to show, using the `status` prop. That keeps the button simple, and it works with any way you fetch data.
+- Shows a spinner while it works, a tick when it's done, and a retry when it fails.
+- Ignores extra presses while it works, so nothing is sent twice.
+- Skips the spinner when the task is fast, so it never flashes.
+- Keeps its size, so nothing around it moves.
+- Works with anything that loads data. Your app runs the task, and the button shows how it went.
 
-## Get the code
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/async-button
+npx shadcn@latest add https://butterui.dev/r/async-button.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -53,7 +62,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -64,7 +73,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -84,7 +93,7 @@ Save this as `components/butterui/async-button.tsx`.
 </Step>
 <Step>
 
-### Shared hooks
+### Shared hooks [!toc]
 
 These files are shared between ButterUI components, such as the autosave field and the task tray. If you already copied one for another component, skip it.
 
@@ -115,7 +124,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Keep the status in state. Set it to `pending` when the task starts, then to `success` or `error` when it ends. Swap `saveChanges` for your own request.
+The button doesn't run your task. It only shows how the task is going, and you tell it through `status`. So keep the status in state, and change it as your task moves on. In this example, `saveChanges` stands for your own request.
 
 ```tsx title="save-button.tsx"
 "use client";
@@ -150,14 +159,19 @@ export function SaveButton() {
 }
 ```
 
-The button stays on `success` until you change it. To let people press it again, go back to `idle` after a moment.
+1. `idle` is the normal state. The button shows your text and waits for a press.
+2. `pending` is for when the task has started.
+3. `success` is for when it worked.
+4. `error` is for when it failed. Pressing the button again runs your `onClick` once more, so people can retry.
+
+The button stays on `success` until you change it. If people should be able to press it again, set it back to `idle` after a second or two.
 
 ```tsx
 setStatus("success");
 setTimeout(() => setStatus("idle"), 2000); // [!code highlight]
 ```
 
-If you use a data library, you don't need your own state. TanStack Query, for example, has the same four statuses.
+If you use a data library, you probably have this status already. TanStack Query, for example, uses the same four names, so you can pass its status straight to the button.
 
 ```tsx
 const save = useMutation({ mutationFn: saveChanges });
@@ -171,7 +185,7 @@ const save = useMutation({ mutationFn: saveChanges });
 
 ### Statuses
 
-The button has four statuses. People can only press it in `idle` and `error`, so a task can't start twice.
+These are the four statuses side by side. People can only press the button in `idle` and `error`.
 
 <ComponentPreview path="components/async-button/examples/statuses.tsx">
   <AsyncButtonStatuses />
@@ -184,11 +198,9 @@ The button has four statuses. People can only press it in `idle` and `error`, so
 | `success` | A tick, and `successLabel` if set.    | Does nothing.                         |
 | `error`   | An alert icon and `errorLabel`.       | Calls `onClick`, so people can retry. |
 
-While the button is `pending` or `success`, a press does nothing. It also won't submit a form.
+### Change the text
 
-### Labels
-
-Use `pendingLabel`, `successLabel` and `errorLabel` to put text beside the icon.
+You can give each status its own words, which show next to the icon.
 
 <ComponentPreview path="components/async-button/examples/labels.tsx">
   <AsyncButtonLabels />
@@ -206,11 +218,11 @@ Use `pendingLabel`, `successLabel` and `errorLabel` to put text beside the icon.
 </AsyncButton>
 ```
 
-Without labels, `pending` and `success` show only the icon. Screen readers still hear "Working" and "Done". The error label is "Retry" unless you change it.
+If you don't, people see only the spinner and the tick, and the word "Retry" after an error. For `errorLabel`, write your own message instead of showing the one from your server. Server messages are hard to understand, and can give away details people shouldn't see.
 
-### Icon
+### Add an icon
 
-Put any icon before the text, from any icon library or your own SVG. It gets the same size as the status icons.
+Put an icon before the text, as you would in any button. It's sized to match the spinner and the tick.
 
 <ComponentPreview path="components/async-button/examples/icon.tsx">
   <AsyncButtonIcon />
@@ -223,9 +235,9 @@ Put any icon before the text, from any icon library or your own SVG. It gets the
 </AsyncButton>
 ```
 
-### Form
+### Use it in a form
 
-Inside a form, set `type="submit"`. Leave out `onClick`: your submit handler sets the status, the same way as above.
+Set `type="submit"`, and change the status in the form's submit handler instead of in `onClick`.
 
 <ComponentPreview path="components/async-button/examples/form.tsx">
   <AsyncButtonForm />
@@ -245,14 +257,16 @@ Inside a form, set `type="submit"`. Leave out `onClick`: your submit handler set
 </form>
 ```
 
+The button ignores a second press while it's working, but that only happens in the browser. For something like a payment, make sure your server can also handle the same request arriving twice.
+
 ## Real-world examples
 
-Each example is a small part of a real app, with pretend work in place of your own requests. Press its button to start it.
+Each of these is a small part of a real app. The work is pretend, so press anything you like.
 
 <Tabs items={["Checkout", "Follow", "Invite link", "Delete project"]}>
 <Tab value="Checkout">
 
-A checkout form submits a payment, and every second one is declined. The button uses all three labels: "Paying…", "Paid", and an error that tells people their card was declined.
+A checkout form where every second payment is declined. The button uses all three labels: "Paying…", "Paid", and an error that tells people their card was declined.
 
 <ComponentPreview path="components/async-button/examples/checkout.tsx" className="min-h-56">
   <AsyncButtonCheckout />
@@ -261,7 +275,7 @@ A checkout form submits a payment, and every second one is declined. The button 
 </Tab>
 <Tab value="Follow">
 
-A profile follow button uses only `status` and its text. The spinner and the tick show without words, and screen readers still hear "Working" and "Done".
+A follow button on a profile. It has no labels, only `status` and its text. People see the spinner and the tick, and screen readers still hear "Working" and "Done".
 
 <ComponentPreview path="components/async-button/examples/follow.tsx" className="min-h-56">
   <AsyncButtonFollow />
@@ -270,7 +284,7 @@ A profile follow button uses only `status` and its text. The spinner and the tic
 </Tab>
 <Tab value="Invite link">
 
-Copying a link finishes at once, so the spinner never shows. People see "Copied" right away.
+Copying a link finishes at once, so the spinner never shows and people see "Copied" right away.
 
 <ComponentPreview path="components/async-button/examples/copy-link.tsx" className="min-h-56">
   <AsyncButtonCopyLink />
@@ -279,7 +293,7 @@ Copying a link finishes at once, so the spinner never shows. People see "Copied"
 </Tab>
 <Tab value="Delete project">
 
-The delete button stays blocked until people type the project name. It uses `aria-disabled` instead of `disabled`, so keyboard users can still reach it, and screen readers hear why it is blocked.
+The delete button stays blocked until people type the name of the project. It uses `aria-disabled` instead of `disabled`, so keyboard users can still reach it, and screen readers say why it's blocked.
 
 <ComponentPreview path="components/async-button/examples/delete-project.tsx" className="min-h-56">
   <AsyncButtonDeleteProject />
@@ -322,66 +336,37 @@ The delete button stays blocked until people type the project name. It uses `ari
 
 `aria-disabled` set by your app also blocks presses.
 
-### Data attributes
+### Data attributes [!toc]
 
 | Attribute     | Values                                          |
 | ------------- | ----------------------------------------------- |
 | `data-status` | `idle`, `pending`, `success` or `error`. The status being shown. |
 
-### Output
-
-The component renders two elements: the button, and a visually hidden status line right after it for screen readers. In a `space-x-*` row or a button group, wrap it in a `div`.
-
 ## Accessibility
 
 The button is a native `<button>`, so it works with a keyboard and screen readers out of the box. While it is busy, it uses `aria-disabled` instead of `disabled`. That keeps keyboard focus on the button, so people don't lose their place.
 
-### Keyboard Interactions
+With reduced motion on, the button doesn't shrink or shake, and the spinner fades in and out.
+
+### Keyboard Interactions [!toc]
 
 | Key              | Description                                  |
 | ---------------- | -------------------------------------------- |
 | `Tab`            | Moves focus to the button.                   |
 | `Enter`, `Space` | Presses the button, unless it is busy.       |
 
-### Screen readers
+### Screen readers [!toc]
 
 Each time the status changes, screen readers read the new label, so people know the task is running, done or failed. An error is read as "Failed." followed by the label. Going back to `idle` is silent.
 
-### Size and contrast
+## Styling
 
-- The button is 36px tall. An invisible area around it makes the tap area 44px tall.
-- Its size does not change between statuses, so nothing around it moves.
-- In high contrast mode (forced colors) it shows a border, because shadows are removed there.
+To change one button, use `className` as usual, such as `className="w-full"`.
 
-## Security
-
-The button makes no requests and stores nothing. It works with a strict Content Security Policy.
-
-- **Check on your server too.** The button ignores extra presses, but only in the browser. For a payment, your server should also handle the same request twice.
-- **Choose what an error says.** `errorLabel` shows what you pass. Use your own words, not the error from your server.
-
-## Motion
-
-Each animation is short and has a calmer version for people who turn on reduced motion in their system settings.
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
 <Accordions type="single">
-<Accordion title="What moves, and what reduced motion does">
-
-| What          | Motion                                                     | Reduced motion        |
-| ------------- | ---------------------------------------------------------- | --------------------- |
-| Press         | Shrinks to 98% and gets a little lighter.                  | Only gets lighter.    |
-| Label change  | Cross-fades. The new icon grows from 70%.                  | Changes at once.      |
-| Error         | Shakes left and right, like a "no".                        | None.                 |
-| Spinner       | Spins.                                                     | Fades in and out.     |
-
-</Accordion>
-</Accordions>
-
-The spinner waits 150ms, so a fast task never flashes it. Once shown, it stays for at least 400ms. Only `transform` and `opacity` animate, and any motion can turn back halfway.
-
-## Customization
-
-You don't need to edit this file to match your brand. The button takes its colors and corners from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+<Accordion title="The colors it uses">
 
 | Token                           | Used for               |
 | ------------------------------- | ---------------------- |
@@ -392,13 +377,7 @@ You don't need to edit this file to match your brand. The button takes its color
 | `--butterui-ring`               | Focus outline          |
 | `--butterui-radius`             | Corners                |
 
-For a one-off change, `className` works as usual. For example, `className="w-full"` makes the button fill its container.
-
-### Text
-
-Every word you see on the button is yours to set.
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text               | Set it with    | Default                      |
@@ -411,19 +390,19 @@ Every word you see on the button is yours to set.
 </Accordion>
 </Accordions>
 
-Screen readers hear the same labels. Without them, they hear "Working" and "Done". After a failure they also hear "Failed." before the label. That word is part of the component, so change it in the file if your app isn't in English.
+Screen readers read the same labels. Without labels, they say "Working" and "Done", and after a failure they say "Failed." first. Those words are inside the component, so if your app isn't in English, change them in the file.
 
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="The spinner does not show">
 
-The spinner waits 150ms before it appears. If the task finishes sooner, the button goes straight to the result. This is on purpose: a spinner that flashes for a split second looks like a glitch.
+This is on purpose. The spinner waits 150ms before it appears, and if the task is done by then, the button goes straight to the result. A spinner that flashes for a split second looks like a glitch.
 
 </Accordion>
 <Accordion title="The status line breaks my button group">
 
-The component adds a hidden status line right after the button, for screen readers. Layouts that style every child, such as `space-x-*`, count it as a second item. Wrap the button in a `div` to fix this.
+The component adds a hidden line of text right after the button, for screen readers. Layouts that style every child, such as `space-x-*`, count it as a second item. Wrap the button in a `div` and the layout is right again.
 
 </Accordion>
 </Accordions>

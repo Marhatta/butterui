@@ -17,7 +17,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "shadcn build && next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit && tsc -p tests/react-18",
     "lint": "biome check .",
@@ -56,6 +56,7 @@
     "jsdom": "^31.2.0",
     "lefthook": "^2.3.2",
     "playwright": "^1.66.0",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",

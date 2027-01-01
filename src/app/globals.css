@@ -31,6 +31,20 @@
   --color-fd-info: var(--butterui-accent-fill);
 }
 
+/* Behind a docs preview. Lighter than the cards in dark mode, so they stand out. */
+:root,
+.light {
+  --preview-stage: var(--butterui-background);
+}
+
+.dark {
+  --preview-stage: color-mix(
+    in oklab,
+    var(--butterui-raised) 80%,
+    var(--butterui-background)
+  );
+}
+
 /* Makes dark: follow the .dark class. Tailwind follows the OS setting by default. */
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -45,7 +59,8 @@
 
 @layer base {
   /* color-scheme themes what the browser draws, such as scrollbars and inputs. */
-  :root {
+  :root,
+  .light {
     color-scheme: light;
   }
 
@@ -74,7 +89,7 @@
   margin-inline: auto;
 }
 
-/* Sizes step down evenly: title 30, section 20, then 16 for text and 14 for code. */
+/* Sizes step down evenly: title 30, section 20, then 15 for text and 14 for code. */
 #nd-page h1 {
   font-size: 1.875rem;
   letter-spacing: -0.025em;
@@ -89,6 +104,20 @@
   color: var(--butterui-foreground);
   font-size: 1rem;
   line-height: 1.75;
+}
+
+/* Text is a little softer than the headings, so those stand out. */
+#nd-page .prose :is(p, li):not(.not-prose, .not-prose *) {
+  color: color-mix(
+    in oklab,
+    var(--butterui-foreground) 80%,
+    var(--butterui-surface)
+  );
+  font-size: 0.9375rem;
+}
+
+#nd-page .prose :is(strong, a):not(.not-prose, .not-prose *) {
+  color: var(--butterui-foreground);
 }
 
 #nd-page .prose > :first-child {
@@ -115,6 +144,19 @@
 
 #nd-page pre {
   font-size: 0.875rem;
+}
+
+/* An empty line in plain text has no height without this. */
+#nd-page pre .line {
+  min-height: 1lh;
+}
+
+/* Plain text, such as a prompt, wraps. Only code has colored words in it. */
+#nd-page figure pre:not(:has(.line [style])) {
+  width: auto;
+  padding-inline-end: 2.5rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 /*
@@ -175,6 +217,16 @@
 #nd-page span[style*="--shiki-light:#D73A49"] {
   /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
   --shiki-light: #b31d28 !important;
+}
+
+#nd-page span[style*="--shiki-light:#6A737D"] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
+  --shiki-light: #59616a !important;
+}
+
+#nd-page span[style*="--shiki-light:#22863A"] {
+  /* biome-ignore lint/complexity/noImportantStyles: it has to beat an inline style */
+  --shiki-light: #1b6e30 !important;
 }
 
 #nd-page span[style*="--shiki-dark:#6A737D"] {
@@ -317,25 +369,47 @@ html:has([data-site]) {
 }
 
 /*
- * One plain page color to read on. Code, previews and cards sit on it in the
- * other paper color, so they need no strong border. The paper grain is off
- * here, because it also draws over the letters.
+ * People read on one plain sheet. The top bar and the sidebar are the page
+ * around it, and code and cards on the sheet take the page's color, so they
+ * need no strong border. The paper grain is off here, because it also draws
+ * over the letters.
  */
 html:has(#nd-notebook-layout) {
-  --docs-page: var(--butterui-surface);
-  --docs-well: var(--butterui-background);
-  --color-fd-background: var(--docs-page);
-  --color-fd-card: var(--docs-well);
-  --color-fd-secondary: var(--docs-well);
+  --color-fd-background: var(--butterui-surface);
+  --color-fd-card: var(--butterui-background);
+  --color-fd-secondary: var(--butterui-background);
 }
 
-html.dark:has(#nd-notebook-layout) {
-  --docs-page: var(--butterui-background);
-  --docs-well: var(--butterui-surface);
+/* On a phone there is no sidebar, so the sheet is the whole page. */
+@media (max-width: 47.99rem) {
+  html:has(#nd-notebook-layout) :is(body, #nd-subnav) {
+    background-color: var(--butterui-surface);
+  }
 }
 
-html:has(#nd-notebook-layout) :is(body, #nd-subnav) {
-  background-color: var(--docs-page);
+@media (min-width: 48rem) {
+  #nd-subnav {
+    border-color: transparent;
+  }
+
+  /* The sheet, behind the page and "On this page". */
+  #nd-notebook-layout::before {
+    content: "";
+    grid-area: toc-popover-start / main-start / main-end / toc-end;
+    margin: 0 0.5rem 0.5rem 0;
+    border: 1px solid var(--butterui-border);
+    border-radius: 1rem;
+    background: var(--butterui-surface);
+  }
+
+  /* On a tablet, "On this page" is a bar along the top of the sheet. */
+  #nd-notebook-layout [data-toc-popover] {
+    margin-right: 0.5rem;
+  }
+
+  #nd-notebook-layout [data-toc-popover] > header {
+    border-radius: 1rem 1rem 0 0;
+  }
 }
 
 html:has(#nd-notebook-layout) .butterui-grain {
@@ -427,18 +501,19 @@ html:has(#nd-notebook-layout) .butterui-grain {
 }
 
 /*
- * Sidebar: small quiet group names, and page names in the text color. The
- * second id is the same list on a phone, where rows stay taller for fingers.
+ * Sidebar: group names and the page people are on are dark, and the rest is
+ * quiet. The second id is the same list on a phone, where rows stay taller for
+ * fingers.
  */
 :is(#nd-sidebar, #nd-sidebar-mobile) p {
-  color: var(--butterui-muted);
-  font-size: 0.75rem;
+  color: var(--butterui-foreground);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 
 :is(#nd-sidebar, #nd-sidebar-mobile) a {
-  color: var(--butterui-foreground);
-  font-weight: 500;
+  color: var(--butterui-muted);
+  font-weight: 400;
 }
 
 :is(#nd-sidebar, #nd-sidebar-mobile) a svg {
@@ -447,10 +522,15 @@ html:has(#nd-notebook-layout) .butterui-grain {
 
 :is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
   background-color: var(--butterui-raised);
+  font-weight: 500;
 }
 
 #nd-sidebar a {
   padding-block: 0.375rem;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a:is(:hover, [data-active="true"]) {
+  color: var(--butterui-foreground);
 }
 
 /* Gold marks where you are with a line. The words stay in the text color. */
