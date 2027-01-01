@@ -8,6 +8,8 @@ import { createRelativeLink } from "fumadocs-ui/mdx";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HelpLinks } from "@/app/docs/_components/help-links";
+import { InstallLine } from "@/app/docs/_components/install-line";
+import { Related } from "@/app/docs/_components/related";
 import { SITE_NAME } from "@/lib/site";
 import { source } from "@/lib/source";
 import { GITHUB_URL } from "@/lib/urls";
@@ -42,7 +44,7 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
 
   const { body: MDX, toc } = await page.data.load();
-  const { title, description } = page.data;
+  const { title, description, related } = page.data;
   // The same page as Markdown, for AI tools. See src/lib/llms.ts.
   const markdownUrl = `${page.url}.md`;
   // A component page opens its folder, with the code. A guide opens its own file.
@@ -53,13 +55,16 @@ export default async function Page({ params }: Props) {
     : `${GITHUB_URL}/blob/main/${file}`;
   const helpLinks = <HelpLinks title={title} file={file} />;
 
-  // Component pages are long, so "On this page" lists only their main parts.
-  const contents = isComponent ? toc.filter((item) => item.depth <= 2) : toc;
-
   return (
     <DocsPage
-      toc={contents}
+      toc={
+        related
+          ? [...toc, { title: "Related components", url: "#related", depth: 2 }]
+          : toc
+      }
       breadcrumb={{ enabled: false }}
+      // Related components take the place of the previous and next page.
+      footer={{ enabled: !related }}
       tableOfContent={{ style: "clerk", footer: helpLinks }}
       tableOfContentPopover={{ style: "clerk", footer: helpLinks }}
     >
@@ -71,12 +76,14 @@ export default async function Page({ params }: Props) {
         </div>
       </div>
       <DocsDescription className="mb-0">{description}</DocsDescription>
+      {isComponent && page.slugs[1] && <InstallLine name={page.slugs[1]} />}
 
       <DocsBody>
         <MDX
           components={getMDXComponents({ a: createRelativeLink(source, page) })}
         />
       </DocsBody>
+      {related && <Related names={related} />}
     </DocsPage>
   );
 }

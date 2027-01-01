@@ -9,7 +9,7 @@ export type Invoice = {
 
 const LOOKS: Record<string, string> = {
   Late: "bg-butterui-danger/10 text-butterui-danger",
-  Paid: "bg-butterui-success/12 text-butterui-success",
+  Paid: "bg-butterui-success/5 text-butterui-success",
 };
 
 /** Every invoice, with the newest at the top. */

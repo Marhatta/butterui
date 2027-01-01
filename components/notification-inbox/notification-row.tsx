@@ -6,9 +6,9 @@ import {
   butterSpring,
   reducedMotionFallback,
 } from "@/components/butterui/butter-motion";
+import { safeHref } from "@/components/butterui/safe-href";
 import { cn } from "@/lib/utils";
 import { shortTime } from "./notification-dates";
-import { safeHref } from "./notification-href";
 import { NotificationRowControls } from "./notification-row-controls";
 import { NotificationSwipe } from "./notification-swipe";
 import type { InboxNotification } from "./notification-types";

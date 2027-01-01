@@ -7,8 +7,8 @@
       "title": "Follow tail",
       "description": "A scroll area that stays at the newest content, and leaves people alone when they scroll up.",
       "registryDependencies": [
-        "marhatta/butterui/setup",
-        "marhatta/butterui/use-controllable-state"
+        "https://butterui.dev/r/setup.json",
+        "https://butterui.dev/r/use-controllable-state.json"
       ],
       "dependencies": ["motion", "lucide-react"],
       "files": [

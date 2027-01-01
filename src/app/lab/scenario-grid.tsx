@@ -14,7 +14,7 @@ export function ScenarioGrid({ scenarios }: { scenarios: Scenario[] }) {
         {scenarios.map(({ title, what, Example }) => (
           <section
             key={title}
-            className="flex flex-col gap-3 rounded-2xl border border-butterui-border p-5"
+            className="flex min-w-0 flex-col gap-3 rounded-2xl border border-butterui-border p-5"
           >
             <div>
               <h2 className="font-medium">{title}</h2>

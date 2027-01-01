@@ -2,6 +2,7 @@
 icon: ListChecks
 title: Task tray
 description: A list of background tasks, such as uploads, with progress, retry and cancel.
+related: [async-button, notification-inbox]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -10,6 +11,7 @@ import { UseWhen } from "@/mdx/use-when";
 import TaskTrayPreview from "./examples/preview";
 import TaskTraySummary from "./examples/summary";
 import TaskTrayStatuses from "./examples/statuses";
+import TaskTrayFloating from "./examples/floating";
 import PhotoUploads from "./examples/photo-uploads";
 import ReportExport from "./examples/report-export";
 import VideoRendering from "./examples/video-rendering";
@@ -23,20 +25,28 @@ import SidebarSync from "./examples/sidebar-sync";
 
 <UseWhen
   use="People start work that runs in the background and takes a while, such as uploads, exports or imports."
-  avoid="There is only one task and it belongs to a button (use the async button), or you need a toast for one quick result."
+  avoid={[
+    "There is only one task and it belongs to a button.",
+    "People want to read what a job prints.",
+    "It's one quick result.",
+  ]}
 />
 
-Use it for work that keeps going after people click, like uploading ten photos. Each task gets a row with its name, a status and a progress ring. People can pause, resume or cancel a task that has not finished, retry one that failed, and dismiss one that is done. The header sums things up. Press it and the panel shrinks into a small pill that keeps working in the background.
+## Features
 
-Your app runs the tasks and tells the tray how they are going. The tray only shows them. It is a normal block, so you place it anywhere: in a corner, in a sidebar or in a page.
+- Shows each task with its name, status and progress.
+- People can pause, cancel, retry and dismiss. You choose which.
+- Shrinks into a small pill that keeps counting.
+- Can float in a corner, where people can drag it to another one.
+- Your app runs the tasks, and the tray shows how they go.
 
-## Get the code
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/task-tray
+npx shadcn@latest add https://butterui.dev/r/task-tray.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -53,7 +63,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -64,7 +74,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -251,7 +261,7 @@ Save this next to it, as `components/butterui/task-tray/use-keep-focus.ts`. It k
 </Step>
 <Step>
 
-### Shared hooks
+### Shared hooks [!toc]
 
 These files are shared between ButterUI components, such as the async button and the autosave field. If you already copied one for another component, skip it.
 
@@ -289,7 +299,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Keep the tasks in state. Add one when work starts, and change its `progress` and `status` as the work moves on. This example uploads the files people pick.
+Your app does the work, and the tray shows how it's going. Keep a list of tasks in state, add one when work starts, and change it as the work moves on. This example uploads the files people pick.
 
 ```tsx title="uploads.tsx"
 "use client";
@@ -339,11 +349,13 @@ export function Uploads() {
 }
 ```
 
-The tray shows up with the first task. With `draggable` it floats in a corner of the screen. Without it, the tray sits where you put it.
+The tray shows up with the first task and hides when there are none. `draggable` makes it float in a corner. Without it, the tray sits where you put it in the page.
+
+Each task needs an `id` that no other task has and that never changes. Its place in the list won't do, because that changes when a task goes away.
 
 ### Add the buttons
 
-A button only shows when you pass its handler. The tray never starts, stops or removes anything itself, so each handler does the work and then changes the task.
+The tray shows a button only if you pass the function for it. That function does the work and then changes the task. So pass only what your work can really do. If an upload can't be paused, leave out `onPause`.
 
 ```tsx
 <TaskTray
@@ -370,17 +382,11 @@ A button only shows when you pass its handler. The tray never starts, stops or r
 />
 ```
 
-Pass only the ones your work can do. Many uploads can't pause, for example.
-
-Every handler gets the whole task, so you don't have to look it up.
-
-Give each task an `id` that does not change and that no other task has. The tray uses it to move rows smoothly when the list changes.
-
 ## Examples
 
 ### Statuses
 
-A task has six statuses.
+A task has one of six statuses, and your app sets it.
 
 <ComponentPreview path="components/task-tray/examples/statuses.tsx" className="min-h-72">
   <TaskTrayStatuses />
@@ -395,21 +401,15 @@ A task has six statuses.
 | `paused`   | A gray ring that keeps its place, and "Paused".       | Resume, Cancel      |
 | `canceled` | An empty ring and "Canceled".                         | Retry, Dismiss      |
 
-With the default colors, gold means "in progress", green means done and red means failed. The words and icons say the same, so color is never the only clue.
-
-A button only shows when you pass its handler. Leave out `onDismiss` and finished tasks stay in the list.
-
 ### Progress
 
-Set `progress` from 0 to 100 while a task runs. The ring fills and the percent shows. If you don't know how long a task will take, leave `progress` out. The ring then spins, and screen readers hear that the length is unknown.
+Set `progress` to a number from 0 to 100, and the ring fills up. If you don't know how long a task will take, leave it out and the ring spins.
 
-### Detail, error and icon
+### Say more about a task
 
-Three optional fields on a task say more than a status can.
-
-- `detail` replaces the status word, for example "12 of 40 MB" or "2 min left". A failed or canceled task always says so.
-- `error` replaces "Failed" on a failed task, for example "File is too large". It is plain text, so people see what went wrong.
-- `icon` shows in a small tile at the start of the row, such as a file type icon.
+- `detail` replaces the status word, such as "12 of 40 MB" or "2 min left".
+- `error` replaces "Failed", such as "File is too large". Use your own words, not the error from your server.
+- `icon` shows at the start of the row.
 
 ```tsx
 {
@@ -422,9 +422,9 @@ Three optional fields on a task say more than a status can.
 }
 ```
 
-### Actions
+### Add a button for the next step
 
-Give a task an `action` for the step people take next, such as opening a finished upload or undoing a canceled one. It shows as a button on the row, in any status, and gets the task.
+When a task is done, there's often a next step, such as opening the file. Give the task an `action`, and it gets a button for that. It works in any status, so you can also use it to undo a cancel.
 
 ```tsx
 const task: Task = {
@@ -435,11 +435,11 @@ const task: Task = {
 };
 ```
 
-Keep it to one short word. The button's name for screen readers adds the task name, such as "Open report.pdf".
+Use one short word for the button. Screen readers add the name of the task, so they say "Open report.pdf".
 
-### Header text
+### Change the header
 
-The header has a title and a line under it. By default they say things like "Working on 3 tasks" and "1 failed, 2 waiting". The tray can hold any kind of task, so use `summary` to say what yours are. It gets the count of tasks in each status.
+The header says "Working on 3 tasks". Use `summary` to write your own line, such as "Exporting 3 files". Your function gets the number of tasks in each status.
 
 <ComponentPreview path="components/task-tray/examples/summary.tsx" className="min-h-72">
   <TaskTraySummary />
@@ -455,17 +455,29 @@ The header has a title and a line under it. By default they say things like "Wor
 />
 ```
 
-`counts` has `total`, `queued`, `pending`, `paused`, `success`, `error` and `canceled`. The ring in the header follows the tasks, whatever words you pick.
+`counts` holds `total`, `queued`, `pending`, `paused`, `success`, `error` and `canceled`.
 
-### Open and close
+### What it does by itself
 
-The header is a button. It leads with what needs attention, such as "Working on 3 tasks" or "1 failed", with the rest under it. Pressing it shrinks the panel into a pill with the title, one ring for all tasks, and the overall percent. Pressing the pill opens the panel again. It is one surface that changes shape, so nothing jumps.
+| When | The tray |
+| --- | --- |
+| There are no tasks | Hides |
+| Everything is done | Shrinks to the pill after 2 seconds |
+| Work starts again | Opens |
+| A task failed | Stays open |
+| Everything is done or canceled | Shows a close button |
+| Two or more are done or canceled | Shows "Clear finished" |
+| Two or more are still going | Shows "Cancel all" |
+| Two or more failed | Shows "Retry failed" |
 
-The ring fills while work runs, then turns green when everything is done, or red if something failed, so people can look away and still see how it went.
+- To stop it from shrinking and opening by itself, pass `autoCollapse={false}`.
+- To clear the tray 5 seconds after everything is done or canceled, add `autoDismiss`. It needs `onDismiss`.
 
-With no tasks, the tray is hidden, so there is nothing to open.
+The three buttons use your `onDismiss`, `onCancel` and `onRetry`, and call them once for each task.
 
-Pass `defaultOpen={false}` to start closed. To control it yourself, for example to open the tray when a new upload starts, pass `open` and `onOpenChange`.
+### Open it from your app
+
+Pass `open` and `onOpenChange` to open and close it yourself, for example to open the tray when a new upload starts. `defaultOpen={false}` starts it as a pill.
 
 ```tsx
 const [open, setOpen] = useState(true);
@@ -473,19 +485,19 @@ const [open, setOpen] = useState(true);
 <TaskTray tasks={tasks} open={open} onOpenChange={setOpen} />
 ```
 
-### Auto collapse
+### Float it in a corner
 
-By default the list closes two seconds after everything finishes, and opens again when work starts. A failure keeps it open, because someone needs to see it. So does focus on a row, so nobody loses their place. Your `onOpenChange` hears about each change, and if you control `open`, you decide. Pass `autoCollapse={false}` to turn it off.
+With `draggable`, the tray floats in a corner of the screen. People can drag it by its header, and when they let go it moves to the nearest corner.
 
-### Floating and dragging
-
-Pass `draggable` to float the tray in a corner of the screen. People can drag it by its header and let go, and it springs to the nearest corner. A quick throw sends it to the corner it points at. A tap on the header still opens and closes it.
+<ComponentPreview path="components/task-tray/examples/floating.tsx">
+  <TaskTrayFloating />
+</ComponentPreview>
 
 ```tsx
 <TaskTray tasks={tasks} draggable />
 ```
 
-It starts in the bottom end corner. Use `defaultCorner` to start somewhere else. To remember where people put it, control it with `corner` and `onCornerChange`, and save the corner however your app saves settings.
+It starts at the bottom right, or at the bottom left on a right-to-left page. `defaultCorner` changes that. To remember where people put it, save the corner.
 
 ```tsx
 const [corner, setCorner] = useState<TrayCorner>("bottom-end");
@@ -493,11 +505,9 @@ const [corner, setCorner] = useState<TrayCorner>("bottom-end");
 <TaskTray tasks={tasks} draggable corner={corner} onCornerChange={setCorner} />
 ```
 
-Dragging needs a pointer, so the open tray also has a Move button. Each press moves it to the next corner, going around the screen. Its name says where it goes, such as "Move to bottom left".
+Not everyone can drag, so the open tray also has a Move button. The tray uses `z-index: 50`.
 
-A draggable tray sits 1rem from the edges, above the home bar on phones, and is never wider than the screen. It uses `z-index: 50`. Pass your own classes in `className` to change any of this.
-
-To place it yourself instead, leave `draggable` out and give it your own position classes. Set `align="end"` when it sits on the right, so the pill hugs that side.
+If you'd rather place it yourself, leave out `draggable`. When it sits on the right side of the page, add `align="end"`, so the pill stays on the right too.
 
 ```tsx
 <TaskTray
@@ -507,37 +517,17 @@ To place it yourself instead, leave `draggable` out and give it your own positio
 />
 ```
 
-### Closing when done
-
-When every task is done or canceled and `onDismiss` is set, the header and the pill get a close button. It calls `onDismiss` for each task, and the tray fades out once your list is empty. A failed task keeps the tray open, so nobody closes an error they haven't seen.
-
-To clear it without a press, add `autoDismiss`. Five seconds after every task is done or canceled, it calls `onDismiss` for each one. It never does this when a task failed. The wait starts over while people point at the tray or move focus into it, so it never disappears while someone reads it. It's off by default, because a tray that leaves on its own can take a View or Open action with it.
-
-```tsx
-<TaskTray tasks={tasks} onDismiss={remove} autoDismiss />
-```
-
 ### Long lists
 
-The list scrolls once it gets taller than `maxHeight`, which is `20rem` by default. Pass a number of pixels or any CSS length.
+Once the list is taller than `20rem`, it scrolls. Use `maxHeight` to change that.
 
-### Clear, cancel and retry all
-
-When `onDismiss` is set and two or more tasks are done or canceled, a "Clear finished" button shows under the list. It calls `onDismiss` once for each of them. Failed tasks stay, so people don't lose an error they have not seen.
-
-When two or more tasks are still waiting, running or paused and `onCancel` is set, "Cancel all" shows on the left and calls `onCancel` for each of them.
-
-When two or more tasks failed and `onRetry` is set, "Retry failed" shows next to it and calls `onRetry` for each failed task.
-
-### Retry
-
-Retry calls `onRetry` with the task. Set the task back to `queued` or `pending` to start again.
+If you have hundreds of tasks, keep your functions the same between renders, for example with `useCallback`. Then a progress update redraws only the row that changed.
 
 ## Real-world examples
 
-Each example is a small part of a real app, with pretend work in place of your own requests. Press its button to start it.
+Each of these is a small part of a real app. The work is pretend, so press the button to start it.
 
-The examples share two small helpers for their frame and their pretend work. Copy them too if you copy an example.
+They share two small files, for the frame around them and for the pretend work. Copy those too if you copy an example.
 
 <Accordions type="single">
 <Accordion title="The two helper files">
@@ -552,7 +542,7 @@ The examples share two small helpers for their frame and their pretend work. Cop
 <Tabs items={["Photo uploads", "Report export", "Video rendering", "Contact import", "Image generation", "Folder sync"]}>
 <Tab value="Photo uploads">
 
-A gallery uploads photos three at a time. It uses most of the props: file tiles, sizes as detail, a View action, all the handlers, its own header text, a shorter list, and the close button once everything is done. Press "Float it" to drag it to another corner.
+A photo gallery that uploads three at a time, and uses most of the props. Each row has a picture, its size and a View button. Press "Float it" to drag the tray to another corner.
 
 <ComponentPreview path="components/task-tray/examples/photo-uploads.tsx" className="min-h-96">
   <PhotoUploads />
@@ -561,7 +551,7 @@ A gallery uploads photos three at a time. It uses most of the props: file tiles,
 </Tab>
 <Tab value="Report export">
 
-The smallest setup: only `tasks`. With no handlers, there are no cancel or close buttons. The export's length is unknown, so the ring spins, and a Download action appears when the file is ready.
+The smallest version, with only `tasks`. There are no buttons to cancel or close, because no functions are passed. Nobody knows how long the export takes, so the ring spins, and a Download button shows when the file is ready.
 
 <ComponentPreview path="components/task-tray/examples/report-export.tsx" className="min-h-96">
   <ReportExport />
@@ -570,7 +560,7 @@ The smallest setup: only `tasks`. With no handlers, there are no cancel or close
 </Tab>
 <Tab value="Video rendering">
 
-An editor renders one video at a time. The app controls `open` with its own button, people can pause and resume, the detail shows the time left, and auto collapse is off.
+A video editor that renders one video at a time. The app opens the tray with its own button, people can pause, and each row shows the time left. It doesn't shrink by itself.
 
 <ComponentPreview path="components/task-tray/examples/video-rendering.tsx" className="min-h-96">
   <VideoRendering />
@@ -579,7 +569,7 @@ An editor renders one video at a time. The app controls `open` with its own butt
 </Tab>
 <Tab value="Contact import">
 
-A CRM imports files, and some fail with a reason. Retry, "Retry failed", "Clear finished" and "Cancel all" all show, the list scrolls past 200px, and `align="end"` keeps the pill on the right of a side panel.
+A CRM where some imports fail, each with a reason. You can see "Retry failed", "Clear finished" and "Cancel all" here. The list scrolls past 200px, and `align="end"` keeps the pill on the right of the side panel.
 
 <ComponentPreview path="components/task-tray/examples/contact-import.tsx" className="min-h-96">
   <ContactImport />
@@ -588,7 +578,7 @@ A CRM imports files, and some fail with a reason. Retry, "Retry failed", "Clear 
 </Tab>
 <Tab value="Image generation">
 
-Prompts turn into images one at a time, with no known length. Canceling one swaps in an Undo action that puts it back in the queue. It stays a pill until people open it.
+An image maker that works through its prompts one at a time. When you cancel one, you get an Undo button that puts it back in line. It stays a pill until people open it.
 
 <ComponentPreview path="components/task-tray/examples/image-generation.tsx" className="min-h-96">
   <ImageGeneration />
@@ -597,7 +587,7 @@ Prompts turn into images one at a time, with no known length. Canceling one swap
 </Tab>
 <Tab value="Folder sync">
 
-Folders sync in a narrow sidebar. It starts as a pill, opens while work runs, collapses when done, then `autoDismiss` clears it five seconds later.
+Folders that sync in a narrow sidebar. The tray starts as a pill, opens while work runs and shrinks when it's done. Five seconds later `autoDismiss` clears it.
 
 <ComponentPreview path="components/task-tray/examples/sidebar-sync.tsx" className="min-h-96">
   <SidebarSync />
@@ -741,21 +731,19 @@ Folders sync in a narrow sidebar. It starts as a pill, opens while work runs, co
   }}
 />
 
-### Data attributes
+### Data attributes [!toc]
 
 | Attribute     | Values                                                         |
 | ------------- | -------------------------------------------------------------- |
 | `data-status` | The status being shown, on each task's row. It can trail the `status` you pass by a moment, because of `use-steady-status`. |
 
-### Output
-
-The component renders one `section` that holds the surface. At the top is a header button with the summary. Under it is a scrolling list, and each task is a list item. The `section` has `data-open`, set while the list is open, and `data-corner` when it is draggable.
-
 ## Accessibility
 
 Rows are a real list, and every control is a native `<button>`. The header button has `aria-expanded`, so screen readers say if the list is open.
 
-### Keyboard Interactions
+With reduced motion on, rows, rings and the pill change at once, and the spinner fades in and out.
+
+### Keyboard Interactions [!toc]
 
 | Key              | Description                                                   |
 | ---------------- | ------------------------------------------------------------- |
@@ -766,51 +754,21 @@ Rows are a real list, and every control is a native `<button>`. The header butto
 
 After Cancel or Retry, focus moves to that row. After Dismiss or "Clear finished", it moves to the tray, so focus is never lost when a row goes away.
 
-### Screen readers
+### Screen readers [!toc]
 
 - The header is inside a `role="status"` area. The summary is read when a task starts, finishes or fails, so people hear "1 failed" without moving focus, even when the list is closed.
 - Progress is not read out as it changes, because screen readers would never stop. People can find the progress bar of a running task, or the "All tasks" one in the header, and read its value.
 - Buttons name their task: "Cancel photo.jpg", "Pause photo.jpg", "Retry photo.jpg".
 - With a mouse, the Cancel, Pause, Resume and Dismiss buttons appear when a row is hovered or focused. On touch screens, and for keyboard users, they are always reachable.
 
-### Size and contrast
+## Styling
 
-- Every button has a 44px tap area, even though icons are 16px.
-- The open header is 56px tall, and the pill is 44px. Status words use the muted text color. Gold and green are only used for rings and icons, because they are too light for small text. Failed words and Retry are red.
+Use `className` on the tray, as you would on any element. Each row, ring and button is a small file in the folder, so to change one, edit that file.
 
-## Security
-
-The tray makes no requests and stores nothing. File names and errors are shown as plain text. It works with a strict Content Security Policy.
-
-- **Choose what an error says.** `error` shows what you pass. Use your own words, not the error from your server.
-- **Check links yourself.** If you open a file in `onTaskClick` or an action, make sure the address is one you trust.
-- **If `onOpenChange` throws**, such as when saving to `localStorage` is blocked, your app stays on the page. The error goes to the console and your error tracking.
-
-## Motion
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
 <Accordions type="single">
-<Accordion title="What moves, and what reduced motion does">
-
-| What            | Motion                                          | Reduced motion       |
-| --------------- | ----------------------------------------------- | -------------------- |
-| Press           | Every button shrinks a little under a finger or the mouse. | Dims a little. |
-| Open, close     | The panel and the pill morph into each other with one spring, while the list fades. | Changes at once. |
-| Last task gone  | The tray fades and shrinks a little, then hides. | Fades out.           |
-| Rows on open    | Come in one after another, 30ms apart.          | Appear at once.      |
-| Row added       | Fades in and slides down a little.              | Appears at once.     |
-| Row removed     | Fades out. Rows below slide up.                 | Disappears at once.  |
-| Ring            | Fills with a quick spring. Only the length of one small line changes. | Jumps to the value.  |
-| Tick            | Draws itself after the ring closes.             | Appears at once.     |
-| Drag to corner  | Follows the pointer, then springs to the corner, keeping the speed of the throw. | Follows the pointer, then jumps to the corner. |
-| Spinner         | Spins.                                          | Fades in and out.    |
-| All done        | The header ring settles with a soft bounce.     | No bounce.           |
-
-</Accordion>
-</Accordions>
-
-## Customization
-
-The tray takes its colors from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+<Accordion title="The colors it uses">
 
 | Token                     | Used for                          |
 | ------------------------- | --------------------------------- |
@@ -825,11 +783,7 @@ The tray takes its colors from the ButterUI tokens, so it follows the theme you 
 | `--butterui-ring`         | Focus outline                     |
 | `--butterui-radius`       | Corners of the open tray          |
 
-### Text
-
-Text that depends on your tasks is set through props:
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text                          | Set it with                |
@@ -838,37 +792,31 @@ Text that depends on your tasks is set through props:
 | A task's name                 | `name`                     |
 | The line under the name       | `detail`, or `error`       |
 | Your own button on a row      | `action.label`             |
+| "Waiting", "Done" and the other statuses | Your copy of `task-tray-row.tsx` |
+| The buttons of a task         | Your copy of `task-tray-row-buttons.tsx` |
+| "Clear finished", "Cancel all", "Retry failed" | Your copy of `task-tray-list-buttons.tsx` |
+| The Close and Move buttons    | Your copy of `task-tray-header-buttons.tsx` |
+| "Working on 3 tasks"          | Your copy of `task-tray-summary.ts` |
 
 </Accordion>
 </Accordions>
-
-The words that are the same in every tray, such as "Waiting", "Retry" and "Clear finished", are part of the component. Change them once in your copy: status words are in `task-tray-row.tsx`, the buttons of a task in `task-tray-row-buttons.tsx`, the buttons under the list in `task-tray-list-buttons.tsx`, the Close and Move buttons in `task-tray-header-buttons.tsx`, and the default header lines in `task-tray-summary.ts`.
-
-### Performance
-
-Keep your handlers the same between renders, for example by making them with `useCallback`. Then a progress update redraws only the row that changed, which keeps hundreds of tasks smooth.
 
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="Pressing Cancel does nothing">
 
-The tray only calls `onCancel`. Stop the work yourself, then set the task's status to `canceled`.
+The tray only tells you that people pressed it, through `onCancel`. Stop the work yourself, then set the task's status to `canceled`.
 
 </Accordion>
 <Accordion title="A task shows Waiting for a moment after it starts">
 
-The spinner waits 150ms before it appears, so a fast task never flashes one. See `use-steady-status`.
+The spinner waits 150ms before it appears, so it doesn't flash for a task that's done right away.
 
 </Accordion>
 <Accordion title="The list closes by itself">
 
-That is `autoCollapse`. It closes the list two seconds after everything finishes, unless something failed. Pass `autoCollapse={false}` to keep it open.
-
-</Accordion>
-<Accordion title="Rows jump instead of sliding">
-
-Give each task an `id` that does not change, and don't use the list index. Rows are matched by `id`.
+Two seconds after everything is done, the tray shrinks to a pill, unless something failed. Pass `autoCollapse={false}` to keep it open.
 
 </Accordion>
 </Accordions>

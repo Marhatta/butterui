@@ -1,35 +1,41 @@
 // Adds every component to a brand new Next.js app, the way the install command
 // does, and builds it. Run with `pnpm check:fresh`. Needs the internet.
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import {
-  cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-
-// The main registry.json points at one for each component. The paths in those
-// start from their own folder.
-const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
-const items = readJson("registry.json").include.flatMap((list) =>
-  readJson(list).items.map((item) => ({
-    ...item,
-    files: item.files.map((file) => ({
-      ...file,
-      path: join(dirname(list), file.path),
-    })),
-  })),
-);
+import { basename, join } from "node:path";
+import { promisify } from "node:util";
 
 const workspace = mkdtempSync(join(tmpdir(), "butterui-fresh-"));
 const app = join(workspace, "app");
+const built = join(workspace, "r");
 
-function run(cwd, args) {
+// The install command reads these files from butterui.dev. This serves the ones
+// you have now from your computer, so a mistake shows before it is online.
+const server = createServer((request, response) => {
+  const file = join(built, basename(request.url));
+  const isThere = existsSync(file);
+  response.writeHead(isThere ? 200 : 404, {
+    "Content-Type": "application/json",
+  });
+  response.end(isThere ? toThisComputer(readFileSync(file, "utf8")) : "{}");
+});
+await new Promise((done) => server.listen(0, "127.0.0.1", done));
+const site = `http://127.0.0.1:${server.address().port}`;
+const toThisComputer = (json) =>
+  json.replaceAll("https://butterui.dev/r/", `${site}/`);
+
+// Doesn't block, so the server above can answer while a command runs.
+async function run(cwd, args) {
   try {
-    execFileSync("pnpm", args, { cwd, stdio: "pipe" });
+    await promisify(execFile)("pnpm", args, { cwd });
   } catch (error) {
     console.error(`${error.stdout}${error.stderr}`);
     console.error(`FAIL: pnpm ${args.join(" ")}\nThe app is in ${app}`);
@@ -38,10 +44,14 @@ function run(cwd, args) {
 }
 
 console.log("Checking registry.json...");
-run(process.cwd(), ["dlx", "shadcn@latest", "registry", "validate"]);
+await run(process.cwd(), ["exec", "shadcn", "registry", "validate"]);
+await run(process.cwd(), ["exec", "shadcn", "build", "--output", built]);
+const { items } = JSON.parse(
+  readFileSync(join(built, "registry.json"), "utf8"),
+);
 
 console.log("Creating a new Next.js app...");
-run(workspace, [
+await run(workspace, [
   "dlx",
   "create-next-app@latest",
   "app",
@@ -59,12 +69,14 @@ run(workspace, [
   "--yes",
 ]);
 
-// The install command reads these lists from GitHub. This does the same with
-// the files you have now, so it can fail before a change is merged.
 console.log("Adding the components...");
-run(app, ["add", ...new Set(items.flatMap((item) => item.dependencies ?? []))]);
-for (const { path, target } of items.flatMap((item) => item.files))
-  cpSync(path, join(app, "src", target));
+await run(app, [
+  "dlx",
+  "shadcn@latest",
+  "add",
+  "--yes",
+  ...items.map(({ name }) => `${site}/${name}.json`),
+]);
 
 const globals = join(app, "src/app/globals.css");
 writeFileSync(
@@ -105,6 +117,7 @@ export default function Page() {
 );
 
 console.log("Building...");
-run(app, ["build"]);
+await run(app, ["build"]);
 rmSync(workspace, { recursive: true, force: true });
+server.close();
 console.log(`PASS: ${demos.join(", ")} builds in a new Next.js app.`);

@@ -31,7 +31,7 @@ tests
 | `components/shared`  | Files set up once per project: motion presets, hooks, `cn` and tokens. |
 | `docs`               | Docs pages that aren't about one component, in MDX.                 |
 | `src`                | The Next.js application for the website.                            |
-| `scripts`            | Checks that run outside the test suite.                             |
+| `scripts`            | Checks outside the test suite, and the changelog's pictures.                             |
 | `tests`              | Shared test setup.                                                  |
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for how the folders fit together and how components are copied, and [DESIGN.md](./DESIGN.md) for tokens, type and motion.
@@ -113,7 +113,7 @@ Every file people copy from `components/` should pass code review in someone els
 | Styling | Tokens only (`bg-butterui-*`), `cn()` for classes, no arbitrary hex, no `!important`. |
 | Motion | Shared springs. Never animate layout, prefer transform and opacity (small paint-only animations such as an SVG ring are fine). Interruptible, reduced motion handled. |
 | Comments | Only for what the code can't explain itself: why it's there, what a value means, when to use it. Hard parts, such as maths, a browser quirk or a non-obvious trick, get a short explanation of what is done and why, in plain everyday words, so any developer can follow it. No formula derivations or long examples. JSDoc on public exports, and a comment on each color token saying what it's for. Never restate the code. No commented-out code or loose TODOs. |
-| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/<name>/`, with their test (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Get the code. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
+| Abstraction | Every hook is its own file, never inline in the component. A hook one component uses sits in that component's folder (imported as `./use-<name>`). Code used by two or more components goes in `components/shared/`, hooks in `components/shared/hooks/<name>/`, with their test (imported as `@/components/butterui/hooks/<name>`), and the Installation page sets up only what every component needs. Shared hooks have no docs page of their own: each component page shows them, folded, under "Shared hooks" in Install. They are not a public API. Each docs page covers every file its component imports. No wrapper until something besides the original uses it. |
 | Dependencies | `motion`, `lucide-react` (icons) and `cn()` by default. Anything else needs a written reason and approval. |
 | Types | No deprecated React types or APIs, such as `FormEvent`. |
 
@@ -155,12 +155,22 @@ These run on every pull request in GitHub Actions (`.github/workflows/ci.yml`). 
 
 Every component page has the same sections, in this order, so people always know where to look:
 
-1. Preview, then a sentence or two on what it is. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). `<UseWhen>` comes right after the preview. List the page in `docs/meta.json` too, under the same group as in the gallery's `catalog.ts`. List its files in a `registry.json` in the component's folder, and add that file to the `registry.json` at the root, for the install command. `status: new` in the frontmatter adds a "New" tag.
-2. **Get the code**: a CLI tab with the install command, a Manual tab with the steps, then the line to paste into an AI tool. In the steps, the main file is shown open. Helper files and shared hooks are folded, one per block. The word "Installation" is only used for the one-time setup page.
-3. **Usage**: the smallest code that works, as a complete file people can paste. Say what each function of their own does, where the component goes on the page, and how to start it. If that takes more than one move, use numbered steps.
-4. **Examples**: one per feature or prop. Under each preview, show the few lines people add to their own code.
-5. **Real-world examples**: small pieces of real apps in tabs, some with most props and some with only the required ones.
-6. **API Reference**, **Accessibility**, **Security** (what the app must do to stay safe), **Motion**, **Customization** (tokens, then **Text**: which text is a prop, and where the fixed words are), **Troubleshooting**. The Motion and Text tables are folded.
+1. Preview. A component that changes shape on a phone also gets the Desktop / Phone switch (`phone` on `ComponentPreview`). The page adds the install command above it. `<UseWhen>` comes right after it: one sentence on when to use the component, then each reason not to, in a few words. List the page in `docs/meta.json` too, under the same group as in the gallery's `catalog.ts`. List its files in a `registry.json` in the component's folder, and add that file to the `registry.json` at the root, for the install command. `status: new` in the frontmatter adds a "New" tag, and `related` names two components to show at the end.
+2. **Features**: four to six short lines on what people get.
+3. **Install**: a CLI tab with the install command, a Manual tab with the steps, then the line to paste into an AI tool. In the steps, the main file is shown open. Helper files and shared hooks are folded, one per block.
+4. **Usage**: the smallest code that works, as a complete file people can paste. Say what each function of their own does, where the component goes on the page, and how to start it. If that takes more than one move, use numbered steps.
+5. **Examples**: one per thing people want to do, and named after it, such as "Show a count". One sentence, a live preview, then the few lines people add to their own code. With more than about eight, start with a "You want to / Use" table.
+6. **Real-world examples**: small pieces of real apps in tabs, some with most props and some with only the required ones.
+7. **API Reference**.
+8. **Accessibility**: what changes with reduced motion, the keyboard table, and what screen readers hear.
+9. **Styling**: what people can change, then two folded tables. One has the colors. The other says which text is a prop, and where the fixed words are. If the component has parts, "Restyle one part" shows how to import one and pass it back.
+10. **Troubleshooting**: only questions that Usage and Examples don't answer.
+
+"On this page" lists the headings, so people can jump to "Tags" or "Loading and errors". Name each one after what people look for, in a few words. Put `[!toc]` after a heading nobody jumps to, such as an install step or "Screen readers", to keep the list short.
+
+Put a warning next to the code it is about, such as a `key` people need or a link that could run code. Say each thing once. Leave out sizes, springs and how we test. There is no separate page for security or recipes: a warning sits with its code, and an example sits on its component's page.
+
+Write the way you would explain it to a colleague next to you. Say why someone needs a thing before you say how it works, in full sentences that follow on from each other. Read it aloud. If it sounds like a list of facts, join them up.
 
 ### Definition of done
 

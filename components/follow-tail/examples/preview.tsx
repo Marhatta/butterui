@@ -13,7 +13,7 @@ export default function FollowTailPreview() {
   const { rows, running, skip, restart } = useFakeRun();
 
   return (
-    <div className="w-full max-w-lg overflow-hidden rounded-xl border border-butterui-border bg-butterui-surface text-butterui-foreground text-sm shadow-lg">
+    <div className="w-full max-w-lg overflow-hidden rounded-xl border border-butterui-border bg-butterui-surface text-butterui-foreground text-sm shadow-sm">
       <div className="flex min-h-12 items-center justify-between gap-3 border-butterui-border border-b ps-4">
         <span className="truncate font-medium">Fix the checkout test</span>
         <button

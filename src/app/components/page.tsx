@@ -25,13 +25,13 @@ export const metadata: Metadata = {
 export default function ComponentsPage() {
   return (
     <PageShell>
-      <div className={cn(site.wrap, "pb-12")}>
-        <header className="py-8">
+      <div className={cn(site.wrap, "pb-24")}>
+        <header className="pt-14 pb-10 sm:pt-20 sm:pb-12">
           <h1 className="font-heading text-title">
             Components
             <Dot />
           </h1>
-          <p className="mt-2 text-butterui-muted">
+          <p className="mt-3 text-butterui-muted text-lg">
             Every one is live. Try it right here, then open it for the code.
           </p>
         </header>

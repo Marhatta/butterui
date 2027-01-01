@@ -26,6 +26,7 @@ export default function TaskTrayStatuses() {
   return (
     <div className="w-full max-w-sm">
       <TaskTray
+        aria-label="Every status"
         tasks={TASKS}
         maxHeight="24rem"
         onCancel={() => {}}

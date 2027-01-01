@@ -12,6 +12,7 @@ export default function TaskTraySummary() {
   return (
     <div className="w-full max-w-sm">
       <TaskTray
+        aria-label="Uploads"
         tasks={TASKS}
         summary={(counts) => ({
           title: `Exporting ${counts.pending + counts.queued} files`,

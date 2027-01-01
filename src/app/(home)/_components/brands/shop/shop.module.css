@@ -4,7 +4,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 580px;
+  /* Grows with the screen, and always fits under the navigation. */
+  height: clamp(470px, calc(100svh - 260px), 680px);
   border-radius: var(--corner);
   background: var(--butterui-surface);
   color: var(--butterui-foreground);
@@ -62,6 +63,10 @@
 
 .tour:focus-visible {
   outline: 2px solid var(--butterui-ring);
+}
+
+.header .updates {
+  margin-inline: -4px -8px;
 }
 
 .body {
@@ -169,7 +174,8 @@
   }
 
   .state,
-  .tour span {
+  .tour span,
+  .header .updates {
     display: none;
   }
 
@@ -204,10 +210,6 @@
 
 /* Low screens, such as small laptops: all of it fits under the navigation. */
 @media (max-height: 800px) {
-  .app {
-    height: 470px;
-  }
-
   .editor {
     gap: 10px;
     padding-block: 14px;

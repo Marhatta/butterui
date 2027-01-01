@@ -75,8 +75,9 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
 
   return (
     <>
-      <div className="sticky top-14 z-10 flex flex-wrap items-center justify-between gap-3 border-butterui-border border-b bg-butterui-background/90 py-3 backdrop-blur">
-        <div className="flex flex-wrap gap-2">
+      <div className="sticky top-14 z-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 bg-butterui-background/90 py-3 backdrop-blur">
+        {/* Pulled left, so the first word lines up with the title. */}
+        <div className="-ml-2 flex flex-wrap sm:-ml-3 sm:gap-1">
           {chips.map(({ label, count }) => (
             <button
               key={label}
@@ -84,15 +85,16 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
               aria-pressed={filter === label}
               onClick={() => choose(label)}
               className={cn(
-                "min-h-9 rounded-full border px-3.5 text-sm transition-colors",
+                "min-h-9 rounded-full px-2 text-sm sm:px-3 transition-colors",
                 focusRing,
                 filter === label
-                  ? "border-butterui-foreground bg-butterui-foreground text-butterui-background"
-                  : "border-butterui-border text-butterui-muted hover:text-butterui-foreground",
+                  ? "bg-butterui-raised font-medium text-butterui-foreground"
+                  : "text-butterui-muted hover:text-butterui-foreground",
               )}
             >
               {label}{" "}
-              <span className={filter === label ? "opacity-70" : undefined}>
+              {/* No room for the numbers on a phone. Screen readers still get them. */}
+              <span className="text-butterui-muted text-xs max-sm:sr-only">
                 {count}
               </span>
             </button>
@@ -162,7 +164,7 @@ export function Gallery({ entries = catalog }: { entries?: Entry[] }) {
           </button>
         </div>
       ) : (
-        <ul className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(262px,1fr))] gap-3.5">
+        <ul className="mt-8 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:gap-y-16 xl:grid-cols-3">
           {found.map((entry) => (
             <Tile key={entry.name} terms={terms} {...entry} />
           ))}

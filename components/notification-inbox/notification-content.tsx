@@ -1,11 +1,11 @@
 "use client";
 
 import type { MouseEvent, PointerEvent } from "react";
+import { safeHref } from "@/components/butterui/safe-href";
 import { NotificationEmpty } from "./notification-empty";
 import { NotificationError } from "./notification-error";
 import { focusPanel } from "./notification-focus";
 import { NotificationHeader } from "./notification-header";
-import { safeHref } from "./notification-href";
 import type { NotificationInboxOwnProps } from "./notification-inbox";
 import { NotificationList } from "./notification-list";
 import { NotificationSkeleton } from "./notification-skeleton";

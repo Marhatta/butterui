@@ -40,5 +40,7 @@ export function useKeepFocus(panel: RefObject<HTMLElement | null>) {
   /** For the panel's `onFocus`. */
   return ({ target }: FocusEvent) => {
     lastFocused.current = { element: target, row: target.closest("li") };
+    // The rows can show up after the first render, once the panel has its place.
+    if (panel.current) previousRowCount.current = rowsIn(panel.current).length;
   };
 }

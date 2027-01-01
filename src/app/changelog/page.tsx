@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { entries, formatDate } from "@/app/changelog/_entries";
 import { SITE_NAME } from "@/lib/site";
 import { FEED_URL } from "@/lib/urls";
 import { Dot } from "@/shell/dot";
 import { FeedLink } from "@/shell/feed-link";
-import { TextLink } from "@/shell/links";
 import { PageShell } from "@/shell/page-shell";
-import { PageTitle } from "@/shell/page-title";
+import { entries } from "./_entries";
+import { PageRow } from "./_page-row";
+import { toUpdate } from "./_to-update";
+import { Updates } from "./_updates";
 
 export const metadata: Metadata = {
   title: "Changelog",
@@ -26,48 +26,27 @@ export const metadata: Metadata = {
   },
 };
 
+// Here, a row with the page's name takes the place of "Read more".
+const updates = entries.map(({ href, ...entry }) => ({
+  ...toUpdate(entry),
+  details: href && <PageRow href={href} />,
+}));
+
 export default function ChangelogPage() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-3xl px-5 py-12">
-        <PageTitle
-          title={
-            <>
-              Changelog
-              <Dot />
-            </>
-          }
-        >
-          New components and changes, newest first.
-          <FeedLink className="ml-3" />
-        </PageTitle>
-        <ol>
-          {entries.map((entry) => (
-            <li
-              key={`${entry.date} ${entry.title}`}
-              className="grid gap-3 border-butterui-border border-t py-10 sm:grid-cols-[11rem_1fr]"
-            >
-              <time
-                dateTime={entry.date}
-                className="pt-1 text-butterui-muted text-sm"
-              >
-                {formatDate(entry.date)}
-              </time>
-              <div>
-                <h2 className="font-heading text-xl">
-                  <Link href={entry.href}>{entry.title}</Link>
-                </h2>
-                <p className="mt-3 mb-4 text-butterui-muted leading-relaxed">
-                  {entry.body}
-                </p>
-                <TextLink href={entry.href}>
-                  Read the docs
-                  <span className="sr-only"> for {entry.title}</span> →
-                </TextLink>
-              </div>
-            </li>
-          ))}
-        </ol>
+      <div className="mx-auto max-w-5xl px-5 pb-8">
+        <header className="pt-8 pb-14">
+          <h1 className="font-heading text-title">
+            Changelog
+            <Dot />
+          </h1>
+          <p className="mt-2 text-butterui-muted">
+            New components and changes, newest first.
+            <FeedLink className="ml-3" />
+          </p>
+        </header>
+        <Updates entries={updates} />
       </div>
     </PageShell>
   );

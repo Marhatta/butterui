@@ -26,6 +26,11 @@ export const questions = [
       "Yes. Components only handle what people see. Your app loads and saves the data, with any library.",
   },
   {
+    question: "Does it collect anything about my users?",
+    answer:
+      "No. Components send nothing anywhere and save nothing in the browser. What people type stays between them and your app.",
+  },
+  {
     question: "Does it support dark mode?",
     answer:
       "Yes. Every component has light and dark values. Add the dark class, or use your theme library.",

@@ -5,7 +5,17 @@ import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /** Copies a command or a prompt. The tick shows for a moment, and is read out. */
-export function CopyButton({ text, name }: { text: string; name: string }) {
+export function CopyButton({
+  text,
+  name,
+  trackAs = name,
+}: {
+  text: string;
+  /** What it copies, for screen readers. */
+  name: string;
+  /** The name in our copy counts, such as "dock". */
+  trackAs?: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -18,7 +28,7 @@ export function CopyButton({ text, name }: { text: string; name: string }) {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      track("copy", { name });
+      track("copy", { name: trackAs });
     } catch {
       // The browser said no. The text is on the page, so people can select it.
     }

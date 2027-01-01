@@ -18,11 +18,14 @@ const devices = [
 export function DevicePreview({
   phoneUrl,
   phoneNote,
+  round,
   children,
 }: {
   phoneUrl: string;
   /** What the frame can't show, such as a swipe. */
   phoneNote?: string;
+  /** Goes up when people start the example over. */
+  round: number;
   children: ReactNode;
 }) {
   const [device, setDevice] =
@@ -57,7 +60,7 @@ export function DevicePreview({
         <div className="flex w-full justify-center">{children}</div>
       ) : (
         <>
-          <PhoneFrame url={phoneUrl} />
+          <PhoneFrame key={round} url={phoneUrl} />
           {phoneNote && (
             <p className="text-balance text-center text-butterui-muted text-sm">
               {phoneNote}

@@ -136,7 +136,7 @@ Our code runs inside someone else's product. A mistake in it must never take the
 6. **Looks like protection, but isn't.** If it hides, locks or masks something, the docs say that the server still has to check.
 7. **Packages.** `pnpm audit --prod` is clean. The component has no secrets, and its docs examples have none either.
 
-If the app must do something to stay safe, that's a short "Security" section on the docs page. An error that takes the app off the page, or a way to run someone else's code, is a blocker.
+If the app must do something to stay safe, the docs say so next to the code it is about. An error that takes the app off the page, or a way to run someone else's code, is a blocker.
 
 ## Checks
 
@@ -145,7 +145,7 @@ If the app must do something to stay safe, that's a short "Security" section on 
 | API and naming | Would we be happy to keep these names forever? Do they match other components? Are prop types exported? Can a prop combination contradict itself? |
 | Customising and control | Can the app drive the state from outside? Do native props, `ref`, `className` and events pass through? Do the component's own props override the user's by accident? Can text and icons be changed? |
 | States and edge cases | Every status on the docs page. Double press, fast status changes, unmount mid-task, long labels, empty children, inside a form, two on one page, right-to-left. |
-| Accessibility | Native element, keyboard, visible focus, focus not lost, accessible name in every state, each change announced once, 44px targets, contrast in light and dark. |
+| Accessibility | Native element, keyboard, visible focus, focus not lost, accessible name in every state, everything shown only with a bar, color or icon also said in words that fit, each change announced once, 44px targets, contrast in light and dark. |
 | Motion | Shared springs, transform and opacity only, can reverse halfway, reacts to touch and not only to hover, reduced motion, nothing animating while hidden. |
 | Styling and tokens | `--butterui-*` only, works when the user changes just the tokens, `cn()` lets their classes win, no layout shift between states. |
 | Copy-paste safety | Stands alone when pasted. No imports from `src/` or other components. Every dependency and token it needs is listed. No assumption about the user's global CSS. |
@@ -153,9 +153,10 @@ If the app must do something to stay safe, that's a short "Security" section on 
 | Dependencies and size | Nothing new without approval. No heavy import for a small job. No hand-made code for something the browser or an installed package already does well. |
 | Robustness and security | Every point of "Can it break or weaken the app it's in?" was tried, and has a result. |
 | Tests | Do they fail if the behaviour breaks? Which behaviour on the docs page has no test? Is there a `.test.tsx` for behaviour and a `.browser.test.tsx` for what jsdom cannot see (axe, focus, tap area, reduced motion)? Is a shared hook's timing tested once, in the hook's own test? |
-| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. Every hard part (maths, a browser quirk, a non-obvious trick) has a short, plain explanation another developer can follow; a missing one, or one full of jargon or derivations, is a finding. The docs page matches the code. |
+| Readability and docs | A developer can follow the file in one read. JSDoc on public exports. Comments say why. Every hard part (maths, a browser quirk, a non-obvious trick) has a short, plain explanation another developer can follow; a missing one, or one full of jargon or derivations, is a finding. The docs page matches the code, and reads as if a person explained it: why before how, in sentences that follow on. Clipped lists of facts, general advice, and a second page for one component are findings. |
 | Single responsibility | Each file does one job: one component part, one hook, one helper or one settings table. A file that needs "and" to describe it, or holds a second component, an inline hook, or an unrelated helper, is a finding. The main file only re-exports the other parts. |
-| Styling parts | A piece people may want to style is its own small component with `className`, passed in a prop, and a plain value is wrapped for them. A `<part>ClassName` prop or a CSS variable that exists only so users can override a style is a finding. |
+| Styling parts | A piece people may want to style is its own small component with `className`, passed in a prop, and a plain value is wrapped for them. A `<part>ClassName` prop or a CSS variable that exists only so users can override a style is a finding. So is a part with no "Restyle one part" example on the docs page. |
+| Install | Can people add only the half they need, and the other half later? Two halves that import each other, or share one `registry.json` item, are a finding. |
 
 A claim in a doc that nothing checks, such as support for a React version that is never tested, is a finding.
 

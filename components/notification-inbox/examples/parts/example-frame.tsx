@@ -11,7 +11,7 @@ export function ExampleFrame({
   children?: ReactNode;
 }) {
   return (
-    <div className="w-full max-w-md overflow-hidden rounded-xl border border-butterui-border bg-butterui-background text-butterui-foreground text-sm shadow-lg">
+    <div className="w-full max-w-md overflow-hidden rounded-xl border border-butterui-border bg-butterui-surface text-butterui-foreground text-sm shadow-sm">
       <div className="flex h-14 items-center justify-between border-butterui-border border-b ps-4 pe-2">
         <span className="font-medium">{title}</span>
         {bell}

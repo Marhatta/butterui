@@ -34,43 +34,70 @@ test("the main list has every component", () => {
 
 for (const name of names) {
   const items = readItems(name);
-  const [item] = items;
-  if (!item) throw new Error(`components/${name}/registry.json is empty`);
+  const item = items.find((one) => one.name === name);
+  if (!item)
+    throw new Error(`components/${name}/registry.json has no "${name}"`);
   const docs = read(`components/${name}/docs.mdx`);
-  const needed = shared.filter((one) =>
-    item.registryDependencies?.includes(`marhatta/butterui/${one.name}`),
-  );
-
-  test(`${name} comes with everything it imports`, () => {
-    const added = [item, ...needed].flatMap(({ files }) =>
-      files.map((file) => withoutEnding(file.target)),
-    );
-    const packages = ["react", "react-dom", ...(item.dependencies ?? [])];
-
-    for (const { path, target } of item.files) {
-      const code = read(`components/${name}/${path}`);
-      for (const [, from = ""] of code.matchAll(/\bfrom "([^"]+)"/g)) {
-        const found = from.startsWith("./")
-          ? added.includes(target.replace(/[^/]+$/, from.slice(2)))
-          : from.startsWith("@/")
-            ? added.includes(from.slice(2))
-            : packages.includes(from.split("/")[0] ?? "");
-        expect(found, `${path} imports ${from}`).toBe(true);
+  // A component can have a few items, such as one for each part. Each item
+  // lists what it needs, and that list can point at other items of the component.
+  const everyItem = [...shared, ...items];
+  const needs = (one: Item, seen = new Set<Item>()): Set<Item> => {
+    for (const dependency of one.registryDependencies ?? []) {
+      const found = everyItem.find(
+        (other) => `https://butterui.dev/r/${other.name}.json` === dependency,
+      );
+      if (!found) throw new Error(`${one.name} needs ${dependency}`);
+      if (!seen.has(found)) {
+        seen.add(found);
+        needs(found, seen);
       }
     }
-  });
+    return seen;
+  };
+
+  for (const one of items) {
+    test(`${one.name} comes with everything it imports`, () => {
+      const needed = needs(one);
+      const added = [one, ...needed].flatMap(({ files }) =>
+        files.map((file) => withoutEnding(file.target)),
+      );
+      const packages = [
+        "react",
+        "react-dom",
+        ...[one, ...needed].flatMap((other) => other.dependencies ?? []),
+      ];
+
+      for (const { path, target } of one.files) {
+        const code = read(`components/${name}/${path}`);
+        for (const [, from = ""] of code.matchAll(/\bfrom "([^"]+)"/g)) {
+          const found = from.startsWith("./")
+            ? added.includes(target.replace(/[^/]+$/, from.slice(2)))
+            : from.startsWith("@/")
+              ? added.includes(from.slice(2))
+              : packages.includes(from.split("/")[0] ?? "");
+          expect(found, `${path} imports ${from}`).toBe(true);
+        }
+      }
+    });
+  }
 
   test(`the ${name} page matches its list`, () => {
-    expect(items.map((one) => one.name)).toEqual([name]);
     expect(docs).toContain(
       `title: ${item.title}\ndescription: ${item.description}\n`,
     );
-    expect(docs).toContain(`npx shadcn@latest add marhatta/butterui/${name}\n`);
+    // An item that only comes along with others doesn't need its own command.
+    const comesAlong = items.flatMap((one) => [...needs(one)]);
+    for (const one of items.filter((one) => !comesAlong.includes(one)))
+      expect(docs).toContain(
+        `npx shadcn@latest add https://butterui.dev/r/${one.name}.json\n`,
+      );
     // The setup files are on the Installation page.
     const sources = [
-      ...item.files.map(({ path }) => `components/${name}/${path}`),
-      ...needed
-        .filter((one) => one.name !== "setup")
+      ...items.flatMap(({ files }) =>
+        files.map(({ path }) => `components/${name}/${path}`),
+      ),
+      ...[...needs(item)]
+        .filter((one) => shared.includes(one) && one.name !== "setup")
         .flatMap(({ files }) =>
           files.map(({ path }) => `components/shared/${path}`),
         ),

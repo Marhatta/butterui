@@ -6,6 +6,7 @@
     "components/shared/registry.json",
     "components/async-button/registry.json",
     "components/autosave-field/registry.json",
+    "components/changelog-widget/registry.json",
     "components/dock/registry.json",
     "components/follow-tail/registry.json",
     "components/ghost-field/registry.json",

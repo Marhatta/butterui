@@ -74,14 +74,19 @@ export const GhostField = forwardRef<Field, GhostFieldProps>(
       [multiline],
     );
 
-    const { shownSuggestion, spokenSuggestion, acceptAll, handlers } =
-      useGhostSuggestion(fieldRef, {
-        value: props.value === undefined ? undefined : String(props.value),
-        suggestion,
-        isLocked: props.readOnly || props.disabled,
-        onAccept,
-        onDismiss,
-      });
+    const {
+      shownSuggestion,
+      spokenSuggestion,
+      justAdded,
+      acceptAll,
+      handlers,
+    } = useGhostSuggestion(fieldRef, {
+      value: props.value === undefined ? undefined : String(props.value),
+      suggestion,
+      isLocked: props.readOnly || props.disabled,
+      onAccept,
+      onDismiss,
+    });
 
     const fieldProps = {
       ref: (element: Field | null) => {
@@ -141,10 +146,12 @@ export const GhostField = forwardRef<Field, GhostFieldProps>(
           )}
         </div>
 
-        {/* Always on the page, so screen readers read each new suggestion. */}
+        {/* Always on the page, so screen readers read each new suggestion,
+            and what was added. */}
         <span role="status" className="sr-only">
-          {shownSuggestion &&
-            `Suggestion: ${spokenSuggestion} (Tab to accept, Escape to dismiss)`}
+          {shownSuggestion
+            ? `Suggestion: ${spokenSuggestion} (Tab to accept, Escape to dismiss)`
+            : justAdded && `Added: ${justAdded}`}
         </span>
       </div>
     );

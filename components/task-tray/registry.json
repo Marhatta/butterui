@@ -7,9 +7,9 @@
       "title": "Task tray",
       "description": "A list of background tasks, such as uploads, with progress, retry and cancel.",
       "registryDependencies": [
-        "marhatta/butterui/setup",
-        "marhatta/butterui/use-controllable-state",
-        "marhatta/butterui/use-steady-status"
+        "https://butterui.dev/r/setup.json",
+        "https://butterui.dev/r/use-controllable-state.json",
+        "https://butterui.dev/r/use-steady-status.json"
       ],
       "dependencies": ["motion", "lucide-react"],
       "files": [

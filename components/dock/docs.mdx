@@ -2,6 +2,7 @@
 icon: PanelBottom
 title: Dock
 description: A row or column of icons that grow as the pointer or a finger comes near, like the macOS dock.
+related: [product-tour, notification-inbox]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -12,10 +13,12 @@ import DockLinks from "./examples/links";
 import DockMagnify from "./examples/magnify";
 import DockBadgeExample from "./examples/badge";
 import DockSide from "./examples/side";
+import DockGroups from "./examples/separator";
 import DockAppLauncher from "./examples/app-launcher";
 import DockVideoCall from "./examples/video-call";
 import DockPortfolio from "./examples/portfolio";
 import DockAdminSidebar from "./examples/admin-sidebar";
+import DockActive from "./examples/active";
 
 <ComponentPreview path="components/dock/examples/preview.tsx" className="min-h-64 items-end pb-10">
   <DockPreview />
@@ -23,20 +26,28 @@ import DockAdminSidebar from "./examples/admin-sidebar";
 
 <UseWhen
   use="You have a few main places or actions, each with a clear icon, such as apps, call controls or a site menu."
-  avoid="Items need words to be understood (use a normal menu or tabs), or there are more than about ten of them."
+  avoid={[
+    "Items need words to be understood.",
+    "There are more than about ten items.",
+  ]}
 />
 
-Move the pointer along the dock. The icon under it grows, its neighbours grow a little less, and the rest slide aside to make room. On a phone, slide a finger along it and lift on the one you want. Each icon shows its name beside it, and a short bar marks the ones that are open. It can sit on any edge of the screen, and icons can carry a badge, such as a count of unread messages.
+## Features
 
-Each item is a button, or a link when you give it `href`. Your app decides what a press does.
+- Icons grow as the pointer comes near, and show their name.
+- On a phone, slide a finger along it and lift on the one you want.
+- Items are buttons, or links with `href`.
+- Sits on any edge of the screen.
+- Can show a count, and mark what's open.
+- Works with the arrow keys.
 
-## Get the code
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/dock
+npx shadcn@latest add https://butterui.dev/r/dock.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -53,7 +64,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install motion lucide-react clsx tailwind-merge
@@ -64,7 +75,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -198,7 +209,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Put a `DockItem` in the `Dock` for each icon. `openMail` and `openMusic` are your own functions.
+Put one `DockItem` in the `Dock` for each icon. In this example, `openMail` and `openMusic` are your own functions.
 
 ```tsx title="app-dock.tsx"
 "use client";
@@ -216,9 +227,9 @@ export function AppDock() {
 }
 ```
 
-The dock needs an `aria-label` (or `aria-labelledby`), so screen readers can say what the group of icons is for. TypeScript asks for it.
+The `aria-label` is for screen readers. It says what this group of icons is for.
 
-The dock sits where you put it, like any other element. To keep it at the bottom of the screen, wrap it.
+The dock sits wherever you put it on the page. To keep it at the bottom of the screen, wrap it in a fixed element.
 
 ```tsx
 <div className="fixed inset-x-0 bottom-4 flex justify-center">
@@ -226,13 +237,11 @@ The dock sits where you put it, like any other element. To keep it at the bottom
 </div>
 ```
 
-When the dock is your site's main menu, wrap it in `<nav aria-label="Main">`. That makes it a landmark, so screen reader users can jump straight to it.
-
 ## Examples
 
-### Links
+### Link to pages
 
-Give an item `href` and it becomes a link. With `active`, it gets the bar and is marked as the current page with `aria-current="page"`. The example is wrapped in `<nav>`, as a site menu should be.
+Add `href` and the item becomes a link. Use `active` to mark the page people are on. If the dock is your site's menu, wrap it in `<nav>`, so screen reader users can jump straight to it.
 
 <ComponentPreview path="components/dock/examples/links.tsx" className="min-h-48 items-end pb-10">
   <DockLinks />
@@ -247,25 +256,62 @@ Give an item `href` and it becomes a link. With `active`, it gets the bar and is
 </nav>
 ```
 
-`path` is the page people are on, such as `usePathname()` in Next.js.
+Here `path` is the current page, which you get from `usePathname()` in Next.js.
 
-### Active and separator
+If a link comes from your database or from other people, check that it starts with `https:`. On React 18, a link that starts with `javascript:` runs code in your app when someone presses it.
 
-`active` shows a short bar beside an item, on the screen-edge side, for an app that is open or the page you are on. On a button the bar is only visual. If the state matters to screen reader users, say it with a prop such as `aria-pressed`, like the video call example. `DockSeparator` draws a thin line between groups. The preview at the top of this page uses both. Press an app there to open or close it.
+### Mark what's open
+
+Use `active` to show a short bar next to an item, like the macOS dock does for open apps.
+
+<ComponentPreview path="components/dock/examples/active.tsx" className="min-h-48 items-end pb-10">
+  <DockActive />
+</ComponentPreview>
+
+```tsx
+<DockItem
+  label="Mail"
+  icon={<MailIcon />}
+  active={isMailOpen}
+  onClick={toggleMail}
+/>
+```
+
+People who use a screen reader can't see the bar, so they hear "open" after the name, as in "Mail, open". If the item is an on and off switch instead, such as a mute button, also pass `aria-pressed`, and they hear that.
+
+### Separate groups
+
+Put a `DockSeparator` between two items to draw a thin line there.
+
+<ComponentPreview path="components/dock/examples/separator.tsx" className="min-h-48 items-end pb-10">
+  <DockGroups />
+</ComponentPreview>
 
 ```tsx
 <Dock aria-label="Apps">
-  <DockItem label="Mail" icon={<MailIcon />} active={isMailOpen} onClick={openMail} />
+  <DockItem label="Mail" icon={<MailIcon />} onClick={openMail} />
   <DockSeparator />
   <DockItem label="Trash" icon={<TrashIcon />} onClick={openTrash} />
 </Dock>
 ```
 
-### Badge
+### Show a count
 
-`badge` puts a small count or word on the corner of an icon. Screen readers read it after the label, so the Mail item below is read as "Mail, 3 unread". To hide the badge, pass `undefined` or `false`. `0` is shown as "0", so for a count write `badge={count > 0 ? count : undefined}`.
+Use `badge` to put a number or a short word on the corner of an icon.
 
-A number or text, like Messages below, gets the default red badge. To style a badge or put more in it, pass a `DockBadge`, like Mail and Calendar. To change every badge, edit `bg-butterui-danger text-butterui-surface` in `badgeStyles` in your copy of `dock-badge.tsx`.
+<ComponentPreview path="components/dock/examples/badge.tsx" className="min-h-48 items-end pb-10">
+  <DockBadgeExample />
+</ComponentPreview>
+
+```tsx
+<DockItem
+  label="Messages"
+  icon={<MessageCircleIcon />}
+  badge={unread > 0 ? unread : undefined} // 0 would show as "0".
+/>
+```
+
+A number gets the default red badge. If you want another look, pass a `DockBadge` with your own classes.
 
 ```tsx
 <DockItem
@@ -275,19 +321,17 @@ A number or text, like Messages below, gets the default red badge. To style a ba
 />
 ```
 
-<ComponentPreview path="components/dock/examples/badge.tsx" className="min-h-48 items-end pb-10">
-  <DockBadgeExample />
-</ComponentPreview>
+Screen readers read the badge after the name, such as "Messages, 3".
 
-### Side
+### Put it on another side
 
-`side` says which edge of the screen the dock sits on: `bottom` (the default), `top`, `left` or `right`. Items grow away from that edge, the name shows on the other side, and the active bar sits on the edge side. On the left and right, the dock is a column and the arrow keys go up and down.
+Tell the dock which edge of the screen it's on with `side`. The icons then grow away from that edge. On the left and right, the dock becomes a column.
 
 <ComponentPreview path="components/dock/examples/side.tsx" className="min-h-72">
   <DockSide />
 </ComponentPreview>
 
-`side` doesn't move the dock. Place it at that edge yourself.
+`side` doesn't move the dock for you, so you still place it at that edge yourself.
 
 ```tsx
 <div className="fixed inset-y-0 left-4 flex items-center">
@@ -297,9 +341,9 @@ A number or text, like Messages below, gets the default red badge. To style a ba
 </div>
 ```
 
-### Magnify and reach
+### Change how much icons grow
 
-`magnify` sets how big the item under the pointer or finger gets, and `reach` sets how far away, in pixels, items still grow. The defaults, 1.3 and 100, give a gentle grow that suits a dock of 44px icons. Use less, such as 1.15, for controls people press often, and `magnify={1}` to turn growing off.
+Two props control this. `magnify` is how big the icon under the pointer gets, and `reach` is how far from the pointer, in pixels, the others still grow.
 
 <ComponentPreview path="components/dock/examples/magnify.tsx" className="min-h-96">
   <DockMagnify />
@@ -309,14 +353,16 @@ A number or text, like Messages below, gets the default red badge. To style a ba
 <Dock aria-label="Call" magnify={1.15} reach={80}>
 ```
 
+Keep the growth small for buttons people press often, because moving targets are harder to hit. `magnify={1}` turns it off.
+
 ## Real-world examples
 
-Each example is a small part of a real app.
+Each of these is a small part of a real app.
 
 <Tabs items={["App launcher", "Admin sidebar", "Video call", "Portfolio"]}>
 <Tab value="App launcher">
 
-A web desktop. Pressing an app opens it, brings it to the front and puts a bar under it. Mail shows a badge with new messages until you open it.
+A desktop in the browser. Pressing an app opens it, brings it to the front and puts a bar under its icon. Mail has a badge for new messages, which goes away once you open it.
 
 <ComponentPreview path="components/dock/examples/app-launcher.tsx" className="min-h-80">
   <DockAppLauncher />
@@ -325,7 +371,7 @@ A web desktop. Pressing an app opens it, brings it to the front and puts a bar u
 </Tab>
 <Tab value="Admin sidebar">
 
-An admin app's side menu. The dock sits on the left as a column of links, with the current page marked. Inbox counts new messages in the default red, and Reports has a "New" badge in the app's own gold.
+The side menu of an admin app. The dock is a column of links on the left, with the current page marked. Inbox counts new messages in the default red, and Reports has a "New" badge in the app's own gold.
 
 <ComponentPreview path="components/dock/examples/admin-sidebar.tsx" className="min-h-96">
   <DockAdminSidebar />
@@ -334,7 +380,7 @@ An admin app's side menu. The dock sits on the left as a column of links, with t
 </Tab>
 <Tab value="Video call">
 
-Call controls. Each one is a toggle, so it passes `aria-pressed`, a normal button prop. Growth is kept small, because people press these in the middle of a call. The leave button gets its own color with `className`.
+The controls of a video call. Each one is an on and off switch, so it passes `aria-pressed`. The icons grow only a little, because people press them in the middle of a call, and the leave button gets its own color with `className`.
 
 <ComponentPreview path="components/dock/examples/video-call.tsx" className="min-h-64">
   <DockVideoCall />
@@ -343,7 +389,7 @@ Call controls. Each one is a toggle, so it passes `aria-pressed`, a normal butto
 </Tab>
 <Tab value="Portfolio">
 
-A personal site's menu. Only links, with only the required props.
+The menu of a personal site. It's only links, with only the required props.
 
 <ComponentPreview path="components/dock/examples/portfolio.tsx" className="min-h-64">
   <DockPortfolio />
@@ -399,7 +445,7 @@ Accepts every `<button>` prop, or every `<a>` prop when you pass `href`, includi
       required: true,
     },
     active: {
-      description: "Shows a short bar beside the item. On a link it also sets aria-current=\"page\".",
+      description: "Shows a short bar beside the item. Screen readers hear it as the current page on a link, and as \"open\" on a button.",
       type: "boolean",
       default: "false",
     },
@@ -426,7 +472,9 @@ Accepts every `<span>` prop, including `ref` and `className`. Pass it to `DockIt
 
 The dock follows the [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/). Items are native buttons and links.
 
-### Keyboard Interactions
+With reduced motion on, icons don't grow or slide, and the name shows at once.
+
+### Keyboard Interactions [!toc]
 
 | Key                       | Description                                                  |
 | ------------------------- | ------------------------------------------------------------ |
@@ -440,7 +488,7 @@ The dock follows the [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/apg/
 
 Disabled items are skipped. Items with `aria-disabled` can still get focus.
 
-### Touch
+### Touch [!toc]
 
 - Tap an item to press it, like any button.
 - Touch and hold to see its name. Slide along the dock to see the others, and lift on the one you want.
@@ -448,49 +496,22 @@ Disabled items are skipped. Items with `aria-disabled` can still get focus.
 - A swipe that starts on the dock doesn't scroll the page, so a slide can start at any angle. Zooming with two fingers still works.
 - Holding a link doesn't open the phone's own link menu, because a hold shows the name here.
 
-### Screen readers
+### Screen readers [!toc]
 
 - The dock is read as a toolbar with your `aria-label`.
 - The dock is a horizontal toolbar on the top or bottom, and a vertical one on the left or right.
 - Each item is read by its `label`, then its `badge` if it has one. The name bubble is hidden from screen readers, so the name is not read twice.
-- With `active`, a link is read as the current page. On a button, `active` is only visual, so pass `aria-pressed` or your own `aria-current` when the state matters. Your own `aria-current` always wins.
+- With `active`, a link is read as the current page, and a button as "open" after its name. Your own `aria-current`, `aria-pressed` or `aria-expanded` is read instead.
 - The separator is a native `<hr>`.
 
-### Size and contrast
+## Styling
 
-- Every item is 44px square at rest, so it is easy to tap.
-- The keyboard focus ring is always visible, and the focused item grows like a hovered one.
-- The name label stays while the pointer is on it, and `Escape` hides it.
-- The active bar uses the darker gold (`--butterui-accent`), so it has at least 3:1 contrast.
-- In high contrast mode (forced colors), items get a border and the active bar uses the text color.
+Use `className` on the dock or on a single item, as you would on any element.
 
-## Security
-
-The dock makes no requests and stores nothing. It works with a strict Content Security Policy.
-
-- **Check links that people add.** If an item's `href` comes from a server or from other people, allow only `https:` links. A `javascript:` link runs code in your app on React 18.
-- **Hiding an item isn't a lock.** Check on your server who may open the page behind it.
-
-## Motion
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
 <Accordions type="single">
-<Accordion title="What moves, and what reduced motion does">
-
-| What            | Motion                                                    | Reduced motion |
-| --------------- | --------------------------------------------------------- | -------------- |
-| Pointer nearby  | Items grow with `scale`. The others slide with `translate`, along the dock. | None.          |
-| Finger on it    | Items grow and slide the same way, and follow the finger. The one under it gets a little darker. | It gets darker, with no movement. |
-| Keyboard focus  | The focused item grows the same way.                      | None.          |
-| Name label      | Fades in, and moves out with the far edge of the icon.    | Shows at once. |
-
-</Accordion>
-</Accordions>
-
-Only `transform` and `opacity` animate. The page layout never changes, so the dock stays smooth on slow phones. Every move uses a spring, so it can turn back halfway.
-
-## Customization
-
-The dock takes its colors and corners from the ButterUI tokens. See [Theming](/docs/theming).
+<Accordion title="The colors it uses">
 
 | Token                     | Used for                              |
 | ------------------------- | ------------------------------------- |
@@ -504,11 +525,7 @@ The dock takes its colors and corners from the ButterUI tokens. See [Theming](/d
 | `--butterui-ring`         | Focus outline                         |
 | `--butterui-radius`       | Corners                               |
 
-`className` works as usual on the dock and on each item. To place the dock at the bottom of the screen, wrap it: `<div className="fixed inset-x-0 bottom-4 flex justify-center">`. For a dock on the left, use `side="left"` and wrap it in `<div className="fixed inset-y-0 left-4 flex items-center">`.
-
-### Text
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text           | Set it with  | Default |
@@ -522,27 +539,43 @@ The dock takes its colors and corners from the ButterUI tokens. See [Theming](/d
 
 The dock has no fixed words of its own.
 
+### Restyle one part
+
+Import the part, add your own classes, and pass it back. This badge is blue instead of red.
+
+```tsx
+import { DockBadge, DockItem } from "@/components/butterui/dock/dock";
+
+<DockItem
+  label="Messages"
+  icon={<MessageCircleIcon />}
+  badge={<DockBadge className="bg-blue-600 text-white">3</DockBadge>}
+/>
+```
+
+`DockItem` and `DockSeparator` are parts too, and take `className` right where you use them. To change it everywhere at once, edit its file in your project.
+
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="Icons don't grow">
 
-Growing is off when Reduce Motion is on in the system settings. Check that `magnify` is more than 1.
+Check whether Reduce Motion is on in your system settings, because that turns growing off. If it isn't, check that `magnify` is more than 1.
 
 </Accordion>
 <Accordion title="Grown icons are cut off">
 
-Icons grow away from the screen edge, past the side of the dock. If a parent has `overflow: hidden`, it cuts them off. Leave some room on the side away from the screen edge.
+Icons grow past the side of the dock, away from the screen edge. If an element around the dock has `overflow: hidden`, it cuts them off there. Leave some room on that side, or remove the `overflow`.
 
 </Accordion>
 <Accordion title="The dock is wider than the screen, and I want to swipe it sideways">
 
-A finger on the dock picks an item, so it doesn't scroll a dock that sits in a scroll area. Pass `className="touch-auto"` to the dock to get scrolling back. Taps and holding still work.
+On a phone, moving a finger along the dock picks an icon, so it doesn't scroll. If your dock sits in a scroll area, pass `className="touch-auto"` to it and scrolling works again. Tapping and holding still work too.
 
 </Accordion>
 <Accordion title="I use Next.js links">
 
-The file is yours. In `dock-item.tsx`, swap `motion.a` for `motion.create(Link)`, with `Link` from `next/link`.
+You can change the file. In `dock-item.tsx`, replace `motion.a` with `motion.create(Link)`, and import `Link` from `next/link`.
 
 </Accordion>
 </Accordions>

@@ -59,19 +59,21 @@ export const TaskTrayRow = memo(function TaskTrayRow({
             <span className="block truncate">{task.name}</span>
           </button>
         ) : (
-          <p className="truncate font-medium text-sm">{task.name}</p>
+          // Not a <p>: a site style for paragraphs can turn `truncate` off.
+          <div className="truncate font-medium text-sm">{task.name}</div>
         )}
         <p
           className={cn(
-            "mt-0.5 flex gap-2 text-butterui-muted text-xs",
+            "mt-0.5 flex gap-1 text-butterui-muted text-xs",
             shownStatus === "error" && "text-butterui-danger",
           )}
         >
           <span className="truncate">{statusText(task, shownStatus)}</span>
           {shownStatus === "pending" && isProgressKnown && (
-            <span className="ms-auto tabular-nums">
-              {Math.round(progress)}%
-            </span>
+            <>
+              <span aria-hidden>·</span>
+              <span className="tabular-nums">{Math.round(progress)}%</span>
+            </>
           )}
         </p>
       </div>

@@ -3,6 +3,7 @@ icon: TextCursor
 title: Ghost field
 description: A text field that offers the next words in faint text after the caret. Tab adds them.
 status: new
+related: [autosave-field, follow-tail]
 ---
 
 import { ComponentPreview } from "@/mdx/preview/component-preview";
@@ -22,20 +23,30 @@ import GhostFieldTextarea from "./examples/textarea";
 
 <UseWhen
   use="You can guess the rest of what people are writing, such as a common reply, a task name or an AI suggestion."
-  avoid="People choose from a list of options (use a combobox), the text has formatting (use your editor's own plugin), or a wrong guess would be costly to miss, such as an amount of money."
+  avoid={[
+    "People choose from a list of options.",
+    "The text has formatting.",
+    "A wrong guess would be costly to miss, such as an amount of money.",
+  ]}
 />
 
-Click after the text to see the suggestion. Tab adds it and Escape hides it. Typing the same letters keeps the rest, and typing anything else hides it.
+<kbd>Tab</kbd> adds the suggestion and <kbd>Escape</kbd> hides it. On a phone, people tap the faint words.
 
-Your app decides what to suggest, from a list, your server or an AI model. The field shows it, handles the keys and tells screen readers.
+## Features
 
-## Get the code
+- Typing the same letters keeps the suggestion, and typing anything else hides it.
+- Works with a list, your server or an AI model. Your app decides what to suggest.
+- Works as an input or a textarea, in any form library.
+- Screen readers hear each suggestion, and the keys.
+- Nothing is typed until people accept it, and passwords are left alone.
+
+## Install
 
 <Tabs items={["CLI", "Manual"]} groupId="install" persist>
 <Tab value="CLI">
 
 ```npm
-npx shadcn@latest add marhatta/butterui/ghost-field
+npx shadcn@latest add https://butterui.dev/r/ghost-field.json
 ```
 
 This saves the files in `components/butterui/` and installs the packages they need. The files are yours to change.
@@ -52,7 +63,7 @@ If this is your first ButterUI component, also [import the colors](/docs/install
 <Steps>
 <Step>
 
-### Packages
+### Packages [!toc]
 
 ```npm
 npm install clsx tailwind-merge
@@ -63,7 +74,7 @@ If Installation is done, you already have these.
 </Step>
 <Step>
 
-### Files
+### Files [!toc]
 
 <Files>
   <Folder name="components" defaultOpen>
@@ -173,7 +184,7 @@ The link is this page as Markdown, with the full code. If ButterUI isn't set up 
 
 ## Usage
 
-Pass the whole text you suggest, including what people already typed. The field shows only the part that's left. Pass nothing when you have no suggestion, or when the field is empty and you don't want to offer the first words.
+Give the field the whole text you suggest, including what people already typed. It works out which part is left and shows only that.
 
 ```tsx title="city-field.tsx"
 "use client";
@@ -198,17 +209,13 @@ export function CityField() {
 }
 ```
 
-The suggestion shows while the field has focus and the caret is at the end of the text. Accepting it runs your `onChange`, the same as typing.
-
-The list in this example is yours to change. Any function that gets the text and returns the whole sentence works the same way.
+When you have nothing to suggest, pass `undefined`. Accepting a suggestion runs your `onChange`, the same as typing does, so you don't have to handle it separately.
 
 ## Examples
 
-### Textarea
+### Longer text
 
-Add `multiline` for longer text. The suggestion wraps with the text and scrolls with it. It's still the whole text, so keep the earlier lines in it. With an AI model that answers with only the next words, pass `text + answer`.
-
-The field makes room for a long suggestion. A textarea that grows with its text, with the class `field-sizing-content`, grows to fit the suggestion. Any other textarea keeps its size and scrolls. Nothing moves when people accept.
+Add `multiline` and the field becomes a textarea. The suggestion wraps onto new lines and scrolls with the text.
 
 <ComponentPreview path="components/ghost-field/examples/textarea.tsx">
   <GhostFieldTextarea />
@@ -225,9 +232,11 @@ The field makes room for a long suggestion. A textarea that grows with its text,
 />
 ```
 
-### Hint
+Many AI models return only the next words, not the whole text. That's what `answer` is here, so we put it after the text people typed. The class `field-sizing-content` makes the textarea grow to fit the suggestion.
 
-A small key after the faint text tells people how to accept it. It says "Tab", or "Tap" on touch screens. Pass your own text as `hint`, or a `GhostHint` with a `className` to restyle it. `hint={false}` hides it, for example once someone has accepted a few suggestions.
+### Change the hint
+
+After the faint text, a small key shows people what to press. It says "Tab", or "Tap" on touch screens. Pass your own text as `hint`, or a `GhostHint` if you also want to change how it looks.
 
 <ComponentPreview path="components/ghost-field/examples/hint.tsx">
   <GhostFieldHint />
@@ -241,9 +250,11 @@ A small key after the faint text tells people how to accept it. It says "Tab", o
 />
 ```
 
+Once someone has accepted a few suggestions, they know how it works, and you can hide the key with `hint={false}`.
+
 ### Suggestions from a server
 
-Ask for a suggestion once typing pauses, and skip answers for older text. You don't need to clear the old suggestion. It stays while people type the same letters, and hides when they type something else.
+Wait until people stop typing before you ask for a suggestion, so you don't send a request for every letter. When an answer arrives late, ignore it, because the text has changed since.
 
 <ComponentPreview path="components/ghost-field/examples/async.tsx">
   <GhostFieldAsync />
@@ -275,11 +286,15 @@ useEffect(() => {
 />
 ```
 
-`fetchSuggestion` returns the whole text, not only the next words.
+Your `fetchSuggestion` should return the whole text, not only the next words. You don't need to clear an old suggestion. It hides by itself when people type something else.
 
-### Form
+<Callout type="warn" title="People's text goes to your server">
+  What people type goes to your server, or to an AI, before they press Send. Tell them. And only suggest things this person is allowed to see, never text that someone else wrote.
+</Callout>
 
-The field also works without `value`. It keeps its own text, and the form reads it by `name`.
+### Use it in a form
+
+If you leave out `value`, the field keeps its own text. The form can then read it by its `name`, like any other field.
 
 <ComponentPreview path="components/ghost-field/examples/form.tsx">
   <GhostFieldForm />
@@ -296,7 +311,7 @@ The field also works without `value`. It keeps its own text, and the form reads 
 
 ### React Hook Form
 
-Spread `register` as you would on an input. Accepted words count as a normal change.
+Spread `register` on it, as you would on an input. Accepted words count as a normal change.
 
 ```tsx
 const { register, watch } = useForm<{ title: string }>();
@@ -310,12 +325,12 @@ const { register, watch } = useForm<{ title: string }>();
 
 ## Real-world examples
 
-Each example is a small part of a real app. Click after the text to start.
+Each of these is a small part of a real app. Click after the text to start.
 
 <Tabs items={["Support reply", "Email address"]}>
 <Tab value="Support reply">
 
-A help desk reply box that offers ready-made answers. It has a length limit and counts the suggestions people accept. The hint goes away after the first one. Escape hides one suggestion on its own. Here the app also uses `onDismiss` to turn them all off for that reply.
+A reply box in a help desk, which offers ready-made answers. It has a length limit, and counts the suggestions people accept. After the first one, the hint goes away. Escape hides one suggestion, and here the app also uses `onDismiss` to stop suggesting for that reply.
 
 <ComponentPreview path="components/ghost-field/examples/support-reply.tsx" className="min-h-56">
   <GhostFieldSupportReply />
@@ -324,7 +339,7 @@ A help desk reply box that offers ready-made answers. It has a length limit and 
 </Tab>
 <Tab value="Email address">
 
-Offers a well-known domain after the @. It's a text field with the email keyboard, because browsers hide the caret in `type="email"`. It uses only `label`, the text and `suggestion`.
+An email field that offers a well-known domain after the @. It's a text field with the email keyboard, because browsers hide the caret in `type="email"`. It needs only `label`, the text and `suggestion`.
 
 <ComponentPreview path="components/ghost-field/examples/email-address.tsx" className="min-h-56">
   <GhostFieldEmailAddress />
@@ -369,21 +384,19 @@ Offers a well-known domain after the @. It's a text field with the email keyboar
   }}
 />
 
-### Data attributes
+### Data attributes [!toc]
 
 | Attribute         | Values                                            |
 | ----------------- | ------------------------------------------------- |
 | `data-ghost-text` | On the faint text, while a suggestion is showing. |
 
-### Output
-
-The component renders one `div` with the label, the field and a hidden `role="status"` area. While a suggestion shows, the faint text lies over the field and lets mouse clicks through.
-
 ## Accessibility
 
 The field is a native `<input>` or `<textarea>` with a real `<label>`. It has `aria-autocomplete="inline"`, which tells screen readers that it offers text after the caret.
 
-### Keyboard Interactions
+The suggestion shows and hides at once, so nothing moves.
+
+### Keyboard Interactions [!toc]
 
 | Key      | Description                                                                       |
 | -------- | --------------------------------------------------------------------------------- |
@@ -395,35 +408,21 @@ The field is a native `<input>` or `<textarea>` with a real `<label>`. It has `a
 
 Tab never traps people. After one press the suggestion is gone, and the next press moves on unless your app sends another one.
 
-### Screen readers
+### Screen readers [!toc]
 
 - Each suggestion is read out politely, with the two keys: "Suggestion: thank you (Tab to accept, Escape to dismiss)"
+- When people accept it, they hear what was added: "Added: thank you"
 - Typing the suggested letters doesn't read it again.
 - The faint text itself is hidden from screen readers, so it's never mistaken for text in the field.
 
-### Size and contrast
+## Styling
 
-- On touch screens, the field's text is 16px instead of 14px, because Safari on iPhone zooms in on smaller text.
-- The input is 36px tall. On touch screens, people tap the faint text to accept it. In an input, the tap area is as tall as the field. In a textarea, it's 33px tall for each line.
-- The faint text uses the muted text color, which passes WCAG AA contrast on the field.
-- In high contrast mode, the suggestion uses the system's gray text color, so it doesn't look like typed text.
+Your `className` goes on the field. The faint text copies the field's font, size and padding, so the two always line up.
 
-## Security
+Colors and corners come from your [theme](/docs/theming). Set them there once, and every component follows.
 
-The field makes no requests and stores nothing. A suggestion is always plain text, and nothing is typed until people accept it. It works with a strict Content Security Policy.
-
-- **Tell people when their text is sent.** If your suggestions come from a server or an AI, that server gets what people type.
-- **Never suggest other people's private text.** Check on your server what this person may see.
-- **Hide it from recording tools.** While a suggestion shows, the page holds a hidden copy of the field's text, to line the words up. If you use a tool that records the screen, mask the area around the field, not only the field.
-- **Passwords are left alone.** A field with `type="password"` offers nothing.
-
-## Motion
-
-Nothing moves. The suggestion appears and goes at once, because a fade on every key would lag behind the typing. So there is nothing to turn off for reduced motion. On touch screens, the words dim while a finger is on them, so people see that the tap worked.
-
-## Customization
-
-The field takes its colors and corners from the ButterUI tokens, so it follows the theme you set once for your whole app. See [Theming](/docs/theming).
+<Accordions type="single">
+<Accordion title="The colors it uses">
 
 | Token                   | Used for                                  |
 | ----------------------- | ----------------------------------------- |
@@ -434,11 +433,7 @@ The field takes its colors and corners from the ButterUI tokens, so it follows t
 | `--butterui-ring`       | Focus outline                             |
 | `--butterui-radius`     | Corners                                   |
 
-`className` goes on the field. The faint text copies the field's font, size and padding, so it stays lined up.
-
-### Text
-
-<Accordions type="single">
+</Accordion>
 <Accordion title="Change the words">
 
 | Text                   | Set it with                    | Default                                           |
@@ -453,34 +448,55 @@ If your app has several languages, pass the translated key as `hint`, and call y
 </Accordion>
 </Accordions>
 
+### Restyle one part
+
+Import the part, add your own classes, and pass it back. This hint is round.
+
+```tsx
+import { GhostField, GhostHint } from "@/components/butterui/ghost-field/ghost-field";
+
+<GhostField
+  label="Task"
+  suggestion={suggestion}
+  hint={<GhostHint className="rounded-full">Tab</GhostHint>}
+/>
+```
+
+To change it everywhere at once, edit its file in your project.
+
 ## Troubleshooting
 
 <Accordions type="single">
 <Accordion title="The suggestion doesn't show">
 
-The field needs focus, and the caret must be at the end of the text. The text must also match the start of `suggestion`, so pass the whole text and not only the words that are left. A dismissed suggestion stays hidden until `suggestion` changes.
+Three things have to be right. The field needs focus, the caret has to be at the end of the text, and `suggestion` has to start with what's already typed. So pass the whole text, not only the words that are left. If someone hid the suggestion with Escape, it stays hidden until `suggestion` changes.
 
-`type="email"` and `type="number"` never show one, because browsers hide the caret there. Use `inputMode="email"` or `inputMode="numeric"` instead.
+It also never shows in `type="email"` and `type="number"`, because browsers hide the caret there. Use `inputMode="email"` or `inputMode="numeric"` instead.
 
 </Accordion>
 <Accordion title="The suggestion is cut off">
 
-An input shows one line, so words that run past its edge end in "…". Offer fewer words, or use `multiline`. In a small textarea, the suggestion scrolls only until the line with the caret reaches the top. Give it more `rows`, or let it grow with `field-sizing-content`.
+An input has only one line, so words that run past its edge end in "…". Offer fewer words, or use `multiline`. If it's cut off in a small textarea, give it more `rows`, or let it grow with `field-sizing-content`.
 
 </Accordion>
 <Accordion title="The browser shows its own list too">
 
-Set `autoComplete="off"` when the browser's saved answers get in the way of yours.
+That's the browser offering answers it saved before. Set `autoComplete="off"` on the field to turn it off.
 
 </Accordion>
 <Accordion title="Escape also closes my dialog">
 
-A native `<dialog>` stays open when Escape hides a suggestion. Some dialog libraries, such as Radix, hear the key before the field does. Set `onEscapeKeyDown` on the dialog and call `event.preventDefault()` while a `[data-ghost-text]` element is on the page.
+With a native `<dialog>` this doesn't happen. Some dialog libraries, such as Radix, notice the key before the field does. Set `onEscapeKeyDown` on the dialog, and call `event.preventDefault()` in it while there's a `[data-ghost-text]` element on the page.
 
 </Accordion>
 <Accordion title="The faint text is off in a centered field">
 
-The suggestion starts where left-aligned text ends (or right-aligned text on a right-to-left page). It doesn't support `text-center`.
+Centered text isn't supported. The suggestion starts where left-aligned text ends, or right-aligned text on a right-to-left page, so leave out `text-center`.
+
+</Accordion>
+<Accordion title="I use a tool that records people's screens">
+
+While a suggestion shows, the page has a hidden copy of the text next to the field. If you hide private fields in that tool, hide the element around the field too, not only the field.
 
 </Accordion>
 </Accordions>

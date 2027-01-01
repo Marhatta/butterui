@@ -8,7 +8,7 @@ import { Dock, DockBadge, DockItem, DockSeparator } from "./dock";
 import { dockPositions } from "./dock-magnify";
 
 // jsdom drops the space after the comma. Real browsers keep it.
-const MAIL = /^Mail, ?3$/;
+const MAIL = /^Mail, open, ?3$/;
 
 const apps = (onClick?: () => void) => (
   <Dock aria-label="Apps">
@@ -50,7 +50,7 @@ test("an item with href is a link, others are buttons", () => {
   );
 });
 
-test("active marks a link as the current page, and is only visual on a button", () => {
+test("active marks a link as the current page, and not a button", () => {
   render(apps());
 
   expect(
@@ -62,6 +62,20 @@ test("active marks a link as the current page, and is only visual on a button", 
   expect(
     screen.getByRole("button", { name: "Trash" }).hasAttribute("aria-current"),
   ).toBe(false);
+});
+
+test("an active button says it's open, unless it already says more", () => {
+  render(
+    <Dock aria-label="Apps">
+      <DockItem label="Mail" icon={<MailIcon />} badge={3} active />
+      <DockItem label="Music" icon={<MailIcon />} active={false} />
+      <DockItem label="Menu" icon={<MailIcon />} active aria-expanded />
+      <DockItem label="Chat" icon={<MailIcon />} active aria-pressed />
+    </Dock>,
+  );
+
+  for (const name of [MAIL, "Music", "Menu", "Chat"])
+    expect(screen.getByRole("button", { name })).toBeDefined();
 });
 
 test("a press runs onClick", async () => {
@@ -108,13 +122,13 @@ test("arrow keys, Home and End move between items, skipping disabled ones", asyn
 
   // Wraps around from the last item to the first.
   await user.keyboard("{ArrowRight}");
-  expect(focused()).toBe("Mail, 3");
+  expect(focused()).toBe("Mail, open, 3");
 
   await user.keyboard("{ArrowLeft}");
   expect(focused()).toBe("Trash");
 
   await user.keyboard("{Home}");
-  expect(focused()).toBe("Mail, 3");
+  expect(focused()).toBe("Mail, open, 3");
 });
 
 test("arrow keys stop on items with aria-disabled", async () => {
@@ -179,7 +193,7 @@ test("a DockBadge is used as it is, not wrapped in another", () => {
   );
   const badge = screen.getByText("3");
 
-  expect(screen.getByRole("button", { name: MAIL })).toBeDefined();
+  expect(screen.getByRole("button", { name: /^Mail, ?3$/ })).toBeDefined();
   expect(badge.classList.contains("custom")).toBe(true);
   expect(badge.parentElement?.tagName).toBe("BUTTON");
 });

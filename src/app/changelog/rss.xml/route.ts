@@ -10,7 +10,7 @@ const escapeXml = (text: string) =>
 /** The changelog as an RSS feed, at /changelog/rss.xml. */
 export function GET() {
   const items = entries.map((entry) => {
-    const link = `${SITE_URL}${entry.href}`;
+    const link = `${SITE_URL}${entry.href ?? `/changelog#${entry.id}`}`;
     return `<item>
 <title>${escapeXml(entry.title)}</title>
 <link>${link}</link>

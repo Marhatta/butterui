@@ -24,7 +24,7 @@ type DockItemOwnProps = {
   label: string;
   /** Any icon, such as one from lucide-react. */
   icon: ReactNode;
-  /** Shows a short bar beside the item, for an app that is open or the page you are on. On a link it also sets `aria-current="page"`. */
+  /** Shows a short bar beside the item, for an app that is open or the page you are on. Screen readers hear it as the current page on a link, and as "open" on a button. */
   active?: boolean;
   /** A small count or word on the item's corner, such as unread messages. Screen readers read it after the label. A number or text gets the default badge. To style it, pass a `DockBadge`. */
   badge?: number | string | ReactElement | false | null;
@@ -58,6 +58,14 @@ export const DockItem = forwardRef<
   const vertical = isVertical(side);
   const hasBadge = badge != null && badge !== false;
   const { growDirection } = SIDES[side];
+  // People who can't see the bar hear "open". Not on a link, which is the
+  // current page, or when the app already says a state of its own.
+  const saysOpen =
+    active &&
+    props.href === undefined &&
+    props["aria-current"] === undefined &&
+    props["aria-pressed"] === undefined &&
+    props["aria-expanded"] === undefined;
 
   // Moves the name out as the icon grows, so they never overlap. The icon grows
   // away from the screen edge, so its far side moves by its full growth:
@@ -73,8 +81,7 @@ export const DockItem = forwardRef<
 
   const controlProps = {
     "data-dock-control": "",
-    // A link to the page you're on is the current page. For a button, the
-    // app says what `active` means, such as with `aria-pressed`.
+    // A link to the page you're on is the current page.
     "aria-current":
       props["aria-current"] ??
       (active && props.href !== undefined ? "page" : undefined),
@@ -85,6 +92,7 @@ export const DockItem = forwardRef<
         {icon}
         <span className="sr-only">
           {label}
+          {saysOpen && ", open"}
           {hasBadge && ", "}
         </span>
         {hasBadge &&

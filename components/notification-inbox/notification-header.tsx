@@ -1,5 +1,5 @@
-import { XIcon } from "lucide-react";
 import type { PointerEvent } from "react";
+import { PanelHeader } from "@/components/butterui/panel-header";
 import { cn } from "@/lib/utils";
 import { type InboxFilter, NotificationFilter } from "./notification-filter";
 import { focusStyles, pressStyles } from "./notification-styles";
@@ -30,39 +30,13 @@ export function NotificationHeader({
   const isAllRead = unreadCount === 0;
 
   return (
-    <div
-      onPointerDown={startDrag}
-      className={cn(
-        "flex shrink-0 flex-col gap-1 border-butterui-border border-b px-4 pt-4 pb-3",
-        // `touch-none`: a pull on the header moves the sheet, not the page.
-        isSheet && "touch-none select-none pt-2",
-      )}
+    <PanelHeader
+      title="Notifications"
+      titleId={titleId}
+      isSheet={isSheet}
+      startDrag={startDrag}
+      onClose={onClose}
     >
-      {isSheet && (
-        <span
-          aria-hidden
-          className="mx-auto h-1 w-9 rounded-full bg-butterui-muted/40"
-        />
-      )}
-      <div className="flex min-h-8 items-center justify-between">
-        <h2 id={titleId} className="font-semibold text-base">
-          Notifications
-        </h2>
-        {isSheet && (
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={onClose}
-            className={cn(
-              "-me-3 flex size-11 cursor-pointer items-center justify-center rounded-full text-butterui-muted",
-              pressStyles,
-              focusStyles,
-            )}
-          >
-            <XIcon aria-hidden className="size-5" />
-          </button>
-        )}
-      </div>
       <div className="-ms-1 flex items-center justify-between gap-2">
         <NotificationFilter
           value={filter}
@@ -88,6 +62,6 @@ export function NotificationHeader({
           Mark all as read
         </button>
       </div>
-    </div>
+    </PanelHeader>
   );
 }

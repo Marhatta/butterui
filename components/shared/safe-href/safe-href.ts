@@ -2,8 +2,8 @@
 const RUNS_CODE = ["javascript:", "vbscript:", "data:"];
 
 /**
- * The address for a row's link, or undefined if it isn't safe. Notifications
- * often hold what other people wrote, and React 18 doesn't stop these links.
+ * The address for a link, or undefined if it isn't safe. Links often come from
+ * what other people wrote, and React 18 doesn't stop these ones.
  */
 export function safeHref(href: string | undefined) {
   if (!href) return;

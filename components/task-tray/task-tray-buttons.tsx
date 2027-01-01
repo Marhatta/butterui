@@ -36,9 +36,9 @@ export function TextButton({ className, ...props }: ButtonProps) {
     <ListButton
       {...props}
       className={cn(
-        "relative cursor-pointer rounded-md px-2 font-medium text-xs underline underline-offset-2",
+        "relative min-h-7 cursor-pointer rounded-md px-2.5 font-medium text-xs hover:bg-butterui-raised",
         // The invisible `after` box makes the tap area 44px tall.
-        "after:absolute after:inset-x-0 after:-inset-y-3.5",
+        "after:absolute after:inset-x-0 after:-inset-y-2.5",
         pressStyles,
         focusStyles,
         className,

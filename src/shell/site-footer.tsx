@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ACCESSIBILITY_URL,
   AI_DOCS_URL,
   CHANGELOG_URL,
   COMPONENTS_URL,
@@ -19,33 +20,32 @@ import { FeedLink } from "./feed-link";
 type FooterLink = {
   href: string;
   label: string;
-  /** A plain file, not a page, so it needs a normal link. */
-  file?: boolean;
 };
 
 const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { href: DOCS_URL, label: "Docs" },
       { href: COMPONENTS_URL, label: "Components" },
+      { href: DOCS_URL, label: "Docs" },
       { href: CHANGELOG_URL, label: "Changelog" },
     ],
   },
   {
-    title: "Get started",
+    title: "Guides",
     links: [
       { href: START_URL, label: "Installation" },
       { href: THEMING_URL, label: "Theming" },
+      { href: ACCESSIBILITY_URL, label: "Accessibility" },
       { href: AI_DOCS_URL, label: "Use with AI" },
     ],
   },
   {
-    title: "More",
+    title: "Project",
     links: [
-      { href: "/llms.txt", label: "llms.txt", file: true },
-      { href: PRIVACY_URL, label: "Privacy" },
       { href: GITHUB_URL, label: "GitHub" },
+      { href: `${GITHUB_URL}/blob/main/CONTRIBUTING.md`, label: "Contribute" },
+      { href: PRIVACY_URL, label: "Privacy" },
     ],
   },
 ];
@@ -62,7 +62,7 @@ export function SiteFooter({ className }: { className?: string }) {
       )}
     >
       <div className={site.wrap}>
-        <div className="grid gap-8 sm:gap-12 md:grid-cols-[2fr_3fr]">
+        <div className="grid gap-8 sm:gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
             <Logo width={72} />
             <p className="mt-5 font-heading text-butterui-foreground text-xl">
@@ -84,23 +84,17 @@ export function SiteFooter({ className }: { className?: string }) {
                 <ul>
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      {link.file ? (
-                        <a href={link.href} className={linkClass}>
-                          {link.label}
-                        </a>
-                      ) : (
-                        <Link href={link.href} className={linkClass}>
-                          {link.label}
-                        </Link>
-                      )}
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
-                  {column.title === "More" && (
+                  {column.title === "Product" && (
                     <li>
                       <FeedLink className="py-1.5" />
                     </li>
                   )}
-                  {column.title === "More" && (
+                  {column.title === "Project" && (
                     <li>
                       <MailLink email={CONTACT_EMAIL} className="py-1.5" />
                     </li>
@@ -110,7 +104,7 @@ export function SiteFooter({ className }: { className?: string }) {
             ))}
           </nav>
         </div>
-        <p className="mt-8 border-butterui-border border-t pt-6 text-center sm:mt-14">
+        <p className="mt-8 border-butterui-border border-t pt-6 sm:mt-14">
           © 2026 ButterUI. Open source, MIT licensed.
         </p>
       </div>
